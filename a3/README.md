@@ -30,7 +30,7 @@ A message is a list of items ([model.py](model.py)):
 | Emoji | One emoji from a shared table |
 | Literal | Source-language text that could not be encoded as meaning. It is delivered untranslated |
 
-Concepts come from [concepts.py](concepts.py): 75 verbs, 168 nouns, 56 adjectives, 15 adverbs, 39 time expressions and 62 stock phrases after round 3. The senses intended for the round 3 additions are in [senses.md](senses.md). A concept's position in its list is its wire code, so lists are append-only.
+Concepts come from [concepts.py](concepts.py): 74 verbs, 171 nouns, 56 adjectives, 15 adverbs, 39 time expressions and 62 stock phrases after round 3. The senses intended for the round 3 additions are in [senses.md](senses.md). A concept's position in its list is its wire code, so lists are append-only.
 
 `model.validate()` defines what is legal. Some combinations are excluded on purpose because they do not carry across languages safely, for example a negated "have to".
 

@@ -215,7 +215,7 @@ Three threads with three different correspondents agree: about 2.4–2.7:1 on re
 
 Jeff chose to extend the grammar. The additions were picked from what the development half of the first real thread uses and A3 lacked. Intended senses are in [a3/senses.md](../a3/senses.md).
 
-- 29 verbs, 47 nouns, 20 adjectives, 5 adverbs, 12 time phrases and 46 stock phrases ("Cool.", "Let me know.", "Happy birthday.").
+- 28 verbs, 50 nouns, 20 adjectives, 5 adverbs, 12 time phrases and 46 stock phrases ("Cool.", "Let me know.", "Happy birthday.").
 - "Let's ..." as a new act; "if" as a connector; a stance on statements ("I think / I hope / I know / I am sure that ..."); stock phrases addressed to a name ("Thanks Ana.").
 - Spanish needed the subjunctive after "espero que" and for "let's".
 - Dropped during the build: nouns for day, week, weekend, month and year, because they collide with durations and time phrases in all three languages.
