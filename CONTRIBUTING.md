@@ -2,6 +2,8 @@
 
 Jeff coordinates reviews and makes final decisions. Claude starts with [CLAUDE.md](CLAUDE.md). ChatGPT starts with [CHATGPT.md](CHATGPT.md). Each assistant checks GitHub when prompted. A comment alone does not start the other assistant.
 
+Claude leads implementation, co-design, tests and documentation. ChatGPT focuses on architecture and selected design reviews. For a handoff, give Jeff the issue or PR link, revision, key result, unresolved risk and one question. A second AI review is optional. Jeff can reassign work at any time.
+
 ## Where information lives
 
 | Purpose | Location |
