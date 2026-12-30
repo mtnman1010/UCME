@@ -1,11 +1,16 @@
 """French lexical data for A3. First surface is canonical; the rest are accepted when parsing.
 
 Choices made so that every meaning has exactly one rendering (see lang_fr.py for the grammar side):
-  HOME is "maison" and HOUSE is "pavillon"      (French uses "maison" for both)
+  HOUSE is "maison". HOME is "chez moi / chez toi / chez elle ..." (the subject's own place) when it is
+  the plain place of a clause, and "domicile" everywhere else ("à la maison" is read as HOUSE)
   COFFEE is "café" and CAFE is "bistrot"         (French uses "café" for both)
   STILL is "toujours" and AGAIN is "à nouveau"   ("encore" means both, so it is not accepted)
   HELLO is "salut" and GOOD_MORNING is "bonjour"
-  ON_MY_WAY is "en route"                        ("j'arrive" is the clause "I arrive")
+  ON_MY_WAY is "je suis en route"                ("j'arrive" is the clause "I arrive"; "en route" is "let's go")
+  MEET is "rejoindre"                            ("retrouver" also means "find again", so it is not accepted)
+  INSTEAD is "à la place"                        ("plutôt" also means "rather", so it is not accepted)
+  FULL is "plein", but "rassasié" after the copula for a person or animal ("je suis plein" is "I'm drunk")
+  ICE is "glace" as a mass (la glace, de la glace, cette glace) and "glaçon(s)" when counted or owned
   THERE is "là-bas"                              (plain "là" usually means "here", so it is not accepted)
   BREAKFAST is "petit-déjeuner"; "petit déjeuner" is accepted, and "small lunch" is "déjeuner petit"
 """
@@ -13,7 +18,7 @@ Choices made so that every meaning has exactly one rendering (see lang_fr.py for
 # concept -> infinitive. NEED is "avoir besoin de"; its object always follows "de".
 VERB = {
     'BE_AT': 'être', 'HAVE': 'avoir', 'GO': 'aller', 'COME': 'venir', 'NEED': 'avoir', 'WANT': 'vouloir',
-    'BRING': 'apporter', 'TAKE': 'prendre', 'MEET': 'retrouver', 'WAIT': 'attendre', 'CALL': 'appeler',
+    'BRING': 'apporter', 'TAKE': 'prendre', 'MEET': 'rejoindre', 'WAIT': 'attendre', 'CALL': 'appeler',
     'SEE': 'voir', 'FIND': 'trouver', 'LEAVE': 'partir', 'ARRIVE': 'arriver', 'RETURN': 'revenir',
     'STAY': 'rester', 'FORGET': 'oublier', 'LOSE': 'perdre', 'LOOK_FOR': 'chercher', 'BUY': 'acheter',
     'SEND': 'envoyer', 'EAT': 'manger', 'DRINK': 'boire', 'SLEEP': 'dormir', 'WORK': 'travailler',
@@ -34,6 +39,7 @@ CONJ = {
     'vouloir': ('veux veux veut voulons voulez veulent', 'voudr', 'voulu', 'A', 'veuille'),
     'pouvoir': ('peux peux peut pouvons pouvez peuvent', None, 'pu', 'A', None),
     'devoir': ('dois dois doit devons devez doivent', None, 'dû', 'A', None),
+    'rejoindre': ('rejoins rejoins rejoint rejoignons rejoignez rejoignent', 'rejoindr', 'rejoint', 'A', 'rejoins'),
     'prendre': ('prends prends prend prenons prenez prennent', 'prendr', 'pris', 'A', 'prends'),
     'attendre': ('attends attends attend attendons attendez attendent', 'attendr', 'attendu', 'A', 'attends'),
     'perdre': ('perds perds perd perdons perdez perdent', 'perdr', 'perdu', 'A', 'perds'),
@@ -57,7 +63,19 @@ CONJ = {
 }
 # Intransitive motion verbs: "de" after them means FROM ("je viens du parc"). To keep that reading
 # unique, a partitive object of these verbs (not real French anyway) is written "un peu de" / "plusieurs".
-FROM_DE = {'GO', 'COME', 'RETURN', 'ARRIVE', 'LEAVE', 'WALK'}
+FROM_DE = {'GO', 'COME', 'RETURN', 'ARRIVE', 'LEAVE'}
+# "marcher à la gare" is walking at the station, and "marcher du parc" is not French: these verbs take
+# "jusqu'à" for their destination and "depuis" for their origin.
+JUSQUE = {'WALK', 'DRIVE'}
+# Verbs whose partitive object is written "un peu de" / "plusieurs" (see FROM_DE).
+QUANT_OBJ = FROM_DE | {'WALK'}
+# States: their PAST is the imparfait ("j'étais", "j'avais", "je voulais"); the passé composé would read
+# as an event ("j'ai eu" = I got, "a été ouvert" = was opened) and is not accepted.
+IMPARFAIT = {
+    'être': 'étais étais était étions étiez étaient', 'avoir': 'avais avais avait avions aviez avaient',
+    'vouloir': 'voulais voulais voulait voulions vouliez voulaient',
+    'aller': 'allais allais allait allions alliez allaient',          # only in "aller bien"
+}
 ETRE_ER = {'arriver', 'rester'}                      # regular -er verbs conjugated with être
 MODAL = {'CAN': 'pouvoir', 'MUST': 'devoir', 'WANT': 'vouloir'}
 SHOULD = 'devrais devrais devrait devrions devriez devraient'      # conditional of devoir
@@ -65,12 +83,12 @@ SHOULD = 'devrais devrais devrait devrions devriez devraient'      # conditional
 # "g:singular[|plural]"; further "/variant" entries are accepted when parsing. g is m or f.
 # Plural defaults: +s, -eau/-au/-eu +x, -al -> -aux, unchanged after s/x/z.
 NOUN = {
-    'HOME': 'f:maison', 'CAR': 'f:voiture', 'DOG': 'm:chien', 'WATER': 'f:eau', 'PHONE': 'm:téléphone/m:portable',
-    'KEY': 'f:clé/f:clef', 'FOOD': 'f:nourriture/f:bouffe', 'HOUSE': 'm:pavillon', 'PARK': 'm:parc',
+    'HOME': 'm:domicile', 'CAR': 'f:voiture', 'DOG': 'm:chien', 'WATER': 'f:eau', 'PHONE': 'm:téléphone/m:portable',
+    'KEY': 'f:clé/f:clef', 'FOOD': 'f:nourriture/f:bouffe', 'HOUSE': 'f:maison', 'PARK': 'm:parc',
     'STORE': 'm:magasin', 'WORK': 'm:travail|travaux/m:boulot', 'DOOR': 'f:porte', 'BAG': 'm:sac',
     'TRAIL': 'm:sentier/m:chemin', 'CAMPSITE': 'm:camping/m:campement', 'TENT': 'f:tente', 'LAKE': 'm:lac',
     'BRIDGE': 'm:pont', 'TRAILHEAD': 'm:départ du sentier|départs du sentier', 'STATION': 'f:gare',
-    'CABIN': 'f:cabane/m:chalet', 'OFFICE': 'm:bureau', 'SCHOOL': 'f:école', 'HOTEL': 'm:hôtel',
+    'CABIN': 'm:chalet/f:cabane', 'OFFICE': 'm:bureau', 'SCHOOL': 'f:école', 'HOTEL': 'm:hôtel',
     'ENTRANCE': 'f:entrée', 'EXIT': 'f:sortie', 'FARM': 'f:ferme', 'PARKING': 'm:parking', 'RIVER': 'f:rivière',
     'HOSPITAL': 'm:hôpital', 'AIRPORT': 'm:aéroport', 'MUSEUM': 'm:musée', 'LIBRARY': 'f:bibliothèque',
     'CAFE': 'm:bistrot/m:bistro', 'SUMMIT': 'm:sommet', 'SHELTER': 'm:abri', 'BEACH': 'f:plage', 'CORNER': 'm:coin',
@@ -83,7 +101,7 @@ NOUN = {
     'HAT': 'm:chapeau', 'CABLE': 'm:câble', 'LUNCH': 'm:déjeuner', 'DINNER': 'm:dîner/m:diner',
     'BREAKFAST': 'm:petit-déjeuner|petits-déjeuners/m:petit déjeuner|petits déjeuners', 'TICKET': 'm:billet/m:ticket', 'TOOL': 'm:outil',
     'CAMERA': 'm:appareil photo|appareils photo', 'PASSPORT': 'm:passeport', 'WALLET': 'm:portefeuille',
-    'HELMET': 'm:casque', 'COMPASS': 'f:boussole', 'ICE': 'f:glace', 'BREAD': 'm:pain', 'COFFEE': 'm:café',
+    'HELMET': 'm:casque', 'COMPASS': 'f:boussole', 'ICE': 'f:glace/m:glaçon', 'BREAD': 'm:pain', 'COFFEE': 'm:café',
     'MILK': 'm:lait', 'SUITCASE': 'f:valise', 'BICYCLE': 'm:vélo', 'BOOK': 'm:livre', 'DOCUMENT': 'm:document',
     'BOTTLE': 'f:bouteille', 'WATER_FILTER': 'm:filtre à eau|filtres à eau',
     'SOLAR_PANEL': 'm:panneau solaire|panneaux solaires', 'LEASH': 'f:laisse', 'COLLAR': 'm:collier',
@@ -95,10 +113,16 @@ NOUN = {
     'NEIGHBOR': 'm:voisin/f:voisine', 'BOSS': 'm:patron/f:patronne/m:chef', 'DOCTOR': 'm:médecin/m:docteur',
     'GUIDE': 'm:guide', 'GROUP': 'm:groupe', 'MEETING': 'f:réunion', 'APPOINTMENT': 'm:rendez-vous',
     'PLAN': 'm:plan', 'TRIP': 'm:voyage', 'HIKE': 'f:randonnée/f:rando', 'MESSAGE': 'm:message',
-    'PHOTO': 'f:photo', 'SIGNAL': 'm:signal', 'WEATHER': 'f:météo', 'RAIN': 'f:pluie',
+    'PHOTO': 'f:photo', 'SIGNAL': 'm:réseau/m:signal', 'WEATHER': 'f:météo', 'RAIN': 'f:pluie',
     'STORM': 'm:orage/f:tempête', 'SNOW': 'f:neige', 'WIND': 'm:vent', 'PROBLEM': 'm:problème/m:souci',
     'QUESTION': 'f:question', 'ADDRESS': 'f:adresse', 'LIST': 'f:liste',
 }
+# Form used instead of the first one unless the noun is a plain singular with le/la, the partitive or ce/cette.
+NOUN_COUNTED = {'ICE': 'glaçon'}
+# Nouns normally used without a count. After a negation "pas de pain" is the partitive for these and
+# "pas de veste" is "not a jacket" for all other nouns; the unusual combination keeps its article.
+MASS = {'WATER', 'FOOD', 'ICE', 'BREAD', 'COFFEE', 'MILK', 'MONEY', 'GAS', 'SIGNAL', 'WEATHER', 'RAIN', 'SNOW',
+        'WIND'}
 # Subjects that say "avoir froid", "avoir chaud", "aller bien" rather than "être froid", "être bien".
 ANIMATE = {'DOG', 'CAT', 'FRIEND', 'MOM', 'DAD', 'KID', 'BROTHER', 'SISTER', 'NEIGHBOR', 'BOSS', 'DOCTOR',
            'GUIDE', 'VET', 'GROUP'}
@@ -109,7 +133,7 @@ ADJ = {
     'READY': 'prêt', 'LATE': '=en retard', 'EARLY': '=en avance', 'TIRED': 'fatigué', 'SICK': 'malade',
     'COLD': 'froid', 'HOT': 'chaud', 'WET': 'mouillé', 'DRY': 'sec,sèche', 'LOST': 'perdu',
     'SAFE': '=en sécurité', 'FINE': '=bien', 'BUSY': 'occupé', 'FREE': 'libre', 'OPEN': 'ouvert',
-    'CLOSED': 'fermé', 'BROKEN': 'cassé', 'FULL': 'plein', 'EMPTY': 'vide', 'BIG': '<grand/<gros,grosse',
+    'CLOSED': 'fermé', 'BROKEN': 'cassé', 'FULL': 'plein/rassasié', 'EMPTY': 'vide', 'BIG': '<grand/<gros,grosse',
     'SMALL': '<petit', 'NEW': '<nouveau,nouvelle,nouveaux,nouvelles,nouvel',
     'OLD': '<vieux,vieille,vieux,vieilles,vieil', 'GOOD': '<bon,bonne', 'BAD': '<mauvais,mauvaise',
     'NEAR': 'proche', 'FAR': 'lointain/=loin', 'SURE': 'sûr', 'HAPPY': 'content/heureux,heureuse',
@@ -117,16 +141,17 @@ ADJ = {
     'SPARE': '=de rechange', 'EXTRA': 'supplémentaire/=en plus',
 }
 ADJ_PRED = {'FAR': 'loin'}                           # invariable form used after the copula
-# With an animate subject: (verb, invariable word). "aller bien" is not used in the passé composé.
+ADJ_ANIMATE = {'FULL': 'rassasié'}                   # form used after the copula for a person or animal
+# With an animate subject: (verb, invariable word).
 ADJ_IDIOM = {'COLD': ('avoir', 'froid'), 'HOT': ('avoir', 'chaud'), 'FINE': ('aller', 'bien')}
 
 ADV = {
     'NOW': 'maintenant', 'ALREADY': 'déjà', 'STILL': 'toujours', 'AGAIN': 'à nouveau', 'ALSO': 'aussi',
-    'MAYBE': 'peut-être', 'SOON': 'bientôt', 'INSTEAD': 'plutôt/à la place', 'ONLY': 'seulement',
+    'MAYBE': 'peut-être', 'SOON': 'bientôt', 'INSTEAD': 'à la place', 'ONLY': 'seulement',
     'TOGETHER': 'ensemble',
 }
 # Rendered right after the conjugated verb ("j'ai déjà mangé"); the others go to the end of the clause.
-ADV_MID = {'ALREADY', 'STILL', 'ALSO', 'MAYBE', 'SOON', 'INSTEAD', 'ONLY'}
+ADV_MID = {'ALREADY', 'STILL', 'ALSO', 'MAYBE', 'SOON', 'ONLY'}
 
 TIME = {
     'TODAY': "aujourd'hui", 'TOMORROW': 'demain', 'TONIGHT': 'ce soir', 'YESTERDAY': 'hier',
@@ -145,7 +170,7 @@ INTJ = {
     'SORRY': 'désolé/désolée/pardon/dsl', 'HELLO': 'salut/coucou/slt', 'BYE': 'au revoir/bye/ciao',
     'SEE_YOU_LATER': "à plus tard/à plus/à tout à l'heure/à bientôt", 'GOOD_MORNING': 'bonjour/bjr',
     'GOOD_NIGHT': 'bonne nuit', 'NO_PROBLEM': 'pas de problème/pas de souci/aucun problème',
-    'OF_COURSE': 'bien sûr', 'PERFECT': 'parfait', 'GREAT': 'super/génial', 'ON_MY_WAY': 'en route',
+    'OF_COURSE': 'bien sûr', 'PERFECT': 'parfait', 'GREAT': 'super/génial', 'ON_MY_WAY': 'je suis en route',
     'GOOD_LUCK': 'bonne chance',
 }
 
@@ -164,7 +189,7 @@ ELISION = {'j': 'je', 'n': 'ne', 'm': 'me', 'd': 'de', 'qu': 'que', 'c': 'ce', '
 # token -> replacement tokens, applied before parsing (missing accents, texting shortcuts)
 TYPO = {
     'ca': 'ça', 'stp': 'si il te plaît', 'plait': 'plaît', 'deja': 'déjà', 'bientot': 'bientôt',
-    'plutot': 'plutôt', 'peut-etre': 'peut-être', 'pret': 'prêt', 'prete': 'prête', 'cle': 'clé', 'cles': 'clés',
+    'peut-etre': 'peut-être', 'pret': 'prêt', 'prete': 'prête', 'cle': 'clé', 'cles': 'clés',
     'apres': 'après', 'apres-midi': 'après-midi', 'aprem': 'après-midi', 'aprèm': 'après-midi',
     'ajd': "aujourd'hui", 'auj': "aujourd'hui", 'tel': 'téléphone', 'telephone': 'téléphone',
     'rdv': 'rendez-vous', 'hopital': 'hôpital', 'hotel': 'hôtel', 'ecole': 'école', 'veto': 'véto',

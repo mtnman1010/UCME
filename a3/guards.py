@@ -39,13 +39,27 @@ AMBIGUOUS = {
     'en': None,
     # "tienda" is store or tent; only "tienda de campaña" is clear.
     'es': re.compile(r"\btiendas?\b(?! de campaña)"),
-    # "retrouver" with a thing as object means "find again", not "meet". "au café" is the place,
-    # which this lexicon calls "bistrot". "toujours" is "still" or "always".
-    'fr': re.compile(r"\b(?:l['’]|le |la |les )(?:ai |as |a |avons |avez |ont )?(?:pas )?retrouv|"
-                     r"\b(?:au|aux|dans le|dans un|dans les) cafés?\b|\btoujours\b"),
+    # "au café" is the place, which this lexicon calls "bistrot". "toujours" is "still" or "always".
+    # "à la maison" is the everyday "at home", but "maison" here is HOUSE and HOME is "chez moi".
+    'fr': re.compile(r"\b(?:au|aux|dans le|dans un|dans les) cafés?\b|\btoujours\b|\bà la maison\b"),
 }
 
 
 def blocked(code, text):
     pattern = AMBIGUOUS[code]
     return bool(pattern and pattern.search(text.lower()))
+
+
+ANIMATE = {'DOG', 'CAT', 'FRIEND', 'MOM', 'DAD', 'KID', 'BROTHER', 'SISTER', 'NEIGHBOR', 'BOSS', 'DOCTOR',
+           'GUIDE', 'GROUP', 'VET'}
+NO_OBJECT_VERBS = {'BE_AT', 'ARRIVE', 'LEAVE', 'GO', 'COME', 'RETURN', 'STAY', 'SLEEP', 'WORK', 'WALK'}
+
+
+def implausible(code, item):
+    """Spanish "¿Cuándo compra el pan?" means "when does he/she buy the bread", but with the subject
+    dropped it parses as "when does the bread buy". Refuse a where/when question whose subject is a
+    thing, has no object, and whose verb normally takes one: the thing is probably the object."""
+    from .model import Clause, NP
+    return (code == 'es' and isinstance(item, Clause) and item.act in ('WHERE', 'WHEN')
+            and item.pred[0] == 'v' and item.pred[1] not in NO_OBJECT_VERBS and item.obj is None
+            and isinstance(item.subj, NP) and item.subj.head not in ANIMATE)

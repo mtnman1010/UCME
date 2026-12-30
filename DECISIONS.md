@@ -30,6 +30,13 @@ Alternatives considered: install the GitHub CLI, or post through a signed-in bro
 - **No human in the loop.** Encoding and translation must be fully automatic. There is no confirm-before-send step. The encoder must therefore verify itself and fall back to literal text when it is not certain.
 - **Method.** Build a baseline, measure it, then improve context, fidelity and size in repeated build-test-compare rounds. A2 stays in the repository as the frozen comparison.
 
+## D-004 • A sender-side language model is allowed; translation review by the assistants
+
+**Accepted by Jeff, December 30, 2026** in the Claude session, answering [proposal 003](proposals/003-a3-baseline-results.md).
+
+- A small language model on the sending device is acceptable later, if the hand-built grammar stalls. It may propose a meaning. The deterministic A3 layer stays as the checker, and the receiver still needs only tables.
+- No fluent human reviewer is available. Claude and ChatGPT review the Spanish and French using the generated [review sheet](proposals/004-translation-review-sheet.md). This is weaker than native review and results must say so.
+
 ## Future entries
 
 Record the decision ID, title, date, owner, approval link, alternatives, evidence, rationale, compatibility impact, implementation PR and any superseded decision. Keep unresolved proposals in their proposal file.

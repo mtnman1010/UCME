@@ -75,7 +75,7 @@ def analyze(text, code):
         parsed = None
         if all(e in RANK['emoji'] for e in found) and not guards.blocked(code, body):
             parsed = [] if not body else _clauses(mod, body, term)
-            if parsed is not None and not all(_stable(mod, i) for i in parsed):
+            if parsed is not None and not all(_stable(mod, i) and not guards.implausible(code, i) for i in parsed):
                 parsed = None
         if parsed is None:
             if items and items[-1][0] == 'lit':

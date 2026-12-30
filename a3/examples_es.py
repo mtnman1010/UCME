@@ -4,8 +4,9 @@ The first sentence of each row is what a native speaker would text; the rest are
 """
 
 EXAMPLES = {
-    0: ["Quedaré contigo en el inicio del sendero en 15 minutos.",
-        "Voy a quedar contigo en el inicio del sendero en 15 min."],
+    0: ["Me reuniré contigo en el inicio del sendero en 15 minutos.",
+        "Me voy a reunir contigo en el inicio del sendero en 15 min.",
+        "Voy a reunirme contigo en el inicio del sendero en 15 minutos."],
     1: ["Trae agua, por favor.", "Por favor, trae agua.", "Porfa trae agua"],
     2: ["No traigas la radio."],
     3: ["¿Encontraste las llaves?", "Encontraste las llaves?", "¿Has encontrado las llaves?"],
@@ -21,8 +22,8 @@ EXAMPLES = {
     12: ["Espérame en la biblioteca, por favor.", "Por favor, espérame en la biblioteca.",
          "Esperame en la biblioteca porfa"],
     13: ["Olvidé mi pasaporte.", "He olvidado mi pasaporte."],
-    14: ["¿Puedes recoger a Milo desde el veterinario en su lugar?",
-         "¿En su lugar puedes recoger a Milo desde el veterinario?"],
+    14: ["¿Puedes recoger a Milo desde el veterinario en cambio?",
+         "¿En cambio puedes recoger a Milo desde el veterinario?"],
     15: ["Voy a la tienda."],
     16: ["Salimos en 1 hora.", "Salimos en una hora.", "Salimos dentro de 1 hora."],
     17: ["Ana tiene las llaves."],
@@ -56,7 +57,8 @@ EXAMPLES = {
     44: ["¿Me puedes ayudar?", "¿Puedes ayudarme?"],
     45: ["Necesitamos un mapa nuevo."],
     46: ["Los veo."],
-    47: ["Trae 3 mantas.", "Trae tres mantas."],
+    # Without ¡! or "por favor", "Trae 3 mantas." could also be "it brings 3 blankets": not encoded.
+    47: ["¡Trae 3 mantas!", "¡Trae tres mantas!"],
     48: ["Gracias.", "Muchas gracias."],
     49: ["Hasta luego.", "Nos vemos."],
 }

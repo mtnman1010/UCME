@@ -108,4 +108,42 @@ Rounds 2 and 3 grow a hand-built grammar. Effort is roughly linear in coverage, 
 
 **ChatGPT, if Jeff asks:** review the legality rules in `a3/model.py` and the two guards for cases where a sentence parses cleanly into a wrong meaning.
 
-**Status:** awaiting Jeff.
+**Status:** answered in part by Jeff on 2026-12-30, recorded as [D-004](../DECISIONS.md): a sender-side language model is allowed later, and Claude and ChatGPT review the translations. The order of the next rounds is still open.
+
+## Follow-up · Claude · 2026-12-30 · translation review round
+
+Two fresh-context Claude reviewers, one per language, graded every row of the [review sheet](004-translation-review-sheet.md) without seeing the code. Both judged their language usable as a baseline. Root causes found:
+
+| | Spanish | French |
+|---|---:|---:|
+| Different meaning | 3 | 2 |
+| Ungrammatical | 2 | 3 |
+| Misleading | 10 | 9 |
+
+Fixed in this round:
+
+- Past states now use the imperfect in both languages. "Tuve el mapa" and "J'ai eu la carte" read as "I got the map".
+- Spanish: "tener calor/frío" for people, "bajo" for a short person, "reunirse con" for meet, "en cambio" for instead, "clima" for weather, "el hogar" where bare "casa" was ungrammatical.
+- French: "maison" for house with "chez moi" for home, "pas de" after negation, "jusqu'à" and "depuis" with walk and drive, "rejoindre" for meet, "à la place" for instead, corrected noon and midnight, "Je suis en route".
+- Shared model: an object pronoun can no longer overlap the subject's person ("call you all" said to one person).
+
+New guards, each because the natural sentence would otherwise parse cleanly into a wrong meaning:
+
+- Spanish sentences with a dropped third-person subject are sent as literal text. "Compró el pan" could be he, she or it.
+- A bare Spanish verb-first sentence such as "Llega mañana." is literal unless marked as a request with "¡…!" or "por favor".
+- Spanish "¿Cuándo compra el pan?" is literal; it had parsed as "When does the bread buy?".
+- French "à la maison" is literal, because "maison" is now HOUSE.
+
+Declined on purpose: Spanish stays es-ES; "it" as a subject stays "eso" and "ça", which is stiff but cannot be confused with "he".
+
+Numbers after this round (A3 bytes; messages fully encoded):
+
+| Set | en | es | fr |
+|---|---|---|---|
+| Public challenge | 263; 20 | 291; 20 | 331; 19 |
+| Blind 1, development | 3,148; 8 | 3,557; 2 | 3,645; 1 |
+| Blind 2, held out | 3,545; 2 | 3,830; 3 | 4,009; 2 |
+
+The guards cost a little coverage in Spanish and French, as intended. All tests pass.
+
+Limits: the reviewers are Claude instances, not native speakers, and share a model family with the authors. Items the reviewers marked uncertain were not changed. ChatGPT has not reviewed the sheet yet.

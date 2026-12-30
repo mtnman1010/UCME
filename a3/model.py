@@ -108,7 +108,9 @@ def validate(item):
             _need(kind == 'v' and key != 'BE_AT', 'object not allowed')
             _check_value(c.obj, pro_ok=True)
             if isinstance(c.obj, tuple) and c.obj[0] == 'pro':
-                _need(not (c.obj[1] == c.subj and c.subj in ('1S', '2S', '1P', '2P')), 'reflexive object')
+                # "I see us" and "(you) call you all" overlap speaker or addressee: not expressible cleanly.
+                _need(not (isinstance(c.subj, str) and c.subj[0] in '12' and c.obj[1][0] == c.subj[0]),
+                      'object overlaps subject')
         _need(isinstance(c.pps, tuple) and len(c.pps) <= 2, 'pps')
         rels = [r for r, _ in c.pps]
         _need(all(r in RELS for r in rels) and rels == sorted(set(rels), key=RELS.index), 'pp order')

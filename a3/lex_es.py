@@ -6,11 +6,11 @@ they carry tense and person (llego / llegó, esta / está). Other words are also
 
 # One or more lemmas per concept, separated by " | ". The first lemma that fits is canonical.
 #   lemma ending in -se   reflexive (me quedo, quédate)
-#   ~con                  the object is introduced by "con" (quedar con Ana)
+#   ~con                  the object is introduced by "con" (reunirse con Ana)
 #   +o / -o               this lemma is used only with / only without an object
 VERB = {
     'BE_AT': 'estar', 'HAVE': 'tener', 'GO': 'ir', 'COME': 'venir', 'NEED': 'necesitar', 'WANT': 'querer',
-    'BRING': 'traer', 'TAKE': 'llevar', 'MEET': 'quedar ~con', 'WAIT': 'esperar', 'CALL': 'llamar',
+    'BRING': 'traer', 'TAKE': 'llevar', 'MEET': 'reunirse ~con', 'WAIT': 'esperar', 'CALL': 'llamar',
     'SEE': 'ver', 'FIND': 'encontrar', 'LEAVE': 'salir -o | dejar +o', 'ARRIVE': 'llegar',
     'RETURN': 'volver -o | devolver +o | regresar -o', 'STAY': 'quedarse', 'FORGET': 'olvidar',
     'LOSE': 'perder', 'LOOK_FOR': 'buscar', 'BUY': 'comprar', 'SEND': 'enviar | mandar', 'EAT': 'comer',
@@ -31,7 +31,9 @@ VERB = {
 _GO_PRET = 'fui fuiste fue fuimos fuisteis fueron'
 IRREG = {
     'estar': dict(pres='estoy estás está estamos estáis están', pret='estuv', imp='estate', subj='estés'),
-    'ser': dict(pres='soy eres es somos sois son', pret=_GO_PRET, imp='sé', subj='seas'),
+    'ser': dict(pres='soy eres es somos sois son', pret=_GO_PRET, imp='sé', subj='seas',
+                impf='era eras era éramos erais eran'),
+    'reunir': dict(pres='reúno reúnes reúne reunimos reunís reúnen'),
     'haber': dict(pres='he has ha hemos habéis han'),
     'tener': dict(yo='tengo', sc='ie', pret='tuv', fut='tendr', imp='ten'),
     'ir': dict(pres='voy vas va vamos vais van', pret=_GO_PRET, imp='ve', subj='vayas', ger='yendo'),
@@ -50,6 +52,8 @@ IRREG = {
     'conducir': dict(yo='conduzco', pret='conduj'),
     'abrir': dict(part='abierto'),
 }
+# States: their past is the imperfect (estaba, tenía). "Tuve el mapa" would mean "I got the map".
+STATIVE = 'estar ser tener querer necesitar'.split()
 SHOULD = 'debería deberías debería deberíamos deberíais deberían'      # conditional of deber
 
 # gender (m/f, * = person or animal: takes the personal "a" as an object), then singular[|plural];
@@ -83,14 +87,16 @@ NOUN = {
     'GAS': 'f gasolina', 'STOVE': 'm hornillo/estufa', 'SLEEPING_BAG': 'm saco de dormir',
     'TRUCK': 'm camión/camioneta', 'TRAIN': 'm tren', 'FLIGHT': 'm vuelo', 'BOAT': 'm barco/bote/lancha',
     'CAT': 'm* gato/gata', 'FRIEND': 'm* amigo/amiga', 'MOM': 'f* mamá/madre', 'DAD': 'm* papá/padre',
-    'KID': 'm* niño/niña', 'BROTHER': 'm* hermano', 'SISTER': 'f* hermana', 'NEIGHBOR': 'm* vecino/vecina',
+    'KID': 'm* niño/niña/hijo/hija', 'BROTHER': 'm* hermano', 'SISTER': 'f* hermana', 'NEIGHBOR': 'm* vecino/vecina',
     'BOSS': 'm* jefe/jefa', 'DOCTOR': 'm* médico/médica/doctor/doctora', 'GUIDE': 'm* guía',
-    'GROUP': 'm grupo', 'MEETING': 'f reunión', 'APPOINTMENT': 'f cita', 'PLAN': 'm plan', 'TRIP': 'm viaje',
+    'GROUP': 'm* grupo', 'MEETING': 'f reunión', 'APPOINTMENT': 'f cita', 'PLAN': 'm plan', 'TRIP': 'm viaje',
     'HIKE': 'f excursión/caminata', 'MESSAGE': 'm mensaje', 'PHOTO': 'f foto/fotografía',
-    'SIGNAL': 'f señal', 'WEATHER': 'm tiempo/clima', 'RAIN': 'f lluvia', 'STORM': 'f tormenta',
+    'SIGNAL': 'f señal', 'WEATHER': 'm clima/tiempo', 'RAIN': 'f lluvia', 'STORM': 'f tormenta',
     'SNOW': 'f nieve', 'WIND': 'm viento', 'PROBLEM': 'm problema', 'QUESTION': 'f pregunta',
     'ADDRESS': 'f dirección', 'LIST': 'f lista',
 }
+# With mi / tu / nuestro: mi hijo, not "mi niño".
+POSSESSED = {'KID': 'hijo|hijos'}
 EL_FEM = {'WATER'}          # feminine nouns that take "el" / "un" in the singular: el agua fría
 
 # (copula, predicate forms, attributive forms). A trailing "=" marks an invariable form.
@@ -102,7 +108,8 @@ ADJ = {
     'TIRED': ('estar', 'cansado', 'cansado'), 'SICK': ('estar', 'enfermo', 'enfermo'),
     'COLD': ('estar', 'frío', 'frío'), 'HOT': ('estar', 'caliente', 'caliente'),
     'WET': ('estar', 'mojado', 'mojado'), 'DRY': ('estar', 'seco', 'seco'),
-    'LOST': ('estar', 'perdido', 'perdido'), 'SAFE': ('estar', 'a salvo=', 'a salvo='),
+    # "seguro" after a noun is SAFE (una bolsa segura); after estar it is SURE (estoy seguro).
+    'LOST': ('estar', 'perdido', 'perdido'), 'SAFE': ('estar', 'a salvo=', 'seguro'),
     'FINE': ('estar', 'bien=', 'bien='), 'BUSY': ('estar', 'ocupado', 'ocupado'),
     'FREE': ('estar', 'libre', 'libre'), 'OPEN': ('estar', 'abierto', 'abierto'),
     'CLOSED': ('estar', 'cerrado', 'cerrado'), 'BROKEN': ('estar', 'roto', 'roto'),
@@ -112,16 +119,23 @@ ADJ = {
     'BAD': ('ser', 'malo', 'malo'),
     # "cerca de" is the relation NEAR, so the attributive adjective is a different word.
     'NEAR': ('estar', 'cerca=', 'cercano'), 'FAR': ('estar', 'lejos=', 'lejano'),
-    'SURE': ('estar', 'seguro', 'seguro'), 'HAPPY': ('estar', 'contento/feliz', 'contento/feliz'),
+    'SURE': ('estar', 'seguro', 'convencido'), 'HAPPY': ('estar', 'contento/feliz', 'contento/feliz'),
     'HEAVY': ('ser', 'pesado', 'pesado'), 'LONG': ('ser', 'largo', 'largo'), 'SHORT': ('ser', 'corto', 'corto'),
     'FAST': ('ser', 'rápido', 'rápido'), 'SLOW': ('ser', 'lento', 'lento'),
     'SPARE': ('ser', 'de repuesto=', 'de repuesto='), 'EXTRA': ('ser', 'extra=', 'extra='),
 }
 
+# For people and animals (subject of the predicate, or the noun the adjective is attached to).
+# "Estoy caliente" is sexual and "soy corto" means dim; a person tiene calor and es bajo.
+ADJ_ANIMATE = {
+    'HOT': ('tener', 'calor=', 'con calor='), 'COLD': ('tener', 'frío=', 'con frío='),
+    'SHORT': ('ser', 'bajo', 'bajo'),
+}
+
 ADV = {
     'NOW': 'ahora/ahora mismo', 'ALREADY': 'ya', 'STILL': 'todavía/aún', 'AGAIN': 'otra vez/de nuevo',
     'ALSO': 'también', 'MAYBE': 'quizás/quizá/tal vez', 'SOON': 'pronto',
-    'INSTEAD': 'en su lugar/en vez de eso', 'ONLY': 'solo/sólo/solamente', 'TOGETHER': 'juntos/juntas',
+    'INSTEAD': 'en cambio/en su lugar/en vez de eso', 'ONLY': 'solo/sólo/solamente', 'TOGETHER': 'juntos/juntas',
 }
 # Said before the verb in statements and yes/no questions (ya llegué); the rest go at the end.
 ADV_FRONT = {'ALREADY', 'STILL', 'ALSO', 'MAYBE', 'ONLY'}

@@ -16,17 +16,25 @@ Canonical choices made to keep rendering and parsing one-to-one:
                An invariable noun (rendez-vous) marks its bare plural after "de" with "plusieurs".
   relations    LOC "à" (au, aux), IN "dans", NEAR "près de", WITH "avec", HERE "ici", THERE "là-bas"
                ("y" before the verb is also read as THERE; plain "là" is not accepted).
-               FROM is "depuis", except after the intransitive motion verbs in lex_fr.FROM_DE, where it is
-               "de" ("je viens du parc"). Elsewhere "de" cannot be FROM: "je mange du pain" would also read
-               "I eat from the bread". Those motion verbs write a partitive object as "un peu de" / "plusieurs".
-  tenses       présent, passé composé, futur simple. Participles agree with the subject after être
-               (masculine unless the subject is "elle" or a feminine noun; plural for nous, vous, ils and
-               plural nouns) and with a preceding plural object pronoun after avoir. All agreement
-               variants are accepted when parsing.
-  clock        N "à 7 h 30"; PM 24-hour "à 19 h 30"; AM "à 7 h 30 du matin"; midnight hour "à 0 h";
-               the noon hour as PM "à 12 h 30 de l'après-midi".
-  adverbs      déjà, toujours, aussi, peut-être, bientôt, plutôt, seulement follow the conjugated verb;
-               maintenant, à nouveau, ensemble close the clause.
+               LOC + plain HOME is "chez moi / chez toi / chez lui ..." agreeing with the subject, or
+               "au domicile" when the subject is a name or "ça". "chez" + another person is not parsed.
+               marcher and conduire take "jusqu'à" (jusqu'au, jusqu'ici, jusque chez moi) for LOC.
+               FROM is "depuis", except after the motion verbs in lex_fr.FROM_DE, where it is "de"
+               ("je viens du parc"). Elsewhere "de" cannot be FROM: "je mange du pain" would also read
+               "I eat from the bread". QUANT_OBJ verbs write a partitive object as "un peu de" / "plusieurs".
+  negation     ne ... pas. A singular direct object after "pas de" is the partitive for MASS nouns
+               ("pas d'eau") and the indefinite for the others ("pas de veste"); the unusual combinations
+               keep their article ("pas une eau", "pas du chien"). Plural "pas de chiens" is the partitive.
+  tenses       présent, futur simple, and for PAST the passé composé, except states (être, avoir, avoir
+               besoin, vouloir as a verb, avoir froid, aller bien), which take the imparfait. Participles
+               agree with the subject after être (masculine unless the subject is "elle" or a feminine
+               noun; plural for nous, vous, ils and plural nouns) and with a preceding plural object
+               pronoun after avoir. All agreement variants are accepted when parsing.
+  where        WHERE + être with a noun or name subject is "Où est le chien ?".
+  clock        N "à 7 h 30"; PM 24-hour "à 19 h 30"; AM "à 7 h 30 du matin"; the hours after noon and
+               midnight "à midi 30", "à minuit 15", and on the hour "à midi pile", "à minuit pile".
+  adverbs      déjà, toujours, aussi, peut-être, bientôt, seulement follow the conjugated verb;
+               maintenant, à nouveau, à la place, ensemble close the clause.
 """
 import re
 from .concepts import RANK
@@ -58,7 +66,9 @@ def _lemma(inf):
         s = inf[:-2]
         pres = [s + e for e in ('is', 'is', 'it', 'issons', 'issez', 'issent')]
         fut, pp, imp, aux = inf, s + 'i', s + 'is', 'A'
-    return dict(inf=inf, pres=pres, fut=[fut + e for e in FUT_END] if fut else None, pp=pp, aux=aux, imp=imp)
+    impf = L.IMPARFAIT[inf].split() if inf in L.IMPARFAIT else None
+    return dict(inf=inf, pres=pres, fut=[fut + e for e in FUT_END] if fut else None, pp=pp, aux=aux, imp=imp,
+                impf=impf)
 
 
 VLEM = dict(L.VERB)
@@ -67,7 +77,8 @@ LEMMA_KEY = {inf: k for k, inf in VLEM.items() if k not in ('BE_AT', 'HAVE', 'NE
 MODAL_LEMMA = {inf: m for m, inf in L.MODAL.items()}
 SHOULD = L.SHOULD.split()
 
-FIN = {}          # finite form -> {person index: (infinitive, PRES|FUT|COND)}
+STATIVE = ('être', 'avoir', 'vouloir')              # PAST is the imparfait
+FIN = {}          # finite form -> {person index: (infinitive, PRES|FUT|COND|IMPF)}
 PART = {}         # past participle in any agreement -> infinitive
 INF = {}          # infinitive -> infinitive
 IMP = {}          # tu imperative -> infinitive
@@ -82,6 +93,8 @@ def _fin(word, person, inf, tense):
 for _inf, _m in LEM.items():
     for _i, _w in enumerate(_m['pres']):
         _fin(_w, _i, _inf, 'PRES')
+    for _i, _w in enumerate(_m['impf'] or ()):
+        _fin(_w, _i, _inf, 'IMPF')
     if _inf in ('pouvoir', 'devoir'):
         continue
     for _i, _w in enumerate(_m['fut']):
@@ -147,6 +160,7 @@ for _k, _s in L.ADJ.items():
             ADJF[_k] = (_pre, _forms, _mv)
         for _w in _forms + ((_mv,) if _mv else ()):
             assert ADJ_SURF.setdefault(tuple(_w.split()), _k) == _k, _w
+ADJ_ANIMATE = {k: _adj_forms(v)[1] for k, v in L.ADJ_ANIMATE.items()}
 IDIOM_SURF = {(verb, word): k for k, (verb, word) in L.ADJ_IDIOM.items()}
 
 
@@ -161,6 +175,11 @@ def _pieces(tok, term, out):
     """Split one token into (lowercase word, original or None) pairs appended to out.
     Returns the subject pronoun of a verb-subject inversion ("es-tu"), if this token was one."""
     w = tok.replace('’', "'")
+    if w.lower().startswith("jusqu'"):                   # jusqu'au, jusqu'à, jusqu'ici
+        out.append(('jusque', None))
+        w = w[6:]
+        if not w:
+            return None
     while True:
         m = _ELIDED.fullmatch(w)
         if not m or w.lower() in KEEP:
@@ -259,6 +278,7 @@ DETS = {'le': ('def', 0, 'm'), 'la': ('def', 0, 'f'), "l'": ('def', 0, None), 'l
         'ton': ('your', 0, None), 'ta': ('your', 0, 'f'), 'tes': ('your', 1, None),
         'notre': ('our', 0, None), 'nos': ('our', 1, None),
         'ce': ('this', 0, 'm'), 'cet': ('this', 0, 'm'), 'cette': ('this', 0, 'f'), 'ces': ('this', 1, None)}
+CHEZ = {'moi', 'toi', 'lui', 'elle', 'nous', 'vous', 'eux', 'elles'}
 PREP_W = {'IN': 'dans', 'FROM': 'depuis', 'WITH': 'avec'}
 PREPS = {'dans': 'IN', 'depuis': 'FROM', 'avec': 'WITH'}
 MID = L.ADV_MID
@@ -272,7 +292,7 @@ for _s in L.CONN.values():
 KNOWN.update(FIN, PART, INF, IMP, UNIT_SURF, SUBJ_SURF, CLIT, DISJ, DETS, PREPS, L.NUMWORD, L.TYPO, POLITE,
              L.ELISION.values(), LEM,
              'ne pas à au aux de des du près côté chez ici là là-bas besoin est ce que quoi où quand '
-             'plusieurs peu pendant h heure heures matin soir après-midi cela ça y en'.split())
+             'plusieurs peu pile midi minuit jusque lui pendant h heure heures matin soir après-midi cela ça y en'.split())
 
 
 def zdict():
@@ -289,8 +309,31 @@ def _agr(subj):
     if isinstance(subj, str):
         return PERSON[subj], subj == '3SF', subj in ('1P', '2P', '3P')
     if isinstance(subj, NP):
-        return (5 if subj.num >= 1 else 2), NOUN[subj.head][2] == 'f', subj.num >= 1
+        return (5 if subj.num >= 1 else 2), _noun(subj)[2] == 'f', subj.num >= 1
     return 2, False, False
+
+
+def _noun(np):
+    """-> (singular, plural, gender) of the form this noun phrase uses."""
+    alt = L.NOUN_COUNTED.get(np.head)
+    if alt and not (np.num == 0 and np.det in ('def', 'bare', 'this')):
+        return alt, _plural(alt), NOUN_SURF[(alt,)][1]
+    return NOUN[np.head]
+
+
+def _chez(subj):
+    """The pronoun that makes "chez ..." the subject's own home, or None when French has no safe one
+    (a name has no known gender; "ça" has no home)."""
+    if isinstance(subj, str):
+        return {'1S': 'moi', '2S': 'toi', '3SM': 'lui', '3SF': 'elle', '1P': 'nous', '2P': 'vous',
+                '3P': 'eux'}.get(subj)
+    if isinstance(subj, NP):
+        fem = _noun(subj)[2] == 'f'
+        return ('elles' if fem else 'eux') if subj.num >= 1 else ('elle' if fem else 'lui')
+    return None
+
+
+HOME = NP('HOME')
 
 
 def _animate(subj):
@@ -301,7 +344,7 @@ def _animate(subj):
 
 def r_np(np, ctx='n'):
     """Noun phrase as a list of words. ctx 'de' / 'a': governed by "de" / "à", which is included."""
-    sg, pl, g = NOUN[np.head]
+    sg, pl, g = _noun(np)
     plur, fem = np.num >= 1, g == 'f'
     noun = pl if plur else sg
     core = [str(np.num)] if np.num >= 2 else []
@@ -326,14 +369,17 @@ def r_np(np, ctx='n'):
             return ['au' if det == 'le' else 'aux'] + core
         words = [det] + core
     elif d == 'indef':
+        if ctx == 'neg' and not plur and np.head not in L.MASS:
+            return ['de'] + core                            # "pas de veste": un/une becomes de
         words = ['quelques' if plur else 'une' if fem else 'un'] + core
     elif d == 'bare':
-        if ctx == 'q' and np.num < 2:                       # object of a FROM_DE verb
+        if ctx == 'q' and np.num < 2:                       # object of a QUANT_OBJ verb
             return (['plusieurs'] if plur else ['un', 'peu', 'de']) + core
-        if ctx in ('de', 'neg') and np.num < 2:
+        if ctx == 'de' and np.num < 2 or ctx == 'neg' and (plur and np.num < 2 or not plur and np.head in L.MASS):
             # "besoin de pain", "près de chiens": the partitive article drops after "de". An invariable
             # noun would then hide its number, so its plural is marked with "plusieurs".
-            # After a negation the same happens to a direct object: "pas de pain", "pas d'eau".
+            # After a negation the same happens to a direct object: "pas d'eau", "pas de chiens". There
+            # a singular "de" is the partitive only for MASS nouns; for the others it is "not a ...".
             return ['de'] + (['plusieurs'] if plur and sg == pl else []) + core
         if np.num >= 2:
             words = core
@@ -370,14 +416,19 @@ def r_time(t):
         return f"{'dans' if t[0] == 'in' else 'pendant'} {t[1]} {UNIT_W[t[2]]}{'s' if t[1] != 1 else ''}"
     _, h, m, period = t
     tail = ''
+    if h == 12 and period != 'N':
+        # The hour after midnight or noon: "à minuit 15", "à midi 30". On the hour it is "à midi pile",
+        # because plain "à midi" is the AT_NOON concept and "à 12 h" is 12 with no period given.
+        return ('à minuit' if period == 'AM' else 'à midi') + (f" {m:02d}" if m else ' pile')
     if period == 'AM':
-        h, tail = (0, '') if h == 12 else (h, ' du matin')
+        tail = ' du matin'
     elif period == 'PM':
-        h, tail = (12, " de l'après-midi") if h == 12 else (h + 12, '')
+        h += 12
     return f"à {h} h" + (f" {m:02d}" if m else '') + tail
 
 
-ELIDABLE = {'je': "j'", 'ne': "n'", 'me': "m'", 'te': "t'", 'le': "l'", 'de': "d'", 'que': "qu'"}
+ELIDABLE = {'je': "j'", 'ne': "n'", 'me': "m'", 'te': "t'", 'le': "l'", 'de': "d'", 'que': "qu'",
+            'jusque': "jusqu'"}
 
 
 def _join(words):
@@ -403,11 +454,12 @@ def render(item):
     comp = []
     if kind == 'a':
         idiom = L.ADJ_IDIOM.get(key)
-        if idiom and _animate(c.subj) and not (idiom[0] == 'aller' and c.tense == 'PAST'):
+        if idiom and _animate(c.subj):
             lemma, comp = idiom[0], [idiom[1]]              # j'ai froid, je vais bien
         else:
             lemma = 'être'
-            comp = [L.ADJ_PRED[key] if key in L.ADJ_PRED else ADJF[key][1][fem + 2 * plur]]
+            forms = ADJ_ANIMATE[key] if key in ADJ_ANIMATE and _animate(c.subj) else ADJF[key][1]
+            comp = [L.ADJ_PRED[key] if key in L.ADJ_PRED else forms[fem + 2 * plur]]
     elif key == 'NEED':
         lemma, comp = 'avoir', ['besoin']
     else:
@@ -421,7 +473,7 @@ def render(item):
         elif not isinstance(c.obj, NP) and c.obj[0] == 'pro':
             clit = c.obj[1]
         else:
-            objw = r_value(c.obj, 'q' if key in L.FROM_DE else 'neg' if c.neg else 'n')
+            objw = r_value(c.obj, 'q' if key in L.QUANT_OBJ else 'neg' if c.neg else 'n')
     mid = [ADV_W[a] for a in c.advs if a in MID]
     end = [ADV_W[a] for a in c.advs if a not in MID]
     ne, pas = (['ne'], ['pas']) if c.neg else ([], [])
@@ -436,6 +488,8 @@ def render(item):
         if c.modal:
             fin = SHOULD[pi] if c.modal == 'SHOULD' else LEM[L.MODAL[c.modal]]['pres'][pi]
             group = ne + [fin] + pas + mid + cl + [m['inf']]
+        elif c.tense == 'PAST' and (lemma in STATIVE or kind == 'a'):
+            group = ne + cl + [m['impf'][pi]] + pas + mid       # a past state: j'étais, j'avais, j'allais bien
         elif c.tense == 'PAST':
             pp = m['pp']
             if lemma != 'être':
@@ -447,9 +501,9 @@ def render(item):
             group = ne + cl + [(m['pres'] if c.tense == 'PRES' else m['fut'])[pi]] + pas + mid
         subj = [SUBJ_W[c.subj]] if isinstance(c.subj, str) else r_value(c.subj)
         if c.subj == 'IT':
-            if group[0] == 'est':
-                subj, group = [], ["c'est"] + group[1:]
-            elif group[:2] == ['ne', 'est']:
+            if group[0] in ('est', 'était'):
+                subj, group = [], ["c'" + group[0]] + group[1:]
+            elif group[0] == 'ne' and group[1] in ('est', 'était'):
                 subj = ['ce']
         if c.act == 'WHAT':
             wh = ['de', 'quoi', 'est-ce', 'que'] if key == 'NEED' else ["qu'est-ce", 'que']
@@ -457,11 +511,18 @@ def render(item):
             wh = {'Q': ['est-ce', 'que'], 'WHERE': ['où', 'est-ce', 'que'], 'WHEN': ['quand', 'est-ce', 'que']
                   }.get(c.act, [])
         head = wh + subj + group
+        if c.act == 'WHERE' and c.pred == ('v', 'BE_AT') and not c.modal and not mid and not isinstance(c.subj, str):
+            head = ['où'] + group + subj                    # "Où est le chien ?"
 
+    jusque = ['jusque'] if kind == 'v' and key in L.JUSQUE else []
     words = (CONN_W[c.conn].split() if c.conn else []) + head + comp + objw
     for rel, val in c.pps:
         if rel == 'LOC':
-            words += ['ici'] if val == 'HERE' else ['là-bas'] if val == 'THERE' else r_value(val, 'a')
+            words += jusque
+            if val == HOME and _chez(c.subj):
+                words += ['chez', _chez(c.subj)]            # the subject's own home
+            else:
+                words += ['ici'] if val == 'HERE' else ['là-bas'] if val == 'THERE' else r_value(val, 'a')
         elif rel == 'NEAR':
             words += ['près'] + r_value(val, 'de')
         elif rel == 'FROM' and key in L.FROM_DE and kind == 'v':
@@ -565,10 +626,13 @@ class _P:
                 return self.body(j + 1, 'bare', 1)
             r = self.np(j)
             return None if r and r[0].det == 'bare' and r[0].num < 2 else r
-        if ctx == 'neg' and w == 'de' and x not in DETS:     # "pas de pain", "pas de chiens"
+        if ctx == 'neg' and w == 'de' and x not in DETS:     # "pas de pain", "pas de chiens", "pas de veste"
             if x == 'plusieurs':
                 return self.body(j + 2, 'bare', 1, invariable=True)
-            return self.body(j + 1, 'bare', None)
+            r = self.body(j + 1, 'bare', None)
+            if r and r[0].num == 0 and r[0].head not in L.MASS:
+                r = r[0]._replace(det='indef'), r[1]
+            return r
         if w == 'de' and x in ('la', "l'"):
             return self.body(j + 2, 'bare', 0, 'f' if x == 'la' else None)
         if w in DETS:
@@ -617,7 +681,8 @@ class _P:
         if w in SUBJ_SURF:
             yield SUBJ_SURF[w] + (i + 1,)
             return
-        if w == 'ce' and (self.at(i + 1) == 'est' or self.t[i + 1:i + 3] == ['ne', 'est']):
+        if w == 'ce' and (self.at(i + 1) in ('est', 'était') or
+                          self.at(i + 1) == 'ne' and self.at(i + 2) in ('est', 'était')):
             yield 'IT', 2, i + 1                         # c'est, ce n'est pas
         v = self.value(i)
         if v:
@@ -640,6 +705,10 @@ class _P:
 
     def time_at(self, j):
         t, n = self.t, self.n
+        if t[j] == 'à' and self.at(j + 1) in ('midi', 'minuit') and j + 2 < n:    # à midi 30, à minuit pile
+            mi = 0 if t[j + 2] == 'pile' else int(t[j + 2]) if re.fullmatch(r'\d\d?', t[j + 2]) else None
+            if mi is not None and (t[j + 2] == 'pile' or 1 <= mi <= 59):
+                return ('at', 12, mi, 'PM' if t[j + 1] == 'midi' else 'AM'), j + 3
         for length in range(min(TIME_MAXLEN, n - j), 0, -1):
             key = TIME_SURF.get(tuple(t[j:j + length]))
             if key:
@@ -673,10 +742,12 @@ class _P:
                 return ('at', hp[0], mi, hp[1]), k
         return None
 
-    def tail(self, j, from_de=False):
+    def tail(self, j, key=None):
         """Everything after the object: prepositional phrases and one time, in any order.
-        from_de: the verb is one of FROM_DE, so "de ..." is FROM."""
+        key: the verb. After FROM_DE verbs "de ..." is FROM; JUSQUE verbs need "jusque" before their place.
+        "chez moi" comes back as the place ('chez', 'moi') for main() to check against the subject."""
         t, n, pps, time = self.t, self.n, {}, None
+        from_de, jusque = key in L.FROM_DE, key in L.JUSQUE
         while j < n:
             r = self.time_at(j)
             if r:
@@ -685,8 +756,18 @@ class _P:
                 time, j = r
                 continue
             w = t[j]
+            if w == 'jusque' and not jusque or jusque and t[j:j + 2] != ['à', 'côté'] and w in (
+                    'ici', 'là-bas', 'chez', 'à', 'au', 'aux'):
+                return None                              # "marcher à la gare" is not "to the station"
+            if w == 'jusque':
+                j += 1
+                w = self.at(j)
+                if w not in ('ici', 'là-bas', 'chez', 'à', 'au', 'aux') or t[j:j + 2] == ['à', 'côté']:
+                    return None
             if w == 'ici':
                 rel, v = 'LOC', ('HERE', j + 1)
+            elif w == 'chez' and self.at(j + 1) in CHEZ:
+                rel, v = 'LOC', (('chez', t[j + 1]), j + 2)
             elif w == 'là-bas':
                 rel, v = 'LOC', ('THERE', j + 1)
             elif w == 'près':
@@ -708,7 +789,7 @@ class _P:
             pps[rel], j = v
         return tuple(sorted(pps.items(), key=lambda p: RELS.index(p[0]))), time
 
-    def rest(self, m, clit, ctx='n', from_de=False):
+    def rest(self, m, clit, ctx='n', from_de=None):
         """Object and tail after the main verb. Yields (obj, pps, time).
         ctx: how the object is written: 'de' after "besoin", 'q' for FROM_DE verbs, 'neg' after "pas"."""
         if clit:
@@ -728,9 +809,16 @@ class _P:
     def main(self, base, lemma, tense, modal, clit, m):
         """The main verb (finite, participle or infinitive) has just been read; m is the next token."""
         def out(pred, obj, pps, time):
-            return dict(base, pred=pred, tense=tense, modal=modal, obj=obj, pps=pps, time=time)
+            if any(v[0] == 'chez' for _, v in pps if isinstance(v, tuple)):
+                if any(v[0] == 'chez' and v[1] != _chez(base['subj']) for _, v in pps if isinstance(v, tuple)):
+                    return                                   # "je suis chez toi" is not "at home"
+                pps = tuple((r, HOME if isinstance(v, tuple) and v[0] == 'chez' else v) for r, v in pps)
+            yield dict(base, pred=pred, tense=tense, modal=modal, obj=obj, pps=pps, time=time)
 
         t, n = self.t, self.n
+        impf = tense == 'IMPF'
+        if impf:
+            tense = 'PAST'
         if lemma == 'être':
             if clit:
                 return
@@ -739,26 +827,27 @@ class _P:
                     key = ADJ_SURF.get(tuple(t[m:m + q]))
                     tl = key and self.tail(m + q)
                     if tl:
-                        yield out(('a', key), None, *tl)
+                        yield from out(('a', key), None, *tl)
             tl = self.tail(m)
             if tl:
-                yield out(('v', 'BE_AT'), None, *tl)
+                yield from out(('v', 'BE_AT'), None, *tl)
             return
         if lemma == 'avoir' and self.at(m) == 'besoin':
             if not clit:
                 for r in self.rest(m + 1, None, 'de'):
-                    yield out(('v', 'NEED'), *r)
+                    yield from out(('v', 'NEED'), *r)
             return
         idiom = IDIOM_SURF.get((lemma, self.at(m)))
-        if idiom and not (lemma == 'aller' and tense == 'PAST'):
+        if idiom and not (lemma == 'aller' and tense == 'PAST' and not impf):
             tl = None if clit or modal else self.tail(m + 1)
             if tl:
-                yield out(('a', idiom), None, *tl)
+                yield from out(('a', idiom), None, *tl)
             return
+        if lemma == 'aller' and impf:
+            return                                           # "j'allais au parc" is not a completed trip
         key = 'HAVE' if lemma == 'avoir' else LEMMA_KEY[lemma]
-        from_de = key in L.FROM_DE
-        for r in self.rest(m, clit, 'q' if from_de else 'neg' if base['neg'] else 'n', from_de):
-            yield out(('v', key), *r)
+        for r in self.rest(m, clit, 'q' if key in L.QUANT_OBJ else 'neg' if base['neg'] else 'n', key):
+            yield from out(('v', key), *r)
 
     def infinitive(self, base, modal, tense, m, periphrastic=False):
         for clit, k, y in self.clitic(m):
@@ -784,7 +873,7 @@ class _P:
                     continue
                 base = dict(act=act, subj=subj, neg=neg)
                 if lemma in MODAL_LEMMA or lemma == 'aller' or tense == 'COND':
-                    if clit is None and not y and tense != 'FUT':
+                    if clit is None and not y and tense in ('PRES', 'COND'):
                         if tense == 'COND':
                             yield from self.infinitive(base, 'SHOULD', 'PRES', m)
                         elif lemma == 'aller':           # "je vais venir" = futur
@@ -795,7 +884,7 @@ class _P:
                         continue
                 if tense == 'PRES' and lemma in ('avoir', 'être') and self.at(m) in PART:
                     verb = PART[t[m]]
-                    if LEM[verb]['aux'] == ('A' if lemma == 'avoir' else 'E'):
+                    if verb not in STATIVE and LEM[verb]['aux'] == ('A' if lemma == 'avoir' else 'E'):
                         yield from self.there(self.main(base, verb, 'PAST', None, clit, m + 1), y, verb)
                 yield from self.there(self.main(base, lemma, tense, None, clit, m), y, lemma)
 
@@ -894,6 +983,8 @@ def parse(body, term):
     while i < len(low):
         for length in range(ADV_MAXLEN, 0, -1):
             key = ADV_SURF.get(tuple(low[i:i + length]))
+            if key == 'INSTEAD' and i + length < len(low) and low[i + length] in ('de', 'du', 'des'):
+                return None                              # "à la place de Milo" is "instead of Milo"
             if key:
                 advs.append(key)
                 i += length

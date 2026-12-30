@@ -6,8 +6,14 @@ words other than verbs), and returns None unless exactly one reading accounts fo
 
 Canonical choices made so that every meaning has its own sentence:
   * Subject pronouns are dropped for yo, tú, nosotros, vosotros. Third persons are always written
-    (él, ella, eso, ellos): a bare "llega" does not say who, so it is never read as a statement.
-    "yo" is kept with "debería", which is also the third-person form.
+    (él, ella, eso, ellos): a third-person verb with no subject does not say whether it is he, she
+    or it, so it is never read as a statement or question. "yo" is also written with forms shared
+    with the third person (yo estaba, yo debería), which are not read without a subject either.
+  * A bare tú imperative that is also a present form (trae agua = "bring water" or "he/she/it
+    brings water") is not read at all. The request is written ¡Trae agua! or with "por favor".
+  * The past of states is the imperfect (estaba, era, tenía, quería, necesitaba).
+  * People and animals tienen calor / frío and are "bajo"; things están calientes / fríos and are
+    "corto".
   * Statements and yes/no questions put the subject first; wh-questions put it after the verb group
     (and after a predicate adjective): ¿Dónde está José?, ¿Cuándo está listo el perro?
   * Objects that are names, or people and animals with a determiner, take the personal "a". Right
@@ -80,7 +86,9 @@ def _conj(inf):
         pret[2], pret[5] = irr['pret3'].split()
     fut = [irr.get('fut', inf) + e for e in 'é ás á emos éis án'.split()]
     subj = irr.get('subj') or soft(pres[0][:-1]) + ('es' if ar else 'as')
-    return dict(inf=inf, pres=pres, pret=pret, fut=fut, imp=irr.get('imp', pres[2]), subj=subj,
+    impf = irr.get('impf', '').split() or [stem + e for e in (
+        'aba abas aba ábamos abais aban' if ar else 'ía ías ía íamos íais ían').split()]
+    return dict(inf=inf, pres=pres, pret=pret, fut=fut, impf=impf, imp=irr.get('imp', pres[2]), subj=subj,
                 ger=irr.get('ger', stem + ('ando' if ar else 'iendo')),
                 part=irr.get('part', stem + ('ado' if ar else 'ido')))
 
@@ -92,16 +100,16 @@ def _lemma(spec, key=None, cop=None):
     c = _conj(inf[:-2] if refl else inf)
     return dict(c, key=key, cop=cop, refl=refl, oprep='con' if '~con' in words else None,
                 ocon='+o' if '+o' in words else '-o' if '-o' in words else None,
-                amb=c['pres'][3] == c['pret'][3])
+                amb=c['pres'][3] == c['pret'][3], stative=c['inf'] in L.STATIVE)
 
 
 V = {k: [_lemma(s.strip(), k) for s in spec.split('|')] for k, spec in L.VERB.items()}
 ESTAR, TENER, IR, QUERER = V['BE_AT'][0], V['HAVE'][0], V['GO'][0], V['WANT'][0]
-ESTAR['cop'] = 'estar'
+ESTAR['cop'], TENER['cop'] = 'estar', 'tener'      # tener calor / frío
 V['ARRIVE'][0]['cop'] = 'llegar'                    # llegar tarde / temprano = be late / early
 BARE_OBJ = (IR, V['COME'][0], V['ARRIVE'][0])       # their object never takes the personal "a"
 SER, HABER, PODER = _lemma('ser', cop='ser'), _lemma('haber'), _lemma('poder')
-COPULA = {'estar': ESTAR, 'ser': SER, 'llegar': V['ARRIVE'][0]}
+COPULA = {'estar': ESTAR, 'ser': SER, 'llegar': V['ARRIVE'][0], 'tener': TENER}
 LEMMAS = [lem for lems in V.values() for lem in lems] + [SER]
 SHOULD_W = L.SHOULD.split()
 SHOULD_SURF = {}
@@ -112,7 +120,7 @@ REFL = ['me', 'te', 'se', 'nos', 'os', 'se']
 OBJ_CL = {'1S': 'me', '2S': 'te', 'IT': 'lo', '1P': 'nos', '2P': 'os', '3P': 'los'}
 CLIT_OBJ = {'me': '1S', 'te': '2S', 'lo': 'IT', 'la': 'IT', 'nos': '1P', 'os': '2P', 'los': '3P', 'las': '3P'}
 CLITICS = set(CLIT_OBJ) | {'se'}
-TENSE_OF = {'pres': 'PRES', 'pret': 'PAST', 'fut': 'FUT'}
+TENSE_OF = {'pres': 'PRES', 'pret': 'PAST', 'fut': 'FUT', 'impf': 'PAST'}
 
 
 def _nuclei(word):
@@ -152,7 +160,7 @@ FORMS = {}                  # word -> [(lemma, tag, person index or None)]
 IMPER = {}                  # affirmative imperative, with any enclitics -> [(lemma, [clitics])]
 INF_CL = {}                 # infinitive + one enclitic -> [(lemma, clitic)]
 for _lem in LEMMAS + [HABER, PODER]:
-    for _tag in ('pres', 'pret', 'fut'):
+    for _tag in ('pres', 'pret', 'fut') + ('impf',) * _lem['stative']:
         for _i, _w in enumerate(_lem[_tag]):
             FORMS.setdefault(_w, []).append((_lem, _tag, _i))
     for _tag in ('inf', 'ger', 'part', 'subj'):
@@ -166,7 +174,7 @@ for _lem in LEMMAS:
     for _c in [None] + list(CLIT_OBJ) if _takes_clitic(_lem) else [None]:
         if _c and not _lem['refl']:
             INF_CL.setdefault(_lem['inf'] + _c, []).append((_lem, _c))
-        if _lem['key'] in NO_REQUEST or (_c == 'te' and _lem['refl']):
+        if (_lem['key'] in NO_REQUEST and (_c or not _lem['cop'])) or (_c == 'te' and _lem['refl']):
             continue
         _cl = _own + ([_c] if _c else [])
         _w = _attach(_lem['imp'], _cl)
@@ -175,6 +183,8 @@ for _lem in LEMMAS:
             assert _w not in IMPER
         IMPER.setdefault(_w, []).append((_lem, _cl))
         IMPER_W[_lem['inf'], tuple(_cl)] = _w
+# Bare imperatives that are also a present form: "llega" is "arrive!" and "(it) arrives".
+COLLIDE = {w for w, _e in IMPER.items() if any(not cl for _, cl in _e)} & {m['pres'][2] for m in LEMMAS}
 for _w in [w for w in IMPER if _plain(w) != w]:     # also accept "esperame" for "espérame"
     if _plain(_w) not in FORMS and _plain(_w) not in IMPER:
         IMPER[_plain(_w)] = IMPER[_w]
@@ -217,6 +227,7 @@ for _k, _s in L.NOUN.items():
         for _surface, _is_pl in ((_sg, False), (_pl, True)):
             assert NOUN_SURF.setdefault(_toks(_surface), (_k, _is_pl)) == (_k, _is_pl), _surface
 _alias(NOUN_SURF)
+POSSESSED = {k: s.split('|') for k, s in L.POSSESSED.items()}
 NOUN_MAXLEN = max(map(len, NOUN_SURF))
 
 
@@ -231,18 +242,31 @@ def _inflect(word):
 ADJ_COP = {k: v[0] for k, v in L.ADJ.items()}
 ADJ_PRED = {k: _inflect(v[1].split('/')[0]) for k, v in L.ADJ.items()}
 ADJ_ATTR = {k: _inflect(v[2].split('/')[0]) for k, v in L.ADJ.items()}
-ATTR_SURF = {}                       # tuple of tokens -> key, after a noun
-PRED_SURF = {'estar': {}, 'ser': {}, 'llegar': {}}      # after that copula
+ADJ_PRED_A = {k: _inflect(v[1]) for k, v in L.ADJ_ANIMATE.items()}      # for people and animals
+ADJ_ATTR_A = {k: _inflect(v[2]) for k, v in L.ADJ_ANIMATE.items()}
+ATTR_SURF, ATTR_SURF_A = {}, {}      # tuple of tokens -> key, after a noun / after a person or animal
+# after that copula: tuple of tokens -> (key, subject must be animate: True, False or None for either)
+PRED_SURF = {'estar': {}, 'ser': {}, 'llegar': {}, 'tener': {}}
 for _k, (_cop, _pred, _attr) in L.ADJ.items():
     for _w in _attr.split('/'):
         for _f in _inflect(_w):
-            assert ATTR_SURF.setdefault(_toks(_f), _k) == _k, _f
-    for _w in _pred.split('/') + _attr.split('/'):
+            for _index in (ATTR_SURF,) if _k in L.ADJ_ANIMATE else (ATTR_SURF, ATTR_SURF_A):
+                assert _index.setdefault(_toks(_f), _k) == _k, _f
+    for _w in _pred.split('/'):
         for _f in _inflect(_w):
-            assert PRED_SURF[_cop].setdefault(_toks(_f), _k) == _k, _f
-assert not set(ATTR_SURF) & set(NOUN_SURF)
-_alias(ATTR_SURF)
-for _index in PRED_SURF.values():
+            _v = (_k, False if _k in L.ADJ_ANIMATE else None)
+            assert PRED_SURF[_cop].setdefault(_toks(_f), _v) == _v, _f
+for _k, (_cop, _pred, _attr) in L.ADJ_ANIMATE.items():
+    for _f in _inflect(_attr):
+        assert ATTR_SURF_A.setdefault(_toks(_f), _k) == _k, _f
+    for _f in _inflect(_pred):
+        assert PRED_SURF[_cop].setdefault(_toks(_f), (_k, True)) == (_k, True), _f
+for _k, (_cop, _pred, _attr) in L.ADJ.items():      # "está preparado" as well as "está listo"
+    for _w in _attr.split('/'):
+        for _f in _inflect(_w):
+            PRED_SURF[_cop].setdefault(_toks(_f), (_k, False if _k in L.ADJ_ANIMATE else None))
+assert not (set(ATTR_SURF) | set(ATTR_SURF_A)) & set(NOUN_SURF)
+for _index in (ATTR_SURF, ATTR_SURF_A, *PRED_SURF.values()):
     _alias(_index)
 
 
@@ -307,7 +331,7 @@ DAYPART = {('de', 'la', 'mañana'): {h: 'AM' for h in range(1, 12)},
 DAYPART[('de', 'la', 'manana')] = DAYPART[('de', 'la', 'mañana')]
 
 KNOWN = set()
-for _index in (NOUN_SURF, ATTR_SURF, ADV_SURF, TIME_SURF, INTJ_SURF, CONN_SURF, WH_SURF, DAYPART,
+for _index in (NOUN_SURF, ATTR_SURF, ATTR_SURF_A, ADV_SURF, TIME_SURF, INTJ_SURF, CONN_SURF, WH_SURF, DAYPART,
                *PRED_SURF.values()):
     for _t in _index:
         KNOWN.update(_t)
@@ -343,6 +367,13 @@ def _past_time(time):
     return bool(time) and time[0] == 't' and time[1] in L.TIME_PAST
 
 
+def _animate(v):
+    """A person or an animal? Decides tener calor / estar caliente and bajo / corto."""
+    if isinstance(v, str):
+        return v != 'IT'
+    return v.head in ANIMATE if isinstance(v, NP) else True
+
+
 def _a_is_object(lem):
     """After this verb with no object yet, is "a" + person an object rather than a destination?"""
     return lem['ocon'] != '-o' and not lem['oprep'] and not any(lem is m for m in BARE_OBJ)
@@ -357,25 +388,28 @@ def _home(np):
     return np == NP('HOME', 'def')
 
 
-def r_np(np):
+def r_np(np, prep=False):
+    """prep: directly after a preposition, where the plain definite HOME is "casa" (en casa)."""
     if _home(np):
-        return 'casa'                               # en casa, a casa
+        return 'casa' if prep else 'el hogar'
     plural = np.num >= 1
     form = (NOUN_G[np.head] == 'f') + 2 * plural
     det = DET_W[np.det][form]
     if np.head in L.EL_FEM and not plural and np.det in ('def', 'indef'):
         det = DET_W[np.det][0]                      # el agua, un agua
-    if np == NP('HOUSE', 'bare'):
-        det = 'alguna'                              # bare "casa" means "home"
-    words = [det, str(np.num) if np.num >= 2 else '', NOUN_PL[np.head] if plural else NOUN_SG[np.head],
-             ADJ_ATTR[np.adj][form] if np.adj else '']
-    return ' '.join(w for w in words if w)
+    if np == NP('HOUSE', 'bare') and prep:
+        det = 'alguna'                              # "en casa" is "at home"
+    noun = NOUN_PL[np.head] if plural else NOUN_SG[np.head]
+    if np.head in POSSESSED and np.det in ('my', 'your', 'our'):
+        noun = POSSESSED[np.head][plural]           # mi hijo
+    adj = (ADJ_ATTR_A if np.adj in ADJ_ATTR_A and np.head in ANIMATE else ADJ_ATTR)[np.adj][form] if np.adj else ''
+    return ' '.join(w for w in (det, str(np.num) if np.num >= 2 else '', noun, adj) if w)
 
 
 def r_prep(prep, v):
     """Preposition + value, with conmigo / contigo and al / del."""
     if isinstance(v, NP):
-        text = r_np(v)
+        text = r_np(v, prep=True)
         if text.startswith('el ') and (prep == 'a' or prep.endswith(' de')):
             return prep + 'l ' + text[3:]
         return prep + ' ' + text
@@ -406,16 +440,14 @@ def render(item):
     pi = _agr(c.subj)
     wh = c.act in ('WHERE', 'WHEN', 'WHAT')
     if kind == 'a':
-        lem = COPULA[ADJ_COP[key]]
+        animate = key in L.ADJ_ANIMATE and _animate(c.subj)
+        lem = COPULA[L.ADJ_ANIMATE[key][0] if animate else ADJ_COP[key]]
     else:
         lem = next(m for m in V[key] if m['ocon'] != ('-o' if c.obj is not None else '+o'))
+    imperfect = c.tense == 'PAST' and lem['stative']
+    shared13 = imperfect or c.modal == 'SHOULD'     # estaba, debería: yo or él
 
-    if isinstance(c.subj, str):
-        subj = SUBJ_W[c.subj] if c.subj in KEPT or (c.subj == '1S' and c.modal == 'SHOULD') else ''
-    else:
-        subj = r_np(c.subj) if isinstance(c.subj, NP) else c.subj[1]
-
-    clitics, obj = ([REFL[pi]] if lem['refl'] else []), ''
+    clitics, obj, marked = ([REFL[pi]] if lem['refl'] else []), '', True
     if c.obj is not None:
         if lem['oprep']:
             obj = r_prep(lem['oprep'], c.obj)
@@ -425,21 +457,33 @@ def render(item):
             marked = _personal(c.obj) and not any(lem is m for m in BARE_OBJ)
             obj = r_prep('a', c.obj) if marked else r_np(c.obj) if isinstance(c.obj, NP) else c.obj[1]
 
+    subj = ''
+    if isinstance(c.subj, NP):
+        subj = r_np(c.subj)
+    elif not isinstance(c.subj, str):
+        subj = c.subj[1]
+    elif c.subj in KEPT or (c.subj == '1S' and shared13):
+        subj = SUBJ_W[c.subj]
+
     no = ['no'] if c.neg else []
     shared = pi == 3 and lem['amb']                 # llegamos: present and preterite
+    shout = False
     if c.act == 'R':
         group = no + clitics + [lem['subj']] if c.neg else [IMPER_W[lem['inf'], tuple(clitics)]]
+        shout = group[0] in COLLIDE and not c.polite        # ¡Trae agua! is not "it brings water"
     elif c.modal:
         modal = {'CAN': PODER['pres'], 'WANT': QUERER['pres'], 'MUST': TENER['pres'], 'SHOULD': SHOULD_W}[c.modal]
         group = no + clitics + [modal[pi]] + (['que'] if c.modal == 'MUST' else []) + [lem['inf']]
     elif c.tense == 'FUT':
         group = no + clitics + [lem['fut'][pi]]
+    elif imperfect:
+        group = no + clitics + [lem['impf'][pi]]
     elif c.tense == 'PAST':
         plain = not shared or _past_time(c.time)
         group = no + clitics + ([lem['pret'][pi]] if plain else ['hemos', lem['part']])
     else:
         plain = not (shared and _past_time(c.time))
-        if c.act == 'S' and subj == lem['pres'][pi]:
+        if c.act in ('S', 'Q') and subj == lem['pres'][pi]:
             plain = False                           # "Cocina cocina." would also be "cook kitchen"
         group = no + clitics + ([lem['pres'][pi]] if plain else [ESTAR['pres'][pi], lem['ger']])
 
@@ -448,7 +492,7 @@ def render(item):
             form = (NOUN_G[c.subj.head] == 'f') + 2 * (c.subj.num >= 1)
         else:
             form = (c.subj == '3SF') + 2 * (pi >= 3)
-        group.append(ADJ_PRED[key][form])
+        group.append((ADJ_PRED_A if animate else ADJ_PRED)[key][form])
 
     loc = 'en' if kind == 'a' else _locprep(lem)
     # right after the verb, "a Ana" would be read as its object
@@ -475,7 +519,7 @@ def render(item):
     else:
         words += [subj] + front + group + tail + back
     body = cap(' '.join(w for w in words if w)) + (', por favor' if c.polite else '')
-    return '¿' + body + '?' if wh or c.act == 'Q' else body + '.'
+    return '¿' + body + '?' if wh or c.act == 'Q' else '¡' + body + '!' if shout else body + '.'
 
 
 # ---------- parsing ----------
@@ -492,8 +536,8 @@ class _P:
             v = 1
         return v
 
-    def np(self, i, adj_ok=True):
-        """[determiner] [count] noun [adjective]"""
+    def np(self, i, adj_ok=True, prep=False):
+        """[determiner] [count] noun [adjective]. prep: directly after a preposition."""
         t, n, j = self.t, self.n, i
         det = det_plural = None
         if j < n and t[j] in DET_SURF:
@@ -511,9 +555,10 @@ class _P:
         head, plural = hit
         k, adj = j + length, None
         if adj_ok:
+            index = ATTR_SURF_A if head in ANIMATE else ATTR_SURF
             for length in (2, 1):
-                if k + length <= n and tuple(t[k:k + length]) in ATTR_SURF:
-                    adj, k = ATTR_SURF[tuple(t[k:k + length])], k + length
+                if k + length <= n and tuple(t[k:k + length]) in index:
+                    adj, k = index[tuple(t[k:k + length])], k + length
                     break
         if det is not None and det_plural != plural:
             return None
@@ -531,8 +576,8 @@ class _P:
             det = 'indef' if plural else 'bare'
         elif det is None:
             det = 'bare'
-            if (head, num, adj) == ('HOUSE', 0, None) and qty is None:
-                head, det = 'HOME', 'def'           # "casa" with nothing around it
+            if (head, num, adj) == ('HOUSE', 0, None) and qty is None and prep:
+                head, det = 'HOME', 'def'           # en casa, a casa
         return NP(head, det, num, adj), k
 
     def name(self, i):
@@ -541,12 +586,12 @@ class _P:
             return ('name', o), i + 1
         return None
 
-    def value(self, i, pro):
+    def value(self, i, pro, prep=True):
         if i >= self.n:
             return None
         if pro and self.t[i] in PRON_SURF:
             return ('pro', PRON_SURF[self.t[i]]), i + 1
-        return self.name(i) or self.np(i)
+        return self.name(i) or self.np(i, prep=prep)
 
     def subject(self, i, adj_ok=True):
         if i >= self.n:
@@ -619,18 +664,19 @@ class _P:
         return tuple(sorted(pps.items(), key=lambda p: RELS.index(p[0]))), time
 
     def rest(self, k, lem, clitic):
-        """Object and tail after the verb group (and subject). Yields (obj, pps, time)."""
+        """Object and tail after the verb group (and subject). Yields (obj, pps, time, marked);
+        marked: the object cannot be taken for a subject (a clitic, or after "a" / "con")."""
         t, n, loc = self.t, self.n, _locprep(lem)
         if clitic is not None:
             tl = self.tail(k, loc) if _takes_clitic(lem) else None
             if tl:
-                yield (('pro', clitic),) + tl
+                yield (('pro', clitic),) + tl + (True,)
             return
         marked = lem['oprep'] and k < n and (t[k] == lem['oprep'] or t[k] in WITH_ME)
         if lem['ocon'] != '+o' and not marked:
             tl = self.tail(k, loc, not _a_is_object(lem))
             if tl:
-                yield (None,) + tl
+                yield (None,) + tl + (True,)
         if lem['ocon'] == '-o' or k >= n:
             return
         if lem['oprep']:
@@ -645,11 +691,11 @@ class _P:
             if v and not _personal(v[0]):
                 v = None
         else:
-            v = self.value(k, pro=False)            # the personal "a" may be missing
+            v = self.value(k, pro=False, prep=False)    # the personal "a" may be missing
         if v:
             tl = self.tail(v[1], loc)
             if tl:
-                yield (v[0],) + tl
+                yield (v[0],) + tl + (bool(lem['oprep']) or t[k] == 'a',)
 
     def infinitive(self, j, tense, modal, pi, neg, cl, nonull=False):
         if j >= self.n:
@@ -676,11 +722,13 @@ class _P:
         nxt = t[j + 1] if j + 1 < n else None
         for pi in SHOULD_SURF.get(t[j], ()):
             # debería is yo or él: without a subject it does not say who
-            yield from self.infinitive(j + 1, 'PRES', 'SHOULD', pi, neg, cl, nonull=len(SHOULD_SURF[t[j]]) > 1)
+            yield from self.infinitive(j + 1, 'PRES', 'SHOULD', pi, neg, cl, nonull=pi in (0, 2))
         for lem, tag, pi in FORMS.get(t[j], ()):
             if tag not in TENSE_OF:
                 continue
-            yield lem, TENSE_OF[tag], None, pi, neg, cl, j + 1, pi == 3 and tag != 'fut' and lem['amb'], False
+            # estaba is yo or él: without a subject it does not say who
+            yield (lem, TENSE_OF[tag], None, pi, neg, cl, j + 1, pi == 3 and tag in ('pres', 'pret') and lem['amb'],
+                   tag == 'impf' and pi in (0, 2))
             if tag != 'pres':
                 continue
             if lem is HABER or lem is ESTAR:
@@ -724,22 +772,26 @@ class _P:
             return
         clitic = CLIT_OBJ[cl[0]] if cl else None
 
-        def subjects(k, adj_ok=True):
+        wh = act in ('WHERE', 'WHEN', 'WHAT')
+
+        def subjects(k, adj_ok=True, verbal=False):
             if subj is not None:
                 if _agr(subj) == pi and adj_ok:
                     yield subj, k
                 return
+            # no subject: only yo, tú, nosotros, vosotros. "Compró el pan" is he, she or it.
             if pi in NULL and not nonull and adj_ok:
                 yield NULL[pi], k
-            if post:                                # ¿Dónde está José?
+            if wh or act == 'Q':                    # ¿Dónde está José? ¿Viene Ana?
                 s = self.subject(k, adj_ok)
-                if s and _agr(s[0]) == pi:
+                # "¿Tiene la llave?": a thing after the verb is the object of an unnamed he or she
+                if s and _agr(s[0]) == pi and (wh or not verbal or isinstance(s[0], str) or _personal(s[0])):
                     yield s
 
         found = []
         if lem['key'] and lem['key'] != 'BE_AT':
-            for s, k in subjects(j):
-                for obj, pps, time in self.rest(k, lem, clitic):
+            for s, k in subjects(j, verbal=True):
+                for obj, pps, time, _ in self.rest(k, lem, clitic):
                     found.append((('v', lem['key']), s, obj, pps, time))
         if clitic is None and lem is ESTAR:
             for s, k in subjects(j):
@@ -748,22 +800,23 @@ class _P:
                     found.append((('v', 'BE_AT'), s, None) + tl)
         if clitic is None and lem['cop']:
             index = PRED_SURF[lem['cop']]
+
             for length in (2, 1):
-                adj = index.get(tuple(self.t[j:j + length])) if j + length <= self.n else None
-                if adj:
+                hit = index.get(tuple(self.t[j:j + length])) if j + length <= self.n else None
+                if hit:
                     for s, k in subjects(j + length):
                         tl = self.tail(k, 'en')
-                        if tl:
-                            found.append((('a', adj), s, None) + tl)
+                        if tl and hit[1] in (None, _animate(s)):
+                            found.append((('a', hit[0]), s, None) + tl)
             # ¿Está el sendero abierto? Not in wh-questions with estar or llegar, where an adjective
             # after the subject belongs to it: ¿Dónde está el perro cansado?
             if lem['cop'] == 'ser' or (lem['cop'] == 'estar' and act == 'Q'):
                 for s, k in subjects(j, adj_ok=False):
                     for length in (2, 1):
-                        adj = index.get(tuple(self.t[k:k + length])) if k + length <= self.n else None
-                        tl = self.tail(k + length, 'en') if adj else None
+                        hit = index.get(tuple(self.t[k:k + length])) if k + length <= self.n else None
+                        tl = self.tail(k + length, 'en') if hit and hit[1] in (None, _animate(s)) else None
                         if tl:
-                            found.append((('a', adj), s, None) + tl)
+                            found.append((('a', hit[0]), s, None) + tl)
         for pred, s, obj, pps, time in found:
             if self.pre:
                 if time:
@@ -776,7 +829,7 @@ class _P:
 
     def statement(self):
         s = self.subject(0)
-        if s and self.t[:1] != self.t[1:2]:         # "Cocina cocina": cook kitchen, not kitchen cooks
+        if s and self.t[:1] != self.t[1:2]:         # "cocina cocina": the first word is the verb
             for g in self.groups(s[1]):
                 yield from self.finish(g, s[0], 'S')
         for g in self.groups(0):
@@ -785,7 +838,7 @@ class _P:
     def question(self, act, start):
         if act == 'Q':
             s = self.subject(0)
-            if s:
+            if s and self.t[:1] != self.t[1:2]:
                 for g in self.groups(s[1]):
                     yield from self.finish(g, s[0], 'Q')
         for g in self.groups(start):
@@ -812,9 +865,10 @@ def _cut(low, orig, index, maxlen):
 
 
 def parse(body, term):
-    low, orig = [], []
+    low, orig, shout = [], [], term == '!'
     for tok in tokenize(body):
         if tok in (',', '¿', '¡'):
+            shout = shout or tok == '¡'
             continue
         w = tok.lower().replace('’', "'")
         if w in L.CONTRACT:
@@ -853,13 +907,18 @@ def parse(body, term):
     if term == '?':
         found = list(p.question(act, start))
     else:
-        found = list(p.statement()) + list(p.request())
+        found = list(p.statement())
+        if shout or polite or p.t[0] not in COLLIDE:    # a bare "llega" could be "(he) arrives"
+            found += p.request()
     readings = set()
     for d in found:
         try:
             readings.add(validate(Clause(**d, advs=advs, conn=conn, polite=polite and d['act'] == 'R')))
         except ValueError:
             pass
+    if (shout or polite) and term != '?':
+        # ¡Trae agua! and "trae agua, por favor" are requests
+        readings = {r for r in readings if r.act == 'R'} or readings
     return readings.pop() if len(readings) == 1 else None
 
 

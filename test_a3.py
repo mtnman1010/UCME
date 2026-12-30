@@ -73,7 +73,7 @@ def test_codec(codes):
         packet = wire.encode(items)
         for src in codes:
             text = codec.render(items, src)
-            if guards.blocked(src, text):
+            if guards.blocked(src, text) or any(guards.implausible(src, i) for i in items):
                 assert any(i[0] == 'lit' for i in codec.analyze(text, src)), (src, text)   # refused, not guessed
                 continue
             assert codec.pack(text, src) == packet, (src, text)
@@ -89,7 +89,7 @@ def test_codec(codes):
     assert codec.unpack(codec.pack('zzz qqq.', en), en) == 'zzz qqq.'
     # Guards: a sentence-initial common word is not a name; an ambiguous word is not guessed.
     for code, text in [('en', 'Who has the map?'), ('en', 'Someone has the keys.'), ('es', '¿Quién tiene el mapa?'),
-                       ('es', 'Yo llevo la tienda.'), ('fr', 'Qui a la carte ?'), ('fr', "Je l'ai retrouvé."),
+                       ('es', 'Yo llevo la tienda.'), ('es', '¿Cuándo compra el pan?'), ('es', 'Compró el pan.'), ('fr', 'Qui a la carte ?'), ('fr', "Je l'ai retrouvé."), ('fr', 'Je suis à la maison.'),
                        ('fr', 'Je vais au café.')]:
         if code in codes:
             assert all(i[0] == 'lit' for i in codec.analyze(text, code)), (code, text)
