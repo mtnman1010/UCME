@@ -295,13 +295,6 @@ KNOWN.update(FIN, PART, INF, IMP, UNIT_SURF, SUBJ_SURF, CLIT, DISJ, DETS, PREPS,
              'plusieurs peu pile midi minuit jusque lui pendant h heure heures matin soir après-midi cela ça y en'.split())
 
 
-def zdict():
-    words = [' '.join(k) for index in (NOUN_SURF, ADJ_SURF, ADV_SURF, TIME_SURF, INTJ_SURF) for k in index]
-    words += list(FIN) + list(PART) + list(INF)
-    words += ("je tu il elle ça nous vous ils ne pas est-ce que qu'est-ce où quand le la les un une des du "
-              "de mon ton notre ce cette à au aux dans près avec depuis pendant s'il te plaît j'ai c'est").split()
-    return ' '.join(words).encode('utf8')
-
 
 # ---------- rendering ----------
 def _agr(subj):

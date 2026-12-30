@@ -32,7 +32,30 @@ def test_wire():
             raise AssertionError('accepted trailing byte')
     lit = (('lit', 'fr', 'Ça marche, à plus ! 🐕'), ('emoji', '👍'))
     assert wire.decode(wire.encode(lit)) == lit
+    test_text_model()
     print('wire: round trip and malformed-packet checks passed')
+
+
+def test_text_model():
+    from a3 import textmodel
+    lines = ['See you at 7.', 'on my way', 'Ça marche, à plus !', '¿Dónde estás?', 'ok 👍']
+    models = {'en': textmodel.Model(lines, set(''.join(lines)))}
+    models.update(codec.models())
+    rng = random.Random(7)
+    chars = 'abcdefghij eèñ¿?!.,:\'’0123456789ABC👍🐕\u4e2d\U0001F9ED\t'
+    for n in range(3000):
+        lang = rng.choice(sorted(models))
+        text = rng.choice(lines) if n % 3 == 0 else ''.join(rng.choice(chars) for _ in range(rng.randint(1, 90)))
+        items = (('lit', lang, text), ('emoji', '👍'), ('lit', lang, text[::-1]))[:rng.randint(1, 3)]
+        packet = wire.encode(items, models)
+        assert wire.decode(packet, models) == items, (lang, text)
+        assert len(packet) <= len(wire.encode(items)), 'model made a literal bigger than raw'
+    for n in range(3000):                       # garbage must fail cleanly or decode, never hang or crash
+        junk = bytes([rng.randrange(192, 256)] + [rng.randrange(256) for _ in range(rng.randint(0, 30))])
+        try:
+            wire.decode(junk, models)
+        except ValueError:
+            pass
 
 
 def test_language(code, n):

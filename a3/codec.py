@@ -6,7 +6,7 @@ literal text in the source language, so the worst case is "not translated", neve
 """
 import importlib
 import re
-from . import guards, wire
+from . import guards, textmodel, wire
 from .concepts import RANK
 from .model import Clause, LANGS
 
@@ -33,8 +33,8 @@ def available():
     return out
 
 
-def zdicts():
-    return {code: lang(code).zdict() for code in available()}
+def models():
+    return textmodel.models(tuple(available()))
 
 
 def _stable(mod, item):
@@ -90,7 +90,7 @@ def analyze(text, code):
 
 
 def pack(text, code):
-    return wire.encode(analyze(text, code), zdicts())
+    return wire.encode(analyze(text, code), models())
 
 
 def render(items, code):
@@ -99,7 +99,7 @@ def render(items, code):
 
 
 def unpack(data, code):
-    return render(wire.decode(data, zdicts()), code)
+    return render(wire.decode(data, models()), code)
 
 
 def coverage(items):

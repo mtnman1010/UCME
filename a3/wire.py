@@ -6,10 +6,11 @@ Layout (fixed fields; this is the baseline that later rounds will entropy-code):
   Trailing zero bytes are not sent. The decoder reads zeros past the end, and a zero reads as
   "nothing more" in every optional field. The transport must supply the exact length.
   item kind              2 bits: 0 clause, 1 interjection, 2 emoji, 3 literal
+  literal                language 2 bits, then 1 bit: 0 = characters coded by textmodel.py, ending
+                         with its end-of-text symbol; 1 = raw UTF-8 with a 6- or 12-bit length
 Concept codes are prefix codes by table rank: 0+5 bits, 10+8 bits, 11+13 bits.
 Numbers: 0+4 bits (0-15), 10+7 bits (16-143), 11+16 bits.
 """
-import zlib
 from .concepts import TABLES, RANK
 from .model import (Clause, NP, ACTS, TENSES, MODALS, CONNS, PERSONS, OBJ_PERSONS, DETS, RELS, UNITS,
                     PERIODS, LANGS, default_subject, validate)
@@ -264,22 +265,47 @@ def get_clause(r):
     return Clause(act, pred, tense, neg, modal, polite, subj, obj, tuple(pps), time, advs, conn)
 
 
-def _deflate(raw, zdict):
-    c = zlib.compressobj(9, zlib.DEFLATED, -15, zdict=zdict) if zdict else zlib.compressobj(9, zlib.DEFLATED, -15)
-    return c.compress(raw) + c.flush()
+def put_literal(w, lang, text, model):
+    """Model-coded characters when a model exists and is smaller; otherwise raw UTF-8 with a length."""
+    raw = text.encode('utf8')
+    if len(raw) >= 4096:
+        raise ValueError('literal too long')
+    plain = W()
+    plain.flag(True)
+    plain.flag(len(raw) >= 64)
+    plain.put(len(raw), 12 if len(raw) >= 64 else 6)
+    put_bytes(plain, raw)
+    best = plain
+    if model is not None:
+        coded = W()
+        coded.flag(False)
+        try:
+            model.encode(text, coded)
+            if len(coded.bits) < len(plain.bits):
+                best = coded
+        except ValueError:
+            pass
+    w.put(3, 2); w.put(LANGS.index(lang), 2)
+    w.bits.extend(best.bits)
 
 
-def _inflate(data, zdict):
-    d = zlib.decompressobj(-15, zdict=zdict) if zdict else zlib.decompressobj(-15)
-    out = d.decompress(data) + d.flush()
-    if not d.eof or d.unused_data:
-        raise ValueError('literal stream')
-    return out
+def get_literal(r, models):
+    lang = LANGS[_idx(r.get(2), LANGS)]
+    if r.flag():
+        try:
+            text = get_bytes(r, r.get(12) if r.flag() else r.get(6)).decode('utf8')
+        except UnicodeDecodeError:
+            raise ValueError('literal') from None
+    else:
+        if lang not in models:
+            raise ValueError('no text model for ' + lang)
+        text = models[lang].decode(r)
+    return ('lit', lang, text)
 
 
-def encode(items, zdicts=None):
-    """items: non-empty sequence of valid items. zdicts: optional {lang: bytes} shared dictionaries."""
-    zdicts = zdicts or {}
+def encode(items, models=None):
+    """items: non-empty sequence of valid items. models: optional {lang: textmodel.Model} for literals."""
+    models = models or {}
     if not items:
         raise ValueError('empty message')
     w = W()
@@ -295,21 +321,12 @@ def encode(items, zdicts=None):
         elif item[0] == 'emoji':
             w.put(2, 2); put_rank(w, 'emoji', item[1])
         else:
-            _, lang, text = item
-            raw = text.encode('utf8')
-            packed = _deflate(raw, zdicts.get(lang))
-            body = packed if len(packed) < len(raw) else raw
-            w.put(3, 2); w.put(LANGS.index(lang), 2); w.flag(body is packed)
-            if len(body) < 64:
-                w.flag(False); w.put(len(body), 6)
-            else:
-                w.flag(True); w.put(len(body), 12)
-            put_bytes(w, body)
+            put_literal(w, item[1], item[2], models.get(item[1]))
     return w.bytes()
 
 
-def decode(data, zdicts=None):
-    zdicts = zdicts or {}
+def decode(data, models=None):
+    models = models or {}
     if not data or (len(data) > 1 and data[-1] == 0):
         raise ValueError('empty or non-canonical length')
     r = R(data)
@@ -326,15 +343,7 @@ def decode(data, zdicts=None):
         elif kind == 2:
             item = ('emoji', get_rank(r, 'emoji'))
         else:
-            lang = LANGS[_idx(r.get(2), LANGS)]
-            packed = r.flag()
-            n = r.get(12) if r.flag() else r.get(6)
-            body = get_bytes(r, n)
-            try:
-                text = (_inflate(body, zdicts.get(lang)) if packed else body).decode('utf8')
-            except (zlib.error, UnicodeDecodeError):
-                raise ValueError('literal') from None
-            item = ('lit', lang, text)
+            item = get_literal(r, models)
         items.append(validate(item))
         if not r.flag():
             break                      # stop bit; it and everything after it may be implied zeros

@@ -5,7 +5,6 @@ A language module exposes:
                                      Return None unless exactly one reading consumes every token.
   render(item) -> str                a complete sentence for a Clause or interjection
   CONJ                               {word: CONNS key} for words that may start a clause
-  zdict() -> bytes                   shared dictionary for literal fallback text in this language
 """
 import re
 

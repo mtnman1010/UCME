@@ -37,7 +37,7 @@ def score(path, langs, misses):
             text = row[lang]
             raw = text.encode('utf8')
             items = codec.analyze(text, lang)
-            packet = wire.encode(items, codec.zdicts())
+            packet = wire.encode(items, codec.models())
             if codec.unpack(packet, lang) != codec.render(items, lang):
                 raise AssertionError((path, n, lang))
             s, l = codec.coverage(items)

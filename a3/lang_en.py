@@ -100,11 +100,6 @@ def locprep(vkey):
     return V[vkey]['loc'] or ('to' if vkey in MOTION else 'at')
 
 
-def zdict():
-    words = [' '.join(k) for index in (NOUN_SURF, ADJ_SURF, ADV_SURF, TIME_SURF, INTJ_SURF) for k in index]
-    words += list(VFORM) + 'I am you are he is she it we they will not do does did can should please the a my your'.split()
-    return ' '.join(words).encode('utf8')
-
 
 # ---------- rendering ----------
 def _agr(subj):

@@ -44,7 +44,7 @@ Bit-packed and not byte-aligned ([wire.py](wire.py)). Fields have fixed widths i
 - Defaults cost one bit: the subject is "I" in statements and "you" in questions unless stated.
 - Numbers are exact: 5 bits up to 15, 9 bits up to 143, 18 bits beyond. Clock times keep hour, minute and whether the sender said am or pm.
 - Names are spelled out as UTF-8 with a 5-bit length.
-- Literal text carries its language and is deflated against a small shared dictionary when that is shorter.
+- Literal text carries its language and is coded character by character with [textmodel.py](textmodel.py): a per-language model built from the training text in `corpus/`, driving an arithmetic coder. Both devices hold the same training text. The model is static and never learns from messages. Raw UTF-8 is used when that is shorter.
 
 ## Encoding without a human
 
@@ -60,7 +60,7 @@ So the failure mode is "not translated", not "mistranslated". The check proves t
 
 ## Language modules
 
-Each language has `lex_<lang>.py` (words and forms) and `lang_<lang>.py` (`parse`, `render`, `CONJ`, `zdict`). Rendering is canonical: one fixed sentence per meaning. Parsing accepts that sentence plus common variants. Every module must render every legal item and parse its own rendering back to the identical item; `test_a3.py` checks this on 20,000 random meanings per language and checks that all languages produce the same bytes for the same meaning.
+Each language has `lex_<lang>.py` (words and forms) and `lang_<lang>.py` (`parse`, `render`, `CONJ`). Rendering is canonical: one fixed sentence per meaning. Parsing accepts that sentence plus common variants. Every module must render every legal item and parse its own rendering back to the identical item; `test_a3.py` checks this on 20,000 random meanings per language and checks that all languages produce the same bytes for the same meaning.
 
 ## Design notes for later rounds
 

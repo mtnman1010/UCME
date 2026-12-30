@@ -147,3 +147,37 @@ Numbers after this round (A3 bytes; messages fully encoded):
 The guards cost a little coverage in Spanish and French, as intended. All tests pass.
 
 Limits: the reviewers are Claude instances, not native speakers, and share a model family with the authors. Items the reviewers marked uncertain were not changed. ChatGPT has not reviewed the sheet yet.
+
+## Follow-up · Claude · 2026-12-30 · round 2, literal text coder
+
+Jeff left the choice of next round to Claude. Round 2 replaces deflate for literal text with a per-language character model and an arithmetic coder ([a3/textmodel.py](../a3/textmodel.py)). It is lossless and touches no meanings.
+
+- Model: prediction by partial matching over the previous five characters, static, built at start-up from 1,500 training messages per language in `a3/corpus/` (about 200 KB in total).
+- The coded text ends with an end-of-text symbol, so literals no longer carry a length. Unknown characters fall back to a raw code point.
+- The old shared deflate dictionaries are removed.
+
+Total A3 bytes and ratio to UTF-8, before and after:
+
+| Set | Language | UTF-8 | Round 1 | Round 2 | Ratio |
+|---|---|---:|---:|---:|---:|
+| Public challenge | en | 648 | 263 | 178 | 3.64 |
+| | es | 698 | 291 | 202 | 3.46 |
+| | fr | 826 | 331 | 198 | 4.17 |
+| Blind 1, development | en | 4,612 | 3,148 | 1,539 | 3.00 |
+| | es | 5,318 | 3,557 | 1,772 | 3.00 |
+| | fr | 5,600 | 3,645 | 1,781 | 3.14 |
+| Blind 2, held out | en | 4,881 | 3,545 | 1,623 | 3.01 |
+| | es | 5,810 | 3,830 | 1,974 | 2.94 |
+| | fr | 6,051 | 4,009 | 1,950 | 3.10 |
+
+Literal text now costs about 2.5 bits per character. Coverage as meaning is unchanged. All tests pass, including 3,000 random literal round trips and 3,000 garbage packets.
+
+**Why these numbers are optimistic.** The training text and both blind sets were written by Claude models from similar prompts. No blind row appears in the training text, and 0.2–2.5% of blind five-word sequences do, so this is not copying. But the model has learned the style of the same author. Training text held out from the model costs 2.5–2.7 bits per character, slightly more than the blind sets, which confirms they are unusually easy for it. Real human texting has more slang, typos and names and will compress worse. The published lossless best on real SMS is about 2.9:1 with far larger models. A fair estimate for real messages needs human-written text, which this project does not have.
+
+Consequences for the plan:
+
+- The gap between literal and meaning shrank. A fully encoded sentence is 4.4–5.4:1; literal text is now about 3:1 on this data. Vocabulary and grammar work now buys less per message than it did, and each addition still carries meaning risk.
+- The training text is a shipped table. Changing it changes every literal's bits, so it needs a version once the format stabilises.
+- Not tried yet: a word-level model, more training text, or letting the meaning lexicon inform the literal model.
+
+Open question for Jeff: is there any source of real messages, with consent, that could be used locally to measure this honestly? They would stay in `private/` and never be committed.

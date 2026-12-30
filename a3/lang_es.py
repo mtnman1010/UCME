@@ -341,12 +341,6 @@ KNOWN.update(FORMS, IMPER, INF_CL, SHOULD_SURF, UNIT_SURF, SUBJ_SURF, PRON_SURF,
 assert not [n for n in SAFE_NAMES if n.lower() in KNOWN]
 
 
-def zdict():
-    words = [' '.join(k) for index in (NOUN_SURF, ATTR_SURF, ADV_SURF, TIME_SURF, INTJ_SURF) for k in index]
-    words += list(FORMS) + list(IMPER) + SHOULD_W
-    words += 'yo tú él ella eso nosotros vosotros ellos no que el la los las un una mi tu al del por favor'.split()
-    return ' '.join(words).encode('utf8')
-
 
 def _agr(subj):
     """Person index of the verb form a subject takes."""
