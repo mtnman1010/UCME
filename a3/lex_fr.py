@@ -11,6 +11,9 @@ Choices made so that every meaning has exactly one rendering (see lang_fr.py for
   INSTEAD is "à la place"                        ("plutôt" also means "rather", so it is not accepted)
   FULL is "plein", but "rassasié" after the copula for a person or animal ("je suis plein" is "I'm drunk")
   ICE is "glace" as a mass (la glace, de la glace, cette glace) and "glaçon(s)" when counted or owned
+  ALWAYS is "tout le temps"                      ("toujours" stays STILL; it is not read as ALWAYS)
+  DO is "faire", so MAKE is "préparer"; LOVE is "aimer", so LIKE is "apprécier"; CLASS is "leçon"
+  because "cours" is also the plural of "cour" (YARD); VACATION is "congé" ("vacances" has no singular)
   THERE is "là-bas"                              (plain "là" usually means "here", so it is not accepted)
   BREAKFAST is "petit-déjeuner"; "petit déjeuner" is accepted, and "small lunch" is "déjeuner petit"
 """
@@ -26,6 +29,14 @@ VERB = {
     'CHARGE': 'charger', 'FIX': 'réparer', 'OPEN': 'ouvrir', 'CLOSE': 'fermer', 'START': 'commencer',
     'FINISH': 'finir', 'CANCEL': 'annuler', 'CHANGE': 'changer', 'USE': 'utiliser', 'PAY': 'payer',
     'CARRY': 'porter', 'WASH': 'laver', 'COOK': 'cuisiner', 'DRIVE': 'conduire',
+    # Round 3. "faire" is DO, so MAKE is "préparer". "aimer" is LOVE, so LIKE is "apprécier".
+    # REMEMBER, HAPPEN and REST are reflexive: se rappeler, se passer, se reposer (see REFLEXIVE).
+    'DO': 'faire', 'MAKE': 'préparer', 'GET': 'obtenir', 'KNOW': 'savoir', 'LIKE': 'apprécier', 'LOVE': 'aimer',
+    'TALK': 'parler', 'PLAN': 'organiser', 'ORDER': 'commander', 'VISIT': 'visiter', 'TRY': 'essayer',
+    'WATCH': 'regarder', 'READ': 'lire', 'PLAY': 'jouer', 'RUN': 'courir', 'RIDE': 'rouler',
+    'REMEMBER': 'rappeler', 'TEXT': 'texter', 'HAPPEN': 'passer', 'REST': 'reposer', 'CLEAN': 'nettoyer',
+    'BOOK': 'réserver', 'SELL': 'vendre', 'LEARN': 'apprendre', 'WIN': 'gagner', 'STOP': 'arrêter',
+    'WRITE': 'écrire', 'TRAVEL': 'voyager', 'CELEBRATE': 'fêter',
 }
 
 # infinitive -> (present je tu il nous vous ils, future stem, past participle, auxiliary A|E, tu imperative)
@@ -60,7 +71,25 @@ CONJ = {
     'payer': ('paie paies paie payons payez paient', 'paier', 'payé', 'A', 'paie'),
     'récupérer': ('récupère récupères récupère récupérons récupérez récupèrent', 'récupérer', 'récupéré', 'A',
                   'récupère'),
+    'faire': ('fais fais fait faisons faites font', 'fer', 'fait', 'A', 'fais'),
+    'obtenir': ('obtiens obtiens obtient obtenons obtenez obtiennent', 'obtiendr', 'obtenu', 'A', 'obtiens'),
+    'savoir': ('sais sais sait savons savez savent', 'saur', 'su', 'A', 'sache'),
+    'essayer': ('essaie essaies essaie essayons essayez essaient', 'essaier', 'essayé', 'A', 'essaie'),
+    'lire': ('lis lis lit lisons lisez lisent', 'lir', 'lu', 'A', 'lis'),
+    'courir': ('cours cours court courons courez courent', 'courr', 'couru', 'A', 'cours'),
+    'rappeler': ('rappelle rappelles rappelle rappelons rappelez rappellent', 'rappeller', 'rappelé', 'E',
+                 'rappelle'),
+    'nettoyer': ('nettoie nettoies nettoie nettoyons nettoyez nettoient', 'nettoier', 'nettoyé', 'A', 'nettoie'),
+    'vendre': ('vends vends vend vendons vendez vendent', 'vendr', 'vendu', 'A', 'vends'),
+    'apprendre': ('apprends apprends apprend apprenons apprenez apprennent', 'apprendr', 'appris', 'A',
+                  'apprends'),
+    'écrire': ('écris écris écrit écrivons écrivez écrivent', 'écrir', 'écrit', 'A', 'écris'),
+    'voyager': ('voyage voyages voyage voyageons voyagez voyagent', 'voyager', 'voyagé', 'A', 'voyage'),
 }
+# Verbs said with a reflexive pronoun that follows the subject: je me repose, il s'est passé, repose-toi,
+# reposons-nous. They take être in the passé composé.
+REFLEXIVE = {'rappeler', 'passer', 'reposer'}
+NO_AGREE = {'rappeler'}                              # "elle s'est rappelé": the pronoun is not the object
 # Intransitive motion verbs: "de" after them means FROM ("je viens du parc"). To keep that reading
 # unique, a partitive object of these verbs (not real French anyway) is written "un peu de" / "plusieurs".
 FROM_DE = {'GO', 'COME', 'RETURN', 'ARRIVE', 'LEAVE'}
@@ -74,9 +103,10 @@ QUANT_OBJ = FROM_DE | {'WALK'}
 IMPARFAIT = {
     'être': 'étais étais était étions étiez étaient', 'avoir': 'avais avais avait avions aviez avaient',
     'vouloir': 'voulais voulais voulait voulions vouliez voulaient',
-    'aller': 'allais allais allait allions alliez allaient',          # only in "aller bien"
+    'savoir': 'savais savais savait savions saviez savaient',
+    'aller': 'allais allais allait allions alliez allaient',          # only in "aller bien", "aller mieux"
 }
-ETRE_ER = {'arriver', 'rester'}                      # regular -er verbs conjugated with être
+ETRE_ER = {'arriver', 'rester', 'passer', 'reposer'}                      # regular -er verbs conjugated with être
 MODAL = {'CAN': 'pouvoir', 'MUST': 'devoir', 'WANT': 'vouloir'}
 SHOULD = 'devrais devrais devrait devrions devriez devraient'      # conditional of devoir
 
@@ -116,15 +146,28 @@ NOUN = {
     'PHOTO': 'f:photo', 'SIGNAL': 'm:réseau/m:signal', 'WEATHER': 'f:météo', 'RAIN': 'f:pluie',
     'STORM': 'm:orage/f:tempête', 'SNOW': 'f:neige', 'WIND': 'm:vent', 'PROBLEM': 'm:problème/m:souci',
     'QUESTION': 'f:question', 'ADDRESS': 'f:adresse', 'LIST': 'f:liste',
+    # Round 3. VACATION is "congé" because "vacances" has no singular. MENU is "menu" because "carte" is MAP.
+    'NIGHT': 'f:nuit', 'FAMILY': 'f:famille', 'WIFE': 'f:femme', 'HUSBAND': 'm:mari', 'PARENT': 'm:parent',
+    'SON': 'm:fils', 'DAUGHTER': 'f:fille', 'BABY': 'm:bébé', 'PERSON': 'f:personne',
+    'RESERVATION': 'f:réservation', 'RACE': 'f:course', 'MOVIE': 'm:film', 'GAME': 'm:match',
+    'PARTY': 'f:fête', 'BIRTHDAY': 'm:anniversaire', 'GIFT': 'm:cadeau',
+    'RESTAURANT': 'm:restaurant/m:resto', 'BAR': 'm:bar', 'DRINK': 'f:boisson', 'BEER': 'f:bière',
+    'WINE': 'm:vin', 'IDEA': 'f:idée', 'THING': 'f:chose', 'JOB': 'm:emploi/m:job', 'NAME': 'm:nom',
+    'NUMBER': 'm:numéro', 'EMAIL': 'm:mail/m:e-mail|e-mails/m:email/m:courriel', 'PACKAGE': 'm:colis/m:paquet',
+    'BILL': 'f:facture', 'CLASS': 'f:leçon', 'TEAM': 'f:équipe', 'VACATION': 'm:congé',
+    'TRAFFIC': 'f:circulation/m:trafic', 'ACCIDENT': 'm:accident', 'CHURCH': 'f:église',
+    'GYM': 'f:salle de sport|salles de sport', 'BANK': 'f:banque', 'PHARMACY': 'f:pharmacie', 'MENU': 'm:menu',
+    'TABLE': 'f:table', 'BED': 'm:lit', 'SHOE': 'f:chaussure', 'COMPUTER': 'm:ordinateur/m:ordi',
+    'TV': 'f:télé/f:télévision', 'MUSIC': 'f:musique',
 }
 # Form used instead of the first one unless the noun is a plain singular with le/la, the partitive or ce/cette.
 NOUN_COUNTED = {'ICE': 'glaçon'}
 # Nouns normally used without a count. After a negation "pas de pain" is the partitive for these and
 # "pas de veste" is "not a jacket" for all other nouns; the unusual combination keeps its article.
-MASS = {'WATER', 'FOOD', 'ICE', 'BREAD', 'COFFEE', 'MILK', 'MONEY', 'GAS', 'SIGNAL', 'WEATHER', 'RAIN', 'SNOW',
+MASS = {'WATER', 'FOOD', 'ICE', 'BREAD', 'COFFEE', 'MILK', 'MONEY', 'GAS', 'SIGNAL', 'WEATHER', 'RAIN', 'SNOW', 'BEER', 'WINE', 'MUSIC', 'TRAFFIC',
         'WIND'}
 # Subjects that say "avoir froid", "avoir chaud", "aller bien" rather than "être froid", "être bien".
-ANIMATE = {'DOG', 'CAT', 'FRIEND', 'MOM', 'DAD', 'KID', 'BROTHER', 'SISTER', 'NEIGHBOR', 'BOSS', 'DOCTOR',
+ANIMATE = {'FAMILY', 'WIFE', 'HUSBAND', 'PARENT', 'SON', 'DAUGHTER', 'BABY', 'PERSON', 'TEAM', 'DOG', 'CAT', 'FRIEND', 'MOM', 'DAD', 'KID', 'BROTHER', 'SISTER', 'NEIGHBOR', 'BOSS', 'DOCTOR',
            'GUIDE', 'VET', 'GROUP'}
 
 # "masculine[,feminine[,masc plural[,fem plural[,masculine before a vowel]]]]"; "/variant" accepted in parsing.
@@ -139,19 +182,32 @@ ADJ = {
     'NEAR': 'proche', 'FAR': 'lointain/=loin', 'SURE': 'sûr', 'HAPPY': 'content/heureux,heureuse',
     'HEAVY': 'lourd', 'LONG': '<long,longue', 'SHORT': 'court', 'FAST': 'rapide', 'SLOW': 'lent',
     'SPARE': '=de rechange', 'EXTRA': 'supplémentaire/=en plus',
+    # Round 3. HUNGRY, THIRSTY, RIGHT, WRONG, BETTER have idioms for people (ADJ_IDIOM); these are the
+    # forms for things and for use next to a noun.
+    'GREAT': 'génial,géniale,géniaux,géniales', 'NICE': '=sympa/gentil,gentille', 'FUN': 'amusant/marrant',
+    'BEAUTIFUL': '<beau,belle,beaux,belles,bel', 'HUNGRY': 'affamé', 'THIRSTY': 'assoiffé',
+    'EXCITED': 'impatient', 'WORRIED': 'inquiet,inquiète', 'AVAILABLE': 'disponible/dispo', 'EASY': 'facile',
+    'HARD': 'difficile/dur', 'CHEAP': '=bon marché', 'EXPENSIVE': 'cher,chère', 'CLEAN': 'propre',
+    'DIRTY': 'sale', 'RIGHT': 'correct', 'WRONG': 'faux,fausse', 'IMPORTANT': 'important',
+    'POSSIBLE': 'possible', 'BETTER': '=mieux/meilleur',
 }
 ADJ_PRED = {'FAR': 'loin'}                           # invariable form used after the copula
 ADJ_ANIMATE = {'FULL': 'rassasié'}                   # form used after the copula for a person or animal
 # With an animate subject: (verb, invariable word).
-ADJ_IDIOM = {'COLD': ('avoir', 'froid'), 'HOT': ('avoir', 'chaud'), 'FINE': ('aller', 'bien')}
+ADJ_IDIOM = {'COLD': ('avoir', 'froid'), 'HOT': ('avoir', 'chaud'), 'FINE': ('aller', 'bien'),
+             'HUNGRY': ('avoir', 'faim'), 'THIRSTY': ('avoir', 'soif'), 'RIGHT': ('avoir', 'raison'),
+             'WRONG': ('avoir', 'tort'), 'BETTER': ('aller', 'mieux')}
 
 ADV = {
     'NOW': 'maintenant', 'ALREADY': 'déjà', 'STILL': 'toujours', 'AGAIN': 'à nouveau', 'ALSO': 'aussi',
     'MAYBE': 'peut-être', 'SOON': 'bientôt', 'INSTEAD': 'à la place', 'ONLY': 'seulement',
     'TOGETHER': 'ensemble',
+    # "toujours" stays STILL, so ALWAYS is the unambiguous "tout le temps".
+    'ALWAYS': 'tout le temps', 'SOMETIMES': 'parfois/des fois', 'PROBABLY': 'probablement',
+    'DEFINITELY': 'certainement', 'ALMOST': 'presque',
 }
 # Rendered right after the conjugated verb ("j'ai déjà mangé"); the others go to the end of the clause.
-ADV_MID = {'ALREADY', 'STILL', 'ALSO', 'MAYBE', 'SOON', 'ONLY'}
+ADV_MID = {'ALREADY', 'STILL', 'ALSO', 'MAYBE', 'SOON', 'ONLY', 'SOMETIMES', 'PROBABLY', 'DEFINITELY', 'ALMOST'}
 
 TIME = {
     'TODAY': "aujourd'hui", 'TOMORROW': 'demain', 'TONIGHT': 'ce soir', 'YESTERDAY': 'hier',
@@ -163,23 +219,51 @@ TIME = {
     'AT_MIDNIGHT': 'à minuit', 'AT_SUNRISE': 'au lever du soleil', 'AT_SUNSET': 'au coucher du soleil',
     'MON': 'lundi', 'TUE': 'mardi', 'WED': 'mercredi', 'THU': 'jeudi', 'FRI': 'vendredi', 'SAT': 'samedi',
     'SUN': 'dimanche',
+    'THIS_MONTH': 'ce mois-ci/ce mois', 'NEXT_MONTH': 'le mois prochain', 'LAST_WEEK': 'la semaine dernière',
+    'LAST_MONTH': 'le mois dernier', 'THIS_YEAR': 'cette année', 'NEXT_YEAR': "l'année prochaine",
+    'LAST_YEAR': "l'année dernière", 'LAST_WEEKEND': 'le week-end dernier/le weekend dernier',
+    'NEXT_WEEKEND': 'le week-end prochain/le weekend prochain', 'EVERY_DAY': 'tous les jours/chaque jour',
+    'AFTER_WORK': 'après le travail/après le boulot', 'DAY_AFTER_TOMORROW': 'après-demain',
 }
 
 INTJ = {
-    'OK': "OK/d'accord/dac/ça marche", 'YES': 'oui/ouais', 'NO': 'non', 'THANKS': 'merci/merci beaucoup',
+    'OK': "OK/d'accord/dac/ça marche", 'YES': 'oui/ouais', 'NO': 'non', 'THANKS': 'merci',
     'SORRY': 'désolé/désolée/pardon/dsl', 'HELLO': 'salut/coucou/slt', 'BYE': 'au revoir/bye/ciao',
     'SEE_YOU_LATER': "à plus tard/à plus/à tout à l'heure/à bientôt", 'GOOD_MORNING': 'bonjour/bjr',
     'GOOD_NIGHT': 'bonne nuit', 'NO_PROBLEM': 'pas de problème/pas de souci/aucun problème',
-    'OF_COURSE': 'bien sûr', 'PERFECT': 'parfait', 'GREAT': 'super/génial', 'ON_MY_WAY': 'je suis en route',
+    'OF_COURSE': 'bien sûr', 'PERFECT': 'parfait', 'GREAT': 'super', 'ON_MY_WAY': 'je suis en route',
     'GOOD_LUCK': 'bonne chance',
+    # Round 3. A phrase ending in "?" is a question and is only read with a question mark.
+    # Chosen to differ from clauses: "je ne sais pas" and "je t'aime" are clauses, so I_DONT_KNOW is
+    # "aucune idée" and LOVE_YOU is "je t'aime fort".
+    'GOOD': 'bien/très bien', 'COOL': 'cool', 'NICE': 'sympa', 'AWESOME': 'génial/trop bien', 'LOL': 'mdr/lol/ptdr',
+    'YAY': 'youpi', 'WOW': 'waouh/wow/ouah', 'RIGHT': "c'est ça", 'TRUE': "c'est vrai", 'SURE': 'volontiers',
+    'YES_PLEASE': "oui s'il te plaît/oui stp", 'LET_ME_KNOW': 'tiens-moi au courant/dis-moi',
+    'ME_TOO': 'moi aussi', 'HOW_ARE_YOU': 'ça va ?/comment ça va ?/comment vas-tu ?',
+    'SOUNDS_GOOD': 'ça me va', 'GOT_IT': 'compris/bien reçu', 'NO_THANKS': 'non merci',
+    'WILL_DO': "je m'en occupe", 'SAME_TO_YOU': 'pareillement/toi aussi',
+    'HAPPY_BIRTHDAY': 'joyeux anniversaire/bon anniversaire', 'MERRY_CHRISTMAS': 'joyeux Noël',
+    'HAPPY_NEW_YEAR': 'bonne année', 'CONGRATS': 'félicitations', 'TAKE_CARE': 'prends soin de toi',
+    'FEEL_BETTER': 'bon rétablissement', 'CANT_WAIT': "j'ai trop hâte", 'YOURE_WELCOME': "de rien/je t'en prie",
+    'LOVE_YOU': "je t'aime fort", 'MISS_YOU': 'tu me manques', 'HAVE_FUN': 'amuse-toi bien',
+    'GOOD_JOB': 'bien joué/bravo', 'OH_NO': 'oh non/mince', 'REALLY': 'vraiment ?/ah bon ?/sérieux ?',
+    'EXACTLY': 'exactement', 'NOT_YET': 'pas encore', 'PLEASE': "s'il te plaît/stp",
+    'NEVER_MIND': 'laisse tomber', 'I_DONT_KNOW': 'aucune idée', 'SAFE_TRAVELS': 'bon voyage/bonne route',
+    'THANKS_A_LOT': 'merci beaucoup/merci infiniment', 'WHAT_HAPPENED': "qu'est-ce qui s'est passé ?",
+    'WELCOME': 'bienvenue', 'ENJOY': 'profite bien', 'I_AGREE': "je suis d'accord", 'NO_WAY': 'pas possible',
+    'LOOKING_FORWARD': "j'ai hâte",
 }
 
 # Whole sentences that are idioms, not their literal reading ("ça va" is not "it goes"): never parsed.
 # A clause whose rendering would equal one of these, or an interjection, is written with "cela".
-BLOCKED = ['ça va']
+BLOCKED = []
 
 UNIT = {'MIN': 'minute/min/mn', 'HOUR': 'heure/h', 'DAY': 'jour', 'WEEK': 'semaine'}
-CONN = {'AND': 'et', 'BUT': 'mais', 'SO': 'donc', 'BECAUSE': 'parce que/car', 'THEN': 'puis/ensuite', 'OR': 'ou'}
+CONN = {'AND': 'et', 'BUT': 'mais', 'SO': 'donc', 'BECAUSE': 'parce que/car', 'THEN': 'puis/ensuite', 'OR': 'ou',
+        'IF': 'si'}
+# Speaker's stance on a statement. The clause follows "que" in the indicative.
+FRAME = {'THINK': 'je pense que', 'HOPE': "je espère que", 'KNOW': 'je sais que',
+         'SURE': 'je suis sûr que/je suis sûre que'}
 NUMWORD = {w: i + 2 for i, w in enumerate('deux trois quatre cinq six sept huit neuf dix onze douze'.split())}
 
 # Elided prefixes split off a token ("j'ai" -> je ai). l' and t' stay as written: l' is an article or the

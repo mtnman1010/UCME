@@ -210,3 +210,34 @@ Jeff added two more real English threads. Same handling: local only, totals only
 | All | 401 | 23,333 | 9,349 | 2.50 | | 18 | 38 |
 
 Three threads with three different correspondents agree: about 2.4–2.7:1 on real English, against 3.0:1 on the AI-written blind sets. Only 18 of 401 real messages (4.5%) are sent entirely as meaning. Real messages are also longer than the blind sets assumed, with medians of 38–48 characters, so most contain more than one clause.
+
+## Follow-up · Claude · 2026-12-30 · round 3, grammar and vocabulary from real messages
+
+Jeff chose to extend the grammar. The additions were picked from what the development half of the first real thread uses and A3 lacked. Intended senses are in [a3/senses.md](../a3/senses.md).
+
+- 29 verbs, 47 nouns, 20 adjectives, 5 adverbs, 12 time phrases and 46 stock phrases ("Cool.", "Let me know.", "Happy birthday.").
+- "Let's ..." as a new act; "if" as a connector; a stance on statements ("I think / I hope / I know / I am sure that ..."); stock phrases addressed to a name ("Thanks Ana.").
+- Spanish needed the subjunctive after "espero que" and for "let's".
+- Dropped during the build: nouns for day, week, weekend, month and year, because they collide with durations and time phrases in all three languages.
+- 13 new guards in Spanish and French for natural phrasings that would parse to an unintended meaning, for example "Te quiero" (I love you, not I want you) and "Je fais les courses" (shopping, not racing).
+
+Results. A3 bytes; ratio; messages fully sent as meaning, before → after:
+
+| Set | Bytes | Ratio | Fully as meaning |
+|---|---|---|---|
+| Real thread 3, development half (97) | 1,831 → 1,708 | 2.48 → 2.66 | 6 → 25 |
+| Real thread 3, held-out half (97) | 1,860 → 1,816 | 2.32 → 2.37 | 11 |
+| Real thread 1, held out (91) | 2,400 → 2,345 | 2.38 → 2.44 | 2 → 7 |
+| Real thread 2, held out (116) | 3,258 → 3,247 | 2.69 → 2.70 | 3 → 7 |
+| Blind 1 and 2, all languages | within 3 bytes | unchanged | +0 to +1 |
+
+Reading:
+
+- The development half improved because the additions were chosen from it. On text the grammar had not seen, bytes fell by 0.3–2.4%.
+- The messages that now encode are mostly short stock phrases, which the literal coder already sent in two or three bytes. The long messages that hold most of the bytes are still literal.
+- This is the result predicted under "Reason to doubt the plan". A hand-built grammar adds coverage one construction at a time, and real messages are long, multi-clause and idiomatic.
+- Each addition also costs meaning risk: this round needed 13 new guards.
+
+All tests pass in three languages. The new Spanish and French entries are under independent AI review at the time of this commit and have not yet been corrected.
+
+Claude's recommendation: stop extending the hand-built grammar for size. The two routes with real upside are the sender-side model already allowed in D-004, proposing meanings that the deterministic layer checks, and a stronger literal model.

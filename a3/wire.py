@@ -12,7 +12,7 @@ Concept codes are prefix codes by table rank: 0+5 bits, 10+8 bits, 11+13 bits.
 Numbers: 0+4 bits (0-15), 10+7 bits (16-143), 11+16 bits.
 """
 from .concepts import TABLES, RANK
-from .model import (Clause, NP, ACTS, TENSES, MODALS, CONNS, PERSONS, OBJ_PERSONS, DETS, RELS, UNITS,
+from .model import (Clause, NP, ACTS, TENSES, MODALS, CONNS, PERSONS, OBJ_PERSONS, DETS, RELS, UNITS, FRAMES,
                     PERIODS, LANGS, default_subject, validate)
 
 VERSION = 0
@@ -164,17 +164,17 @@ def put_clause(w, c):
     w.put(ACTS.index(c.act), 3)
     w.flag(c.pred[0] == 'a')
     put_rank(w, 'adj' if c.pred[0] == 'a' else 'verb', c.pred[1])
-    if c.act != 'R':
+    if c.act not in ('R', 'LETS'):
         w.put(TENSES.index(c.tense), 2)
-    if c.act in ('S', 'R'):
+    if c.act in ('S', 'R', 'LETS'):
         w.flag(c.neg)
     if c.act == 'R':
         w.flag(c.polite)
-    elif c.pred[0] == 'v' and c.tense == 'PRES':
+    elif c.act != 'LETS' and c.pred[0] == 'v' and c.tense == 'PRES':
         w.flag(c.modal is not None)
         if c.modal is not None:
             w.put(MODALS.index(c.modal), 2)
-    if c.act != 'R':
+    if c.act not in ('R', 'LETS'):
         default = c.subj == default_subject(c.act)
         w.flag(not default)
         if not default:
@@ -209,6 +209,10 @@ def put_clause(w, c):
     w.put(len(c.advs), 2)
     for a in c.advs:
         put_rank(w, 'adv', a)
+    if c.act == 'S':
+        w.flag(c.frame is not None)
+        if c.frame is not None:
+            w.put(FRAMES.index(c.frame), 2)
 
 
 def get_clause(r):
@@ -216,16 +220,18 @@ def get_clause(r):
     act = ACTS[_idx(r.get(3), ACTS)]
     isadj = r.flag()
     pred = ('a', get_rank(r, 'adj')) if isadj else ('v', get_rank(r, 'verb'))
-    tense = TENSES[_idx(r.get(2), TENSES)] if act != 'R' else 'PRES'
-    neg = r.flag() if act in ('S', 'R') else False
+    tense = TENSES[_idx(r.get(2), TENSES)] if act not in ('R', 'LETS') else 'PRES'
+    neg = r.flag() if act in ('S', 'R', 'LETS') else False
     polite, modal = False, None
     if act == 'R':
         polite = r.flag()
-    elif not isadj and tense == 'PRES' and r.flag():
+    elif act != 'LETS' and not isadj and tense == 'PRES' and r.flag():
         modal = MODALS[r.get(2)]
     subj = default_subject(act)
     if act == 'R':
         subj = '2S'
+    elif act == 'LETS':
+        subj = '1P'
     elif r.flag():
         subj = get_value(r) if r.flag() else PERSONS[r.get(3)]
         if subj == default_subject(act):
@@ -262,7 +268,8 @@ def get_clause(r):
                     raise ValueError('non-canonical minute')
             time = ('at', hour, minute, period)
     advs = tuple(get_rank(r, 'adv') for _ in range(_idx(r.get(2), (0, 1, 2))))
-    return Clause(act, pred, tense, neg, modal, polite, subj, obj, tuple(pps), time, advs, conn)
+    frame = FRAMES[r.get(2)] if act == 'S' and r.flag() else None
+    return Clause(act, pred, tense, neg, modal, polite, subj, obj, tuple(pps), time, advs, conn, frame)
 
 
 def put_literal(w, lang, text, model):
@@ -318,6 +325,10 @@ def encode(items, models=None):
             w.put(0, 2); put_clause(w, item)
         elif item[0] == 'intj':
             w.put(1, 2); put_rank(w, 'intj', item[1])
+            w.flag(len(item) == 3)
+            if len(item) == 3:
+                raw = item[2].encode('utf8')
+                w.put(len(raw) - 1, 5); put_bytes(w, raw)
         elif item[0] == 'emoji':
             w.put(2, 2); put_rank(w, 'emoji', item[1])
         else:
@@ -340,6 +351,11 @@ def decode(data, models=None):
             item = get_clause(r)
         elif kind == 1:
             item = ('intj', get_rank(r, 'intj'))
+            if r.flag():
+                try:
+                    item += (get_bytes(r, r.get(5) + 1).decode('utf8'),)
+                except UnicodeDecodeError:
+                    raise ValueError('name encoding') from None
         elif kind == 2:
             item = ('emoji', get_rank(r, 'emoji'))
         else:

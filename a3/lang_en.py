@@ -44,12 +44,16 @@ def _plural(word):
     return (head + ' ' + last).strip()
 
 
-NOUN_SG = {k: s.split('/')[0] for k, s in L.NOUN.items()}
-NOUN_SURF = {}                       # tuple of tokens -> (key, is_plural)
+NOUN_SG, NOUN_PL = {}, {}
+NOUN_SURF = {}                       # tuple of lower-case tokens -> (key, is_plural)
 for _k, _s in L.NOUN.items():
-    for _w in _s.split('/'):
-        NOUN_SURF[tuple(_w.split())] = (_k, False)
-        NOUN_SURF[tuple(_plural(_w).split())] = (_k, True)
+    for _n, _w in enumerate(_s.split('/')):
+        _sg, _, _pl = _w.partition('|')
+        _pl = _pl or _plural(_sg)
+        if not _n:
+            NOUN_SG[_k], NOUN_PL[_k] = _sg, _pl
+        NOUN_SURF[tuple(_sg.lower().split())] = (_k, False)
+        NOUN_SURF[tuple(_pl.lower().split())] = (_k, True)
 NOUN_MAXLEN = max(map(len, NOUN_SURF))
 
 
@@ -62,7 +66,17 @@ def _surf(table):
 ADJ_W, ADJ_SURF = _surf(L.ADJ)
 ADV_W, ADV_SURF = _surf(L.ADV)
 TIME_W, TIME_SURF = _surf(L.TIME)
-INTJ_W, INTJ_SURF = _surf(L.INTJ)
+INTJ_W = {k: s.split('/')[0] for k, s in L.INTJ.items()}
+
+
+def _expand(words):
+    return tuple(x for w in words for x in L.CONTRACT.get(w, w).split())
+
+
+INTJ_SURF = {_expand(w.lower().split()): k for k, s in L.INTJ.items() for w in s.split('/')}
+FRAME_SURF = {('i', 'think'): 'THINK', ('think',): 'THINK', ('i', 'hope'): 'HOPE', ('hope',): 'HOPE',
+              ('i', 'know'): 'KNOW', ('i', 'am', 'sure'): 'SURE'}
+TIME_MAXLEN = max(map(len, TIME_SURF))
 UNIT_SURF = {}
 for _k, _s in L.UNIT.items():
     for _w in _s.split('/'):
@@ -93,7 +107,14 @@ for _index in (NOUN_SURF, ADJ_SURF, ADV_SURF, TIME_SURF, INTJ_SURF):
         KNOWN.update(_toks)
 KNOWN.update(VFORM, UNIT_SURF, CONJ, SUBJ_SURF, OBJ_SURF, DET_SURF, BE_SURF, SEMI, L.NUMWORD, L.CONTRACT,
              (w for p, _ in PREPS for w in p),
-             'be will do does did not can should going to please here there all am pm where when what'.split())
+             'be will do does did not can should going to please here there all am pm where when what'.split(),
+             'let us think hope know sure that would how'.split())
+
+
+def _verbish(word):
+    """A bare noun that is also a verb: "Work books ..." must read as a request, so the statement
+    is written "Work does book ..."."""
+    return any(f == 'base' for _, f in VFORM.get(word, ()))
 
 
 def locprep(vkey):
@@ -115,7 +136,7 @@ def _bare_def(np):
 
 
 def r_np(np):
-    noun = _plural(NOUN_SG[np.head]) if np.num >= 1 else NOUN_SG[np.head]
+    noun = NOUN_PL[np.head] if np.num >= 1 else NOUN_SG[np.head]
     words = ([str(np.num)] if np.num >= 2 else []) + ([ADJ_W[np.adj]] if np.adj else []) + [noun]
     det = DET_W[np.det]
     if np.det == 'def' and _bare_def(np):
@@ -149,7 +170,9 @@ def r_time(t):
 def render(item):
     if not isinstance(item, Clause):
         validate(item)
-        return cap(INTJ_W[item[1]]) + '.' if item[0] == 'intj' else item[-1]
+        if item[0] != 'intj':
+            return item[-1]
+        return cap(' '.join((INTJ_W[item[1]],) + item[2:])) + ('?' if item[1] in L.INTJ_Q else '.')
     c = validate(item)
     kind, key = c.pred
     is_be = kind == 'a' or key == 'BE_AT'
@@ -162,6 +185,8 @@ def render(item):
 
     if c.act == 'R':
         head = (['please'] if c.polite else []) + (['do', 'not'] if c.neg else []) + [base]
+    elif c.act == 'LETS':
+        head = ["let's"] + not_ + [base]
     elif c.modal in ('CAN', 'SHOULD'):
         aux = 'cannot' if c.modal == 'CAN' and c.neg else c.modal.lower()
         tail = ([] if aux == 'cannot' else not_) + [base]
@@ -186,9 +211,13 @@ def render(item):
         elif c.neg:
             head = [subj, do, 'not', base]
         else:
-            head = [subj, v['past'] if c.tense == 'PAST' else v['s3'] if agr == '3S' else base]
+            # "I read" is present or past in writing, so it is said "I do read" or "I did read"
+            clash = (c.tense == 'PRES' and agr == '3S' and _verbish(subj.lower()) and (v['s3'],) in NOUN_SURF)
+            head = ([subj, do, base] if clash or v['past'] == base and (c.tense == 'PAST' or agr != '3S') else
+                    [subj, v['past'] if c.tense == 'PAST' else v['s3'] if agr == '3S' else base])
 
-    words = ([L.CONN[c.conn]] if c.conn else []) + ([WH_W[c.act]] if c.act in WH_W else []) + head
+    words = (([L.CONN[c.conn]] if c.conn else []) + ([L.FRAME[c.frame]] if c.frame else [])
+             + ([WH_W[c.act]] if c.act in WH_W else []) + head)
     if kind == 'a':
         words.append(ADJ_W[key])
     if c.obj is not None:
@@ -304,7 +333,7 @@ class _P:
 
     def time_at(self, j):
         t, n = self.t, self.n
-        for length in range(min(3, n - j), 0, -1):
+        for length in range(min(TIME_MAXLEN, n - j), 0, -1):
             key = TIME_SURF.get(tuple(t[j:j + length]))
             if key:
                 return ('t', key), j + length
@@ -418,6 +447,9 @@ class _P:
         if tl:
             yield dict(act=act, pred=('v', 'BE_AT'), tense=tense, neg=neg, subj=subj, pps=tl[0], time=tl[1])
 
+    def clash(self, subj, i):
+        return isinstance(subj, NP) and i == 1 and _verbish(self.t[0]) and (self.t[1],) in NOUN_SURF
+
     def negation(self, j):
         return (True, j + 1) if j < self.n and self.t[j] == 'not' else (False, j)
 
@@ -443,12 +475,16 @@ class _P:
                 yield from self.main(subj, 'S', 'FUT', neg, None, j, 'base')
         elif w in ('do', 'does', 'did'):
             neg, j = self.negation(i + 1)
+            tense = 'PAST' if w == 'did' else 'PRES'
             if neg:
-                tense = 'PAST' if w == 'did' else 'PRES'
                 modal, j2 = self.semi(j)
                 if modal:
                     yield from self.main(subj, 'S', tense, True, modal, j2, 'base')
                 yield from self.main(subj, 'S', tense, True, None, j, 'base')
+            else:
+                yield from self.main(subj, 'S', tense, False, None, j, 'base')      # emphatic "I did call"
+                if not self.clash(subj, i):
+                    yield from self.main(subj, 'S', None, False, None, i, 'finite')  # "do" as the main verb
         elif w in ('can', 'should'):
             neg, j = self.negation(i + 1)
             yield from self.main(subj, 'S', 'PRES', neg, w.upper(), j, 'base')
@@ -456,7 +492,8 @@ class _P:
             modal, j2 = self.semi(i)
             if modal:
                 yield from self.main(subj, 'S', 'PRES', False, modal, j2, 'base')
-            yield from self.main(subj, 'S', None, False, None, i, 'finite')
+            if not self.clash(subj, i):
+                yield from self.main(subj, 'S', None, False, None, i, 'finite')
 
     def question(self, act, start):
         if start >= self.n:
@@ -482,6 +519,11 @@ class _P:
         elif w in ('can', 'should'):
             yield from self.main(subj, act, 'PRES', False, w.upper(), i, 'base')
 
+    def lets(self):
+        if self.t[:2] == ['let', 'us']:
+            neg, j = self.negation(2)
+            yield from self.main('1P', 'LETS', 'PRES', neg, None, j, 'base')
+
     def request(self):
         neg, j = (True, 2) if self.t[:2] == ['do', 'not'] else (False, 0)
         if j < self.n and self.t[j] == 'be':
@@ -504,13 +546,29 @@ def parse(body, term):
             low.append(w); orig.append(tok)
     if not low:
         return None
-    if tuple(low) in INTJ_SURF:
-        return ('intj', INTJ_SURF[tuple(low)]) if term != '?' else None
+    for cut in (len(low), len(low) - 1):          # a stock phrase, alone or addressed to a name
+        key = INTJ_SURF.get(tuple(low[:cut])) if cut else None
+        name = orig[-1]
+        if key and (cut == len(low) or (name and name[0].isupper() and low[-1] not in KNOWN
+                                        and NAME_RE.fullmatch(name))):
+            if (term == '?') != (key in L.INTJ_Q) and (term == '?' or key == 'REALLY'):
+                return None
+            return ('intj', key) if cut == len(low) else ('intj', key, name)
 
     conn = None
     if low[0] in CONJ and len(low) > 1:
         conn = CONJ[low[0]]
         low, orig = low[1:], orig[1:]
+    readings = _readings(low, orig, term, conn, None)
+    for length in (3, 2, 1):          # "I think (that) ..." also has to fail as a plain sentence
+        if tuple(low[:length]) in FRAME_SURF and len(low) > length and term != '?':
+            skip = length + (low[length] == 'that' and len(low) > length + 1)
+            readings |= _readings(low[skip:], orig[skip:], term, conn, FRAME_SURF[tuple(low[:length])])
+            break
+    return readings.pop() if len(readings) == 1 else None
+
+
+def _readings(low, orig, term, conn, frame):
     polite = 'please' in low
     advs, keep = [], []
     i = 0
@@ -524,22 +582,27 @@ def parse(body, term):
                 keep.append(i)
             i += 1
     if len(set(advs)) != len(advs) or len(advs) > 2 or not keep:
-        return None
+        return set()
     p = _P([low[i] for i in keep], [orig[i] for i in keep])
     advs = tuple(sorted(advs, key=RANK['adv'].get))
 
-    if term == '?':
+    if frame:
+        found = list(p.statement())
+    elif term == '?':
         act = {'where': 'WHERE', 'when': 'WHEN', 'what': 'WHAT'}.get(p.t[0])
         found = list(p.question(act, 1) if act else p.question('Q', 0))
+    elif polite:
+        found = list(p.request())
     else:
-        found = list(p.statement()) + list(p.request())
+        found = list(p.statement()) + list(p.request()) + list(p.lets())
     readings = set()
     for d in found:
         try:
-            readings.add(validate(Clause(**d, advs=advs, conn=conn, polite=polite and d['act'] == 'R')))
+            readings.add(validate(Clause(**d, advs=advs, conn=conn, frame=frame,
+                                         polite=polite and d['act'] == 'R')))
         except ValueError:
             pass
-    return readings.pop() if len(readings) == 1 else None
+    return readings
 
 
 # Words that are never names; see guards.py.

@@ -85,7 +85,18 @@ for t in [('in', 1, 'MIN'), ('in', 15, 'MIN'), ('in', 2, 'HOUR'), ('for', 1, 'HO
           ('at', 7, 0, 'N'), ('at', 7, 30, 'N'), ('at', 7, 0, 'AM'), ('at', 7, 30, 'PM'), ('at', 12, 0, 'AM'), ('at', 12, 0, 'PM'),
           ('at', 9, 15, 'PM')]:
     add(G, 'time ' + ' '.join(map(str, t)), Clause('S', ('v', 'CALL'), 'FUT', obj=('pro', '2S'), time=t))
-for c in ('AND', 'BUT', 'SO', 'BECAUSE', 'THEN', 'OR'):
+for v, obj in (('EAT', None), ('CALL', ('pro', '3P')), ('BOOK', NP('TABLE', 'indef'))):
+    add(G, "let's", Clause('LETS', ('v', v), subj='1P', obj=obj))
+    add(G, "let's not", Clause('LETS', ('v', v), subj='1P', neg=True, obj=obj))
+for f in ('THINK', 'HOPE', 'KNOW', 'SURE'):
+    add(G, 'stance ' + f + ' present', Clause('S', ('a', 'READY'), 'PRES', subj='1P', frame=f))
+    add(G, 'stance ' + f + ' past', Clause('S', ('v', 'ARRIVE'), 'PAST', subj='3SF', frame=f, time=('t', 'YESTERDAY')))
+    add(G, 'stance ' + f + ' future', Clause('S', ('v', 'COME'), 'FUT', subj=('name', 'Ana'), frame=f))
+    add(G, 'stance ' + f + ' negative', Clause('S', ('v', 'HAVE'), 'PRES', neg=True, subj='2S', obj=NP('KEY', 'def', 1), frame=f))
+    add(G, 'stance ' + f + ' after but', Clause('S', ('a', 'LATE'), 'PRES', subj='3P', frame=f, conn='BUT'))
+for i in ('THANKS', 'HELLO', 'HOW_ARE_YOU', 'HAPPY_BIRTHDAY', 'SORRY'):
+    add(G, 'addressed phrase', ('intj', i, 'Ana'))
+for c in ('AND', 'BUT', 'SO', 'BECAUSE', 'THEN', 'OR', 'IF'):
     add(G, 'connector ' + c, Clause('S', ('a', 'TIRED'), 'PRES', subj='1P', conn=c))
 
 print('# 004 • Translation review sheet for A3\n')

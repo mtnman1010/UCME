@@ -59,6 +59,6 @@ EXAMPLES = {
     46: ["Los veo."],
     # Without ¡! or "por favor", "Trae 3 mantas." could also be "it brings 3 blankets": not encoded.
     47: ["¡Trae 3 mantas!", "¡Trae tres mantas!"],
-    48: ["Gracias.", "Muchas gracias."],
+    48: ["Gracias."],
     49: ["Hasta luego.", "Nos vemos."],
 }

@@ -21,10 +21,11 @@ from typing import NamedTuple
 from .concepts import VERBS, NOUNS, ADJS, ADVS, TIMES, INTJS, EMOJI, RANK, NO_REQUEST
 
 LANGS = ('en', 'es', 'fr')
-ACTS = ('S', 'Q', 'WHERE', 'WHEN', 'WHAT', 'R')      # statement, yes/no question, wh-questions, request
+ACTS = ('S', 'Q', 'WHERE', 'WHEN', 'WHAT', 'R', 'LETS')   # statement, yes/no and wh-questions, request, "let's"
 TENSES = ('PRES', 'PAST', 'FUT')
 MODALS = ('CAN', 'MUST', 'WANT', 'SHOULD')           # MUST means "have to"; it cannot be negated here
-CONNS = ('AND', 'BUT', 'SO', 'BECAUSE', 'THEN', 'OR')
+CONNS = ('AND', 'BUT', 'SO', 'BECAUSE', 'THEN', 'OR', 'IF')
+FRAMES = ('THINK', 'HOPE', 'KNOW', 'SURE')           # "I think / I hope / I know / I am sure that ..."
 PERSONS = ('1S', '2S', '3SM', '3SF', 'IT', '1P', '2P', '3P')   # subjects
 OBJ_PERSONS = ('1S', '2S', 'IT', '1P', '2P', '3P')             # objects and after prepositions
 DETS = ('def', 'indef', 'bare', 'my', 'your', 'our', 'this')
@@ -54,6 +55,7 @@ class Clause(NamedTuple):
     time: tuple | None = None       # ('t', KEY) | ('in', n, unit) | ('for', n, unit) | ('at', hour, minute, period)
     advs: tuple = ()                # up to two ADVS keys, sorted by rank
     conn: str | None = None
+    frame: str | None = None        # the speaker's stance on a statement: a FRAMES key
 
 
 def default_subject(act):
@@ -88,15 +90,19 @@ def validate(item):
         c = item
         _need(c.act in ACTS and c.tense in TENSES, 'act or tense')
         _need(c.conn is None or c.conn in CONNS, 'connector')
+        _need(c.frame is None or (c.frame in FRAMES and c.act == 'S'), 'frame')
         _need(type(c.neg) is bool and type(c.polite) is bool, 'flags')
         kind, key = c.pred
         _need((kind == 'v' and key in RANK['verb']) or (kind == 'a' and key in RANK['adj']), 'predicate')
         if c.act == 'R':
             _need(c.subj == '2S' and c.tense == 'PRES' and c.modal is None, 'request shape')
             _need(not (kind == 'v' and key in NO_REQUEST), 'verb cannot be a request')
+        elif c.act == 'LETS':
+            _need(c.subj == '1P' and c.tense == 'PRES' and c.modal is None and not c.polite, 'lets shape')
+            _need(kind == 'v' and key not in NO_REQUEST and key != 'BE_AT', 'verb cannot follow lets')
         else:
             _need(not c.polite, 'polite outside request')
-        _need(not c.neg or c.act in ('S', 'R'), 'negated question')
+        _need(not c.neg or c.act in ('S', 'R', 'LETS'), 'negated question')
         if c.modal is not None:
             _need(c.modal in MODALS and kind == 'v' and c.tense == 'PRES', 'modal')
             _need(not (c.modal == 'MUST' and c.neg), 'negated MUST')
@@ -136,8 +142,11 @@ def validate(item):
                 raise ValueError('time')
         _need(isinstance(c.advs, tuple) and len(c.advs) <= 2 and all(a in RANK['adv'] for a in c.advs)
               and list(c.advs) == sorted(set(c.advs), key=RANK['adv'].get), 'adverbs')
-    elif isinstance(item, tuple) and len(item) == 2 and item[0] == 'intj':
+    elif isinstance(item, tuple) and len(item) in (2, 3) and item[0] == 'intj':
         _need(item[1] in RANK['intj'], 'interjection')
+        if len(item) == 3:                       # addressed to someone by name: "Thanks Ana."
+            _need(isinstance(item[2], str) and NAME_RE.fullmatch(item[2]) and item[2][0].isupper()
+                  and len(item[2].encode('utf8')) <= 32, 'name')
     elif isinstance(item, tuple) and len(item) == 2 and item[0] == 'emoji':
         _need(item[1] in RANK['emoji'], 'emoji')
     elif isinstance(item, tuple) and len(item) == 3 and item[0] == 'lit':
@@ -174,11 +183,11 @@ def random_clause(rng: random.Random):
     while True:
         act = rng.choice(ACTS)
         pred = ('a', rng.choice(ADJS)) if rng.random() < 0.2 else ('v', rng.choice(VERBS))
-        tense = 'PRES' if act == 'R' else rng.choice(TENSES)
-        neg = act in ('S', 'R') and rng.random() < 0.25
-        modal = rng.choice(MODALS) if (pred[0] == 'v' and tense == 'PRES' and act != 'R'
+        tense = 'PRES' if act in ('R', 'LETS') else rng.choice(TENSES)
+        neg = act in ('S', 'R', 'LETS') and rng.random() < 0.25
+        modal = rng.choice(MODALS) if (pred[0] == 'v' and tense == 'PRES' and act not in ('R', 'LETS')
                                        and rng.random() < 0.25) else None
-        subj = '2S' if act == 'R' else rng.choice(
+        subj = '2S' if act == 'R' else '1P' if act == 'LETS' else rng.choice(
             [default_subject(act)] * 3 + list(PERSONS) + [np(), ('name', rng.choice(SAFE_NAMES))])
         obj = value(pro=True) if pred[0] == 'v' and rng.random() < 0.55 else None
         rels = sorted(rng.sample(RELS, rng.choice([0, 0, 1, 1, 2])), key=RELS.index)
@@ -189,7 +198,8 @@ def random_clause(rng: random.Random):
                 else ('at', rng.randint(1, 12), rng.choice([0, 0, 15, 30, 45, 7]), rng.choice(PERIODS)))
         advs = tuple(sorted(rng.sample(ADVS, rng.choice([0, 0, 0, 1, 2])), key=RANK['adv'].get))
         c = Clause(act, pred, tense, neg, modal, act == 'R' and rng.random() < 0.5, subj, obj, pps, time,
-                   advs, rng.choice([None] * 5 + list(CONNS)))
+                   advs, rng.choice([None] * 5 + list(CONNS)),
+                   rng.choice(FRAMES) if act == 'S' and rng.random() < 0.15 else None)
         try:
             return validate(c)
         except ValueError:
@@ -199,5 +209,5 @@ def random_clause(rng: random.Random):
 def random_item(rng):
     r = rng.random()
     if r < 0.08:
-        return ('intj', rng.choice(INTJS))
+        return ('intj', rng.choice(INTJS)) + ((rng.choice(SAFE_NAMES),) if rng.random() < 0.3 else ())
     return random_clause(rng)

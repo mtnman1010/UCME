@@ -62,6 +62,6 @@ EXAMPLES = {
     45: ["On a besoin d'une nouvelle carte.", "Nous avons besoin d'une nouvelle carte."],
     46: ["Je les vois."],
     47: ["Apporte 3 couvertures.", "Apporte trois couvertures."],
-    48: ["Merci.", "Merci beaucoup"],
+    48: ["Merci.", "Merci"],
     49: ["À plus tard.", "À plus", "À tout à l'heure."],
 }

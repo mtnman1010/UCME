@@ -33,8 +33,18 @@ Canonical choices made to keep rendering and parsing one-to-one:
   where        WHERE + être with a noun or name subject is "Où est le chien ?".
   clock        N "à 7 h 30"; PM 24-hour "à 19 h 30"; AM "à 7 h 30 du matin"; the hours after noon and
                midnight "à midi 30", "à minuit 15", and on the hour "à midi pile", "à minuit pile".
-  adverbs      déjà, toujours, aussi, peut-être, bientôt, seulement follow the conjugated verb;
-               maintenant, à nouveau, à la place, ensemble close the clause.
+  adverbs      déjà, toujours (STILL), aussi, peut-être, bientôt, seulement, parfois, probablement,
+               certainement, presque follow the conjugated verb; maintenant, à nouveau, à la place,
+               ensemble, tout le temps (ALWAYS) close the clause.
+  let's        the nous imperative with no subject: "Mangeons.", "Appelons-le.", "N'attendons pas.",
+               "Ne l'appelons pas.". A statement or question always has its subject "nous".
+  reflexives   se rappeler, se passer, se reposer: "je me repose", "ça s'est passé", "repose-toi",
+               "reposons-nous", "je peux me reposer". The pronoun must match the subject.
+  if           "si" + indicative, elided only in "s'il" and "s'ils".
+  frames       "je pense que", "j'espère que", "je sais que", "je suis sûr que" + the clause in the
+               indicative, after any connector ("mais je pense qu'il ..."). "sûre" is accepted.
+  stock        a stock phrase may end with a name: "Merci Ana." (a comma before the name is accepted).
+               Question phrases ("Ça va ?", "Vraiment ?") are read only with a question mark.
 """
 import re
 from .concepts import RANK
@@ -77,7 +87,7 @@ LEMMA_KEY = {inf: k for k, inf in VLEM.items() if k not in ('BE_AT', 'HAVE', 'NE
 MODAL_LEMMA = {inf: m for m, inf in L.MODAL.items()}
 SHOULD = L.SHOULD.split()
 
-STATIVE = ('être', 'avoir', 'vouloir')              # PAST is the imparfait
+STATIVE = ('être', 'avoir', 'vouloir', 'savoir')              # PAST is the imparfait
 FIN = {}          # finite form -> {person index: (infinitive, PRES|FUT|COND|IMPF)}
 PART = {}         # past participle in any agreement -> infinitive
 INF = {}          # infinitive -> infinitive
@@ -167,7 +177,7 @@ IDIOM_SURF = {(verb, word): k for k, (verb, word) in L.ADJ_IDIOM.items()}
 # ---------- tokens ----------
 _ELIDED = re.compile(r"(qu|[jnmtldcs])'(.*)", re.I | re.S)
 INVERTED = {'je', 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles'}
-PREVERB = {'ne', 'me', 'te', "t'", 'le', "l'", 'nous', 'vous', 'les'}
+PREVERB = {'ne', 'me', 'te', "t'", 'se', 'le', "l'", 'nous', 'vous', 'les'}
 KEEP = set()              # hyphenated words that are one token: peut-être, rendez-vous, après-midi ...
 
 
@@ -184,7 +194,10 @@ def _pieces(tok, term, out):
         m = _ELIDED.fullmatch(w)
         if not m or w.lower() in KEEP:
             break
-        out.append((L.ELISION[m[1].lower()], None))
+        word = L.ELISION[m[1].lower()]
+        if word == 'si' and m[2].lower() not in ('il', 'ils'):
+            word = 'se'                                  # "s'il" is "si il"; "s'est" is "se est"
+        out.append((word, None))
         w = m[2]
         if not w:
             return None
@@ -228,7 +241,7 @@ def _words(s):
     return tuple(_norm(s)[0])
 
 
-for _table in (L.NOUN, L.ADJ, L.ADV, L.TIME, L.INTJ):
+for _table in (L.NOUN, L.ADJ, L.ADV, L.TIME):
     for _s in _table.values():
         KEEP.update(w.lower() for w in re.split(r"[ /|:,]", _s) if '-' in w)
 KEEP.update(['là-bas', 'après-midi'])
@@ -245,7 +258,21 @@ def _surf(table):
 
 ADV_W, ADV_SURF = _surf(L.ADV)
 TIME_W, TIME_SURF = _surf(L.TIME)
-INTJ_W, INTJ_SURF = _surf(L.INTJ)
+INTJ_W, INTJ_SURF, INTJ_Q = {}, {}, set()             # INTJ_Q: stock phrases that are questions
+for _k, _s in L.INTJ.items():
+    for _n, _w in enumerate(_s.split('/')):
+        _q = _w.endswith('?')
+        _w = _w.rstrip(' ?')
+        assert _q == (_k in INTJ_Q) or _n == 0, _w
+        if _n == 0:
+            INTJ_W[_k] = _w
+            if _q:
+                INTJ_Q.add(_k)
+        assert INTJ_SURF.setdefault(tuple(_norm(_w, '?' if _q else '.')[0]), _k) == _k, _w
+FRAME_W = {k: s.split('/')[0].split() for k, s in L.FRAME.items()}
+FRAME_SURF = {_words(w): k for k, s in L.FRAME.items() for w in s.split('/')}
+REFL_W = ('me', 'te', 'se', 'nous', 'vous', 'se')    # reflexive pronoun by person index
+REFL = L.REFLEXIVE
 BLOCKED = {_words(s) for s in L.BLOCKED}
 TIME_MAXLEN = max(map(len, TIME_SURF))
 ADV_MAXLEN = max(map(len, ADV_SURF))
@@ -268,6 +295,7 @@ CLIT_W = {'1S': 'me', '2S': 'te', 'IT': 'le', '1P': 'nous', '2P': 'vous', '3P': 
 CLIT = {'me': '1S', 'te': '2S', "t'": '2S', 'le': 'IT', "l'": 'IT', 'nous': '1P', 'vous': '2P', 'les': '3P'}
 IMP_CLIT_W = {'1S': 'moi', '2S': 'toi', 'IT': 'le', '1P': 'nous', '2P': 'vous', '3P': 'les'}
 IMP_CLIT = {'moi': '1S', 'le': 'IT', 'nous': '1P', 'vous': '2P', 'les': '3P'}
+LETS_CLIT = {'toi': '2S', 'le': 'IT', 'vous': '2P', 'les': '3P'}
 DISJ_W = {'1S': 'moi', '2S': 'toi', 'IT': 'ça', '1P': 'nous', '2P': 'vous', '3P': 'eux'}
 DISJ = {'moi': '1S', 'toi': '2S', 'ça': 'IT', 'cela': 'IT', 'nous': '1P', 'vous': '2P', 'eux': '3P', 'elles': '3P'}
 # determiner -> (det, plural?, gender it requires or None)
@@ -290,7 +318,8 @@ for _index in (NOUN_SURF, ADJ_SURF, ADV_SURF, TIME_SURF, INTJ_SURF):
 for _s in L.CONN.values():
     KNOWN.update(_s.replace('/', ' ').split())
 KNOWN.update(FIN, PART, INF, IMP, UNIT_SURF, SUBJ_SURF, CLIT, DISJ, DETS, PREPS, L.NUMWORD, L.TYPO, POLITE,
-             L.ELISION.values(), LEM,
+             L.ELISION.values(), LEM, REFL_W, (w for f in FRAME_SURF for w in f),
+             (word for _, word in L.ADJ_IDIOM.values()),
              'ne pas à au aux de des du près côté chez ici là là-bas besoin est ce que quoi où quand '
              'plusieurs peu pile midi minuit jusque lui pendant h heure heures matin soir après-midi cela ça y en'.split())
 
@@ -421,14 +450,17 @@ def r_time(t):
 
 
 ELIDABLE = {'je': "j'", 'ne': "n'", 'me': "m'", 'te': "t'", 'le': "l'", 'de': "d'", 'que': "qu'",
-            'jusque': "jusqu'"}
+            'jusque': "jusqu'", 'se': "s'"}
 
 
 def _join(words):
     out, i = [], 0
     while i < len(words):
         w = words[i]
-        if w in ELIDABLE and i + 1 < len(words) and _vowel(words[i + 1]):
+        if w == 'si' and words[i + 1:i + 2] in (['il'], ['ils']):
+            out.append("s'" + words[i + 1])              # s'il, s'ils, but "si elle"
+            i += 2
+        elif w in ELIDABLE and i + 1 < len(words) and _vowel(words[i + 1]):
             out.append(ELIDABLE[w] + words[i + 1])
             i += 2
         else:
@@ -440,7 +472,10 @@ def _join(words):
 def render(item):
     if not isinstance(item, Clause):
         validate(item)
-        return cap(INTJ_W[item[1]]) + '.' if item[0] == 'intj' else item[-1]
+        if item[0] != 'intj':
+            return item[-1]
+        text = cap(INTJ_W[item[1]]) + (' ' + item[2] if len(item) == 3 else '')     # "Merci Ana."
+        return text + (' ?' if item[1] in INTJ_Q else '.')
     c = validate(item)
     kind, key = c.pred
     pi, fem, plur = _agr(c.subj)
@@ -471,12 +506,17 @@ def render(item):
     end = [ADV_W[a] for a in c.advs if a not in MID]
     ne, pas = (['ne'], ['pas']) if c.neg else ([], [])
     cl = [CLIT_W[clit]] if clit else []
+    refl = lemma in REFL
+    if refl:
+        cl = [REFL_W[pi]] + cl                              # je me le rappelle
 
-    if c.act == 'R':
+    if c.act in ('R', 'LETS'):
+        # tu / nous imperative: "Attends-moi.", "Appelons-le.", "Repose-toi.", "Ne l'appelons pas."
+        verb, own = (m['imp'], '-toi') if c.act == 'R' else (m['pres'][3], '-nous')
         if c.neg:
-            head = ['ne'] + cl + [m['imp'], 'pas'] + mid
+            head = ['ne'] + cl + [verb, 'pas'] + mid
         else:
-            head = [m['imp'] + ('-' + IMP_CLIT_W[clit] if clit else '')] + mid
+            head = [verb + ('-' + IMP_CLIT_W[clit] if clit else '') + (own if refl else '')] + mid
     else:
         if c.modal:
             fin = SHOULD[pi] if c.modal == 'SHOULD' else LEM[L.MODAL[c.modal]]['pres'][pi]
@@ -485,7 +525,7 @@ def render(item):
             group = ne + cl + [m['impf'][pi]] + pas + mid       # a past state: j'étais, j'avais, j'allais bien
         elif c.tense == 'PAST':
             pp = m['pp']
-            if lemma != 'être':
+            if lemma != 'être' and lemma not in L.NO_AGREE:
                 e, s = (fem, plur) if m['aux'] == 'E' else (False, clit in ('1P', '2P', '3P'))
                 pp += 'e' if e else ''
                 pp += 's' if s and not pp.endswith('s') else ''
@@ -508,7 +548,7 @@ def render(item):
             head = ['où'] + group + subj                    # "Où est le chien ?"
 
     jusque = ['jusque'] if kind == 'v' and key in L.JUSQUE else []
-    words = (CONN_W[c.conn].split() if c.conn else []) + head + comp + objw
+    words = (CONN_W[c.conn].split() if c.conn else []) + (FRAME_W[c.frame] if c.frame else []) + head + comp + objw
     for rel, val in c.pps:
         if rel == 'LOC':
             words += jusque
@@ -526,8 +566,9 @@ def render(item):
         words.append(r_time(c.time))
     words += end
     text = _join(words)
-    if c.subj == 'IT' and text.startswith('ça ') and _words(text) in BLOCKED | set(INTJ_SURF):
-        text = 'cela' + text[2:]
+    if c.subj == 'IT' and text.startswith('ça ') and (
+            _words(text) in INTJ_SURF or _words(text)[:-1] in INTJ_SURF and c.obj and c.obj[0] == 'name'):
+        text = 'cela' + text[2:]                            # "Ça marche." is the stock phrase OK
     text = cap(text)
     if c.polite:
         text += ", s'il te plaît"
@@ -538,6 +579,7 @@ def render(item):
 class _P:
     def __init__(self, low, orig):
         self.t, self.o, self.n = low, orig, len(low)
+        self.post = True                                 # read an adjective after the noun
 
     def at(self, j):
         return self.t[j] if 0 <= j < self.n else None
@@ -575,7 +617,7 @@ class _P:
                     continue
                 head, gender, numbers = hit
                 k += length
-                if adj is None:
+                if adj is None and self.post:
                     for post in (2, 1):
                         adj = ADJ_SURF.get(tuple(t[k:k + post]))
                         if adj:
@@ -678,15 +720,24 @@ class _P:
                           self.at(i + 1) == 'ne' and self.at(i + 2) in ('est', 'était')):
             yield 'IT', 2, i + 1                         # c'est, ce n'est pas
         v = self.value(i)
-        if v:
-            yield v[0], (5 if isinstance(v[0], NP) and v[0].num >= 1 else 2), v[1]
+        self.post = False                                # "le chien court": "court" is the verb
+        bare = self.value(i)
+        self.post = True
+        for v in [v] + ([bare] if bare != v else []):
+            if v:
+                yield v[0], (5 if isinstance(v[0], NP) and v[0].num >= 1 else 2), v[1]
 
-    def clitic(self, j):
-        """Yields (object pronoun or None, next, "y" present?). "y" is the place THERE."""
-        for clit, k in [(None, j)] + ([(CLIT[self.t[j]], j + 1)] if self.at(j) in CLIT else []):
-            yield clit, k, False
-            if self.at(k) == 'y':
-                yield clit, k + 1, True
+    def clitic(self, j, pi=None):
+        """Yields (object pronoun or None, next, "y" present?, reflexive?). "y" is the place THERE.
+        pi: the subject's person index, whose reflexive pronoun may come first ("je me le rappelle")."""
+        starts = [(False, j)]
+        if pi is not None and self.at(j) in (REFL_W[pi], "t'" if pi == 1 else None):
+            starts.append((True, j + 1))
+        for refl, j in starts:
+            for clit, k in [(None, j)] + ([(CLIT[self.t[j]], j + 1)] if self.at(j) in CLIT else []):
+                yield clit, k, False, refl
+                if self.at(k) == 'y':
+                    yield clit, k + 1, True, refl
 
     @staticmethod
     def there(found, y, lemma):
@@ -842,9 +893,11 @@ class _P:
         for r in self.rest(m, clit, 'q' if key in L.QUANT_OBJ else 'neg' if base['neg'] else 'n', key):
             yield from out(('v', key), *r)
 
-    def infinitive(self, base, modal, tense, m, periphrastic=False):
-        for clit, k, y in self.clitic(m):
+    def infinitive(self, base, modal, tense, m, pi, periphrastic=False):
+        for clit, k, y, refl in self.clitic(m, pi):
             verb = INF.get(self.at(k))
+            if verb and refl != (verb in REFL):
+                continue
             if verb and not (periphrastic and verb == 'chercher'):   # "aller chercher" means to fetch
                 yield from self.there(self.main(base, verb, tense, modal, clit, k + 1), y, verb)
 
@@ -854,7 +907,7 @@ class _P:
         for subj, pi, j in self.subjects(i):
             ne = self.at(j) == 'ne'
             j += ne
-            for clit, k, y in self.clitic(j):
+            for clit, k, y, refl in self.clitic(j, pi):
                 hit = FIN.get(self.at(k), {}).get(pi)
                 if not hit:
                     continue
@@ -866,37 +919,55 @@ class _P:
                     continue
                 base = dict(act=act, subj=subj, neg=neg)
                 if lemma in MODAL_LEMMA or lemma == 'aller' or tense == 'COND':
-                    if clit is None and not y and tense in ('PRES', 'COND'):
+                    if clit is None and not y and not refl and tense in ('PRES', 'COND'):
                         if tense == 'COND':
-                            yield from self.infinitive(base, 'SHOULD', 'PRES', m)
+                            yield from self.infinitive(base, 'SHOULD', 'PRES', m, pi)
                         elif lemma == 'aller':           # "je vais venir" = futur
-                            yield from self.infinitive(base, None, 'FUT', m, periphrastic=True)
+                            yield from self.infinitive(base, None, 'FUT', m, pi, periphrastic=True)
                         else:
-                            yield from self.infinitive(base, MODAL_LEMMA[lemma], 'PRES', m)
+                            yield from self.infinitive(base, MODAL_LEMMA[lemma], 'PRES', m, pi)
                     if lemma in ('pouvoir', 'devoir'):
                         continue
                 if tense == 'PRES' and lemma in ('avoir', 'être') and self.at(m) in PART:
                     verb = PART[t[m]]
-                    if verb not in STATIVE and LEM[verb]['aux'] == ('A' if lemma == 'avoir' else 'E'):
+                    if verb not in STATIVE and LEM[verb]['aux'] == ('A' if lemma == 'avoir' else 'E') and (
+                            refl == (verb in REFL)):
                         yield from self.there(self.main(base, verb, 'PAST', None, clit, m + 1), y, verb)
-                yield from self.there(self.main(base, lemma, tense, None, clit, m), y, lemma)
+                if refl == (lemma in REFL):
+                    yield from self.there(self.main(base, lemma, tense, None, clit, m), y, lemma)
 
-    def request(self):
+    def request(self, lets=False):
+        """tu imperative (R), or with lets the nous imperative (LETS): "Mangeons.", "Ne l'appelons pas."."""
         t = self.t
         ne = t[0] == 'ne'
-        base = dict(act='R', subj='2S')
-        for clit, k, y in (self.clitic(1) if ne else [(None, 0, False)]):
-            if y or self.at(k) not in IMP:
+        pi = 3 if lets else 1
+        base = dict(act='LETS', subj='1P') if lets else dict(act='R', subj='2S')
+        own = 'nous' if lets else 'toi'                  # the reflexive pronoun after the verb
+        for clit, k, y, refl in (self.clitic(1, pi) if ne else [(None, 0, False, False)]):
+            w = self.at(k)
+            if lets:
+                lemma = FIN.get(w, {}).get(3, (None, None))
+                lemma = lemma[0] if lemma[1] == 'PRES' else None
+            else:
+                lemma = IMP.get(w)
+            if y or not lemma:
                 continue
-            lemma, m = IMP[t[k]], k + 1
+            m = k + 1
             neg = self.at(m) == 'pas'
             m += neg
             if ne and not neg:
                 continue
             options = [(clit, m)]
-            if not ne and not neg and self.at(m) in IMP_CLIT:        # attends-moi, prends-le
-                options.append((IMP_CLIT[t[m]], m + 1))
+            table = LETS_CLIT if lets else IMP_CLIT
+            if not ne and not neg and self.at(m) in table:           # attends-moi, prends-le
+                options.append((table[t[m]], m + 1))
             for cl, m2 in options:
+                if not ne and lemma in REFL:                         # repose-toi, reposons-nous
+                    if neg or self.at(m2) != own:
+                        continue
+                    m2 += 1
+                elif (lemma in REFL) != refl:
+                    continue
                 yield from self.main(dict(base, neg=neg), lemma, 'PRES', None, cl, m2)
 
     def without(self, drop):
@@ -955,10 +1026,10 @@ def parse(body, term):
     low, orig, inverted = _norm(body, term) or ([], [], False)
     if not low:
         return None
-    if tuple(low) in BLOCKED:
-        return None
-    if tuple(low) in INTJ_SURF:
-        return ('intj', INTJ_SURF[tuple(low)]) if term != '?' else None
+    for toks, name in ((low, ()), (low[:-1], (orig[-1],))):     # "Merci." and "Merci Ana."
+        key = INTJ_SURF.get(tuple(toks))
+        if key and (not name or _P(low, orig).name(len(low) - 1)):
+            return ('intj', key) + name if (term == '?') == (key in INTJ_Q) else None
 
     polite = False
     for i in range(len(low) - 3):
@@ -971,6 +1042,11 @@ def parse(body, term):
         conn, low, orig = 'BECAUSE', low[2:], orig[2:]
     elif low and low[0] in CONJ and len(low) > 1:
         conn, low, orig = CONJ[low[0]], low[1:], orig[1:]
+    frame = None
+    for length in (4, 3):                                # "je pense que", "je suis sûr que"
+        if tuple(low[:length]) in FRAME_SURF and len(low) > length and term != '?':
+            frame, low, orig = FRAME_SURF[tuple(low[:length])], low[length:], orig[length:]
+            break
     advs, keep = [], []
     i = 0
     while i < len(low):
@@ -993,7 +1069,9 @@ def parse(body, term):
     def read(p):
         if term == '?':
             return list(p.question(inverted))
-        return list(p.clause(0, 'S')) + list(p.request())
+        if frame:
+            return list(p.clause(0, 'S'))
+        return list(p.clause(0, 'S')) + list(p.request()) + list(p.request(lets=True))
 
     found = read(p)
     front = p.time_at(0)                                 # "Demain je travaille."
@@ -1004,7 +1082,7 @@ def parse(body, term):
         if polite and d['act'] != 'R':
             continue
         try:
-            readings.add(validate(Clause(**d, advs=advs, conn=conn, polite=polite)))
+            readings.add(validate(Clause(**d, advs=advs, conn=conn, polite=polite, frame=frame)))
         except ValueError:
             pass
     return readings.pop() if len(readings) == 1 else None

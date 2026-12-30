@@ -141,6 +141,93 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 129 | DRIVE | I drove the truck. | Conduje el camión. | J'ai conduit le camion. |
 | 130 | DRIVE | She will not drive the truck. | Ella no conducirá el camión. | Elle ne conduira pas le camion. |
 | 131 | DRIVE | Drive the truck. | ¡Conduce el camión! | Conduis le camion. |
+| 132 | DO | I did the map. | Hice el mapa. | J'ai fait la carte. |
+| 133 | DO | She will not do the map. | Ella no hará el mapa. | Elle ne fera pas la carte. |
+| 134 | DO | Do the map. | Haz el mapa. | Fais la carte. |
+| 135 | MAKE | I made the map. | Preparé el mapa. | J'ai préparé la carte. |
+| 136 | MAKE | She will not make the map. | Ella no preparará el mapa. | Elle ne préparera pas la carte. |
+| 137 | MAKE | Make the map. | ¡Prepara el mapa! | Prépare la carte. |
+| 138 | GET | I got the map. | Conseguí el mapa. | J'ai obtenu la carte. |
+| 139 | GET | She will not get the map. | Ella no conseguirá el mapa. | Elle n'obtiendra pas la carte. |
+| 140 | GET | Get the map. | ¡Consigue el mapa! | Obtiens la carte. |
+| 141 | KNOW | I knew the map. | Yo sabía el mapa. | Je savais la carte. |
+| 142 | KNOW | She will not know the map. | Ella no sabrá el mapa. | Elle ne saura pas la carte. |
+| 143 | KNOW | Do you know the map? | ¿Sabes el mapa? | Est-ce que tu sais la carte ? |
+| 144 | LIKE | I liked the map. | Me gustó el mapa. | J'ai apprécié la carte. |
+| 145 | LIKE | She will not like the map. | A ella no le gustará el mapa. | Elle n'appréciera pas la carte. |
+| 146 | LIKE | Do you like the map? | ¿Te gusta el mapa? | Est-ce que tu apprécies la carte ? |
+| 147 | LOVE | I loved the map. | Amé el mapa. | J'ai aimé la carte. |
+| 148 | LOVE | She will not love the map. | Ella no amará el mapa. | Elle n'aimera pas la carte. |
+| 149 | LOVE | Do you love the map? | ¿Amas el mapa? | Est-ce que tu aimes la carte ? |
+| 150 | TALK | I talked the map. | Hablé el mapa. | J'ai parlé la carte. |
+| 151 | TALK | She will not talk the map. | Ella no hablará el mapa. | Elle ne parlera pas la carte. |
+| 152 | TALK | Talk the map. | ¡Habla el mapa! | Parle la carte. |
+| 153 | PLAN | I planned the map. | Planeé el mapa. | J'ai organisé la carte. |
+| 154 | PLAN | She will not plan the map. | Ella no planeará el mapa. | Elle n'organisera pas la carte. |
+| 155 | PLAN | Plan the map. | ¡Planea el mapa! | Organise la carte. |
+| 156 | ORDER | I ordered the map. | Pedí el mapa. | J'ai commandé la carte. |
+| 157 | ORDER | She will not order the map. | Ella no pedirá el mapa. | Elle ne commandera pas la carte. |
+| 158 | ORDER | Order the map. | ¡Pide el mapa! | Commande la carte. |
+| 159 | VISIT | I visited the map. | Visité el mapa. | J'ai visité la carte. |
+| 160 | VISIT | She will not visit the map. | Ella no visitará el mapa. | Elle ne visitera pas la carte. |
+| 161 | VISIT | Visit the map. | ¡Visita el mapa! | Visite la carte. |
+| 162 | TRY | I tried the map. | Probé el mapa. | J'ai essayé la carte. |
+| 163 | TRY | She will not try the map. | Ella no probará el mapa. | Elle n'essaiera pas la carte. |
+| 164 | TRY | Try the map. | ¡Prueba el mapa! | Essaie la carte. |
+| 165 | WATCH | I watched the map. | Miré el mapa. | J'ai regardé la carte. |
+| 166 | WATCH | She will not watch the map. | Ella no mirará el mapa. | Elle ne regardera pas la carte. |
+| 167 | WATCH | Watch the map. | ¡Mira el mapa! | Regarde la carte. |
+| 168 | READ | I did read the map. | Leí el mapa. | J'ai lu la carte. |
+| 169 | READ | She will not read the map. | Ella no leerá el mapa. | Elle ne lira pas la carte. |
+| 170 | READ | Read the map. | ¡Lee el mapa! | Lis la carte. |
+| 171 | PLAY | I played the map. | Jugué el mapa. | J'ai joué la carte. |
+| 172 | PLAY | She will not play the map. | Ella no jugará el mapa. | Elle ne jouera pas la carte. |
+| 173 | PLAY | Play the map. | ¡Juega el mapa! | Joue la carte. |
+| 174 | RUN | I ran the map. | Corrí el mapa. | J'ai couru la carte. |
+| 175 | RUN | She will not run the map. | Ella no correrá el mapa. | Elle ne courra pas la carte. |
+| 176 | RUN | Run the map. | ¡Corre el mapa! | Cours la carte. |
+| 177 | RIDE | I rode the map. | Monté el mapa. | J'ai roulé la carte. |
+| 178 | RIDE | She will not ride the map. | Ella no montará el mapa. | Elle ne roulera pas la carte. |
+| 179 | RIDE | Ride the map. | ¡Monta el mapa! | Roule la carte. |
+| 180 | REMEMBER | I remembered the map. | Recordé el mapa. | Je me suis rappelé la carte. |
+| 181 | REMEMBER | She will not remember the map. | Ella no recordará el mapa. | Elle ne se rappellera pas la carte. |
+| 182 | REMEMBER | Remember the map. | ¡Recuerda el mapa! | Rappelle-toi la carte. |
+| 183 | TEXT | I texted the map. | Mensajeé el mapa. | J'ai texté la carte. |
+| 184 | TEXT | She will not text the map. | Ella no mensajeará el mapa. | Elle ne textera pas la carte. |
+| 185 | TEXT | Text the map. | ¡Mensajea el mapa! | Texte la carte. |
+| 186 | HAPPEN | I happened the map. | Pasé el mapa. | Je me suis passé la carte. |
+| 187 | HAPPEN | She will not happen the map. | Ella no pasará el mapa. | Elle ne se passera pas la carte. |
+| 188 | HAPPEN | Do you happen the map? | ¿Pasas el mapa? | Est-ce que tu te passes la carte ? |
+| 189 | REST | I rested the map. | Descansé el mapa. | Je me suis reposé la carte. |
+| 190 | REST | She will not rest the map. | Ella no descansará el mapa. | Elle ne se reposera pas la carte. |
+| 191 | REST | Rest the map. | ¡Descansa el mapa! | Repose-toi la carte. |
+| 192 | CLEAN | I cleaned the map. | Limpié el mapa. | J'ai nettoyé la carte. |
+| 193 | CLEAN | She will not clean the map. | Ella no limpiará el mapa. | Elle ne nettoiera pas la carte. |
+| 194 | CLEAN | Clean the map. | ¡Limpia el mapa! | Nettoie la carte. |
+| 195 | BOOK | I booked the map. | Reservé el mapa. | J'ai réservé la carte. |
+| 196 | BOOK | She will not book the map. | Ella no reservará el mapa. | Elle ne réservera pas la carte. |
+| 197 | BOOK | Book the map. | ¡Reserva el mapa! | Réserve la carte. |
+| 198 | SELL | I sold the map. | Vendí el mapa. | J'ai vendu la carte. |
+| 199 | SELL | She will not sell the map. | Ella no venderá el mapa. | Elle ne vendra pas la carte. |
+| 200 | SELL | Sell the map. | ¡Vende el mapa! | Vends la carte. |
+| 201 | LEARN | I learned the map. | Aprendí el mapa. | J'ai appris la carte. |
+| 202 | LEARN | She will not learn the map. | Ella no aprenderá el mapa. | Elle n'apprendra pas la carte. |
+| 203 | LEARN | Learn the map. | ¡Aprende el mapa! | Apprends la carte. |
+| 204 | WIN | I won the map. | Gané el mapa. | J'ai gagné la carte. |
+| 205 | WIN | She will not win the map. | Ella no ganará el mapa. | Elle ne gagnera pas la carte. |
+| 206 | WIN | Win the map. | ¡Gana el mapa! | Gagne la carte. |
+| 207 | STOP | I stopped the map. | Paré el mapa. | J'ai arrêté la carte. |
+| 208 | STOP | She will not stop the map. | Ella no parará el mapa. | Elle n'arrêtera pas la carte. |
+| 209 | STOP | Stop the map. | ¡Para el mapa! | Arrête la carte. |
+| 210 | WRITE | I wrote the map. | Escribí el mapa. | J'ai écrit la carte. |
+| 211 | WRITE | She will not write the map. | Ella no escribirá el mapa. | Elle n'écrira pas la carte. |
+| 212 | WRITE | Write the map. | ¡Escribe el mapa! | Écris la carte. |
+| 213 | TRAVEL | I traveled the map. | Viajé el mapa. | J'ai voyagé la carte. |
+| 214 | TRAVEL | She will not travel the map. | Ella no viajará el mapa. | Elle ne voyagera pas la carte. |
+| 215 | TRAVEL | Travel the map. | ¡Viaja el mapa! | Voyage la carte. |
+| 216 | CELEBRATE | I celebrated the map. | Celebré el mapa. | J'ai fêté la carte. |
+| 217 | CELEBRATE | She will not celebrate the map. | Ella no celebrará el mapa. | Elle ne fêtera pas la carte. |
+| 218 | CELEBRATE | Celebrate the map. | ¡Celebra el mapa! | Fête la carte. |
 
 ## Nouns
 
@@ -451,7 +538,7 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 303 | DAD | He is near my dad. | Él está cerca de mi papá. | Il est près de mon papa. |
 | 304 | KID | I see the kid. | Veo al niño. | Je vois l'enfant. |
 | 305 | KID | We have 2 kids. | Tenemos 2 niños. | Nous avons 2 enfants. |
-| 306 | KID | He is near my kid. | Él está cerca de mi hijo. | Il est près de mon enfant. |
+| 306 | KID | He is near my kid. | Él está cerca de mi niño. | Il est près de mon enfant. |
 | 307 | BROTHER | I see the brother. | Veo al hermano. | Je vois le frère. |
 | 308 | BROTHER | We have 2 brothers. | Tenemos 2 hermanos. | Nous avons 2 frères. |
 | 309 | BROTHER | He is near my brother. | Él está cerca de mi hermano. | Il est près de mon frère. |
@@ -524,6 +611,141 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 376 | LIST | I see the list. | Veo la lista. | Je vois la liste. |
 | 377 | LIST | We have 2 lists. | Tenemos 2 listas. | Nous avons 2 listes. |
 | 378 | LIST | He is near my list. | Él está cerca de mi lista. | Il est près de ma liste. |
+| 379 | NIGHT | I see the night. | Veo la noche. | Je vois la nuit. |
+| 380 | NIGHT | We have 2 nights. | Tenemos 2 noches. | Nous avons 2 nuits. |
+| 381 | NIGHT | He is near my night. | Él está cerca de mi noche. | Il est près de ma nuit. |
+| 382 | FAMILY | I see the family. | Veo la familia. | Je vois la famille. |
+| 383 | FAMILY | We have 2 families. | Tenemos 2 familias. | Nous avons 2 familles. |
+| 384 | FAMILY | He is near my family. | Él está cerca de mi familia. | Il est près de ma famille. |
+| 385 | WIFE | I see the wife. | Veo a la esposa. | Je vois la femme. |
+| 386 | WIFE | We have 2 wives. | Tenemos 2 esposas. | Nous avons 2 femmes. |
+| 387 | WIFE | He is near my wife. | Él está cerca de mi esposa. | Il est près de ma femme. |
+| 388 | HUSBAND | I see the husband. | Veo al marido. | Je vois le mari. |
+| 389 | HUSBAND | We have 2 husbands. | Tenemos 2 maridos. | Nous avons 2 maris. |
+| 390 | HUSBAND | He is near my husband. | Él está cerca de mi marido. | Il est près de mon mari. |
+| 391 | PARENT | I see the parent. | Veo al progenitor. | Je vois le parent. |
+| 392 | PARENT | We have 2 parents. | Tenemos 2 padres. | Nous avons 2 parents. |
+| 393 | PARENT | He is near my parent. | Él está cerca de mi progenitor. | Il est près de mon parent. |
+| 394 | SON | I see the son. | Veo al hijo. | Je vois le fils. |
+| 395 | SON | We have 2 sons. | Tenemos 2 hijos. | Nous avons 2 fils. |
+| 396 | SON | He is near my son. | Él está cerca de mi hijo. | Il est près de mon fils. |
+| 397 | DAUGHTER | I see the daughter. | Veo a la hija. | Je vois la fille. |
+| 398 | DAUGHTER | We have 2 daughters. | Tenemos 2 hijas. | Nous avons 2 filles. |
+| 399 | DAUGHTER | He is near my daughter. | Él está cerca de mi hija. | Il est près de ma fille. |
+| 400 | BABY | I see the baby. | Veo al bebé. | Je vois le bébé. |
+| 401 | BABY | We have 2 babies. | Tenemos 2 bebés. | Nous avons 2 bébés. |
+| 402 | BABY | He is near my baby. | Él está cerca de mi bebé. | Il est près de mon bébé. |
+| 403 | PERSON | I see the person. | Veo a la persona. | Je vois la personne. |
+| 404 | PERSON | We have 2 people. | Tenemos 2 personas. | Nous avons 2 personnes. |
+| 405 | PERSON | He is near my person. | Él está cerca de mi persona. | Il est près de ma personne. |
+| 406 | RESERVATION | I see the reservation. | Veo la reserva. | Je vois la réservation. |
+| 407 | RESERVATION | We have 2 reservations. | Tenemos 2 reservas. | Nous avons 2 réservations. |
+| 408 | RESERVATION | He is near my reservation. | Él está cerca de mi reserva. | Il est près de ma réservation. |
+| 409 | RACE | I see the race. | Veo la carrera. | Je vois la course. |
+| 410 | RACE | We have 2 races. | Tenemos 2 carreras. | Nous avons 2 courses. |
+| 411 | RACE | He is near my race. | Él está cerca de mi carrera. | Il est près de ma course. |
+| 412 | MOVIE | I see the movie. | Veo la película. | Je vois le film. |
+| 413 | MOVIE | We have 2 movies. | Tenemos 2 películas. | Nous avons 2 films. |
+| 414 | MOVIE | He is near my movie. | Él está cerca de mi película. | Il est près de mon film. |
+| 415 | GAME | I see the game. | Veo el partido. | Je vois le match. |
+| 416 | GAME | We have 2 games. | Tenemos 2 partidos. | Nous avons 2 matchs. |
+| 417 | GAME | He is near my game. | Él está cerca de mi partido. | Il est près de mon match. |
+| 418 | PARTY | I see the party. | Veo la fiesta. | Je vois la fête. |
+| 419 | PARTY | We have 2 parties. | Tenemos 2 fiestas. | Nous avons 2 fêtes. |
+| 420 | PARTY | He is near my party. | Él está cerca de mi fiesta. | Il est près de ma fête. |
+| 421 | BIRTHDAY | I see the birthday. | Veo el cumple. | Je vois l'anniversaire. |
+| 422 | BIRTHDAY | We have 2 birthdays. | Tenemos 2 cumples. | Nous avons 2 anniversaires. |
+| 423 | BIRTHDAY | He is near my birthday. | Él está cerca de mi cumple. | Il est près de mon anniversaire. |
+| 424 | GIFT | I see the gift. | Veo el regalo. | Je vois le cadeau. |
+| 425 | GIFT | We have 2 gifts. | Tenemos 2 regalos. | Nous avons 2 cadeaux. |
+| 426 | GIFT | He is near my gift. | Él está cerca de mi regalo. | Il est près de mon cadeau. |
+| 427 | RESTAURANT | I see the restaurant. | Veo el restaurante. | Je vois le restaurant. |
+| 428 | RESTAURANT | We have 2 restaurants. | Tenemos 2 restaurantes. | Nous avons 2 restaurants. |
+| 429 | RESTAURANT | He is near my restaurant. | Él está cerca de mi restaurante. | Il est près de mon restaurant. |
+| 430 | BAR | I see the bar. | Veo el bar. | Je vois le bar. |
+| 431 | BAR | We have 2 bars. | Tenemos 2 bares. | Nous avons 2 bars. |
+| 432 | BAR | He is near my bar. | Él está cerca de mi bar. | Il est près de mon bar. |
+| 433 | DRINK | I see the drink. | Veo la bebida. | Je vois la boisson. |
+| 434 | DRINK | We have 2 drinks. | Tenemos 2 bebidas. | Nous avons 2 boissons. |
+| 435 | DRINK | He is near my drink. | Él está cerca de mi bebida. | Il est près de ma boisson. |
+| 436 | BEER | I see the beer. | Veo la cerveza. | Je vois la bière. |
+| 437 | BEER | We have 2 beers. | Tenemos 2 cervezas. | Nous avons 2 bières. |
+| 438 | BEER | He is near my beer. | Él está cerca de mi cerveza. | Il est près de ma bière. |
+| 439 | WINE | I see the wine. | Veo el vino. | Je vois le vin. |
+| 440 | WINE | We have 2 wines. | Tenemos 2 vinos. | Nous avons 2 vins. |
+| 441 | WINE | He is near my wine. | Él está cerca de mi vino. | Il est près de mon vin. |
+| 442 | IDEA | I see the idea. | Veo la idea. | Je vois l'idée. |
+| 443 | IDEA | We have 2 ideas. | Tenemos 2 ideas. | Nous avons 2 idées. |
+| 444 | IDEA | He is near my idea. | Él está cerca de mi idea. | Il est près de mon idée. |
+| 445 | THING | I see the thing. | Veo la cosa. | Je vois la chose. |
+| 446 | THING | We have 2 things. | Tenemos 2 cosas. | Nous avons 2 choses. |
+| 447 | THING | He is near my thing. | Él está cerca de mi cosa. | Il est près de ma chose. |
+| 448 | JOB | I see the job. | Veo el empleo. | Je vois l'emploi. |
+| 449 | JOB | We have 2 jobs. | Tenemos 2 empleos. | Nous avons 2 emplois. |
+| 450 | JOB | He is near my job. | Él está cerca de mi empleo. | Il est près de mon emploi. |
+| 451 | NAME | I see the name. | Veo el nombre. | Je vois le nom. |
+| 452 | NAME | We have 2 names. | Tenemos 2 nombres. | Nous avons 2 noms. |
+| 453 | NAME | He is near my name. | Él está cerca de mi nombre. | Il est près de mon nom. |
+| 454 | NUMBER | I see the number. | Veo el número. | Je vois le numéro. |
+| 455 | NUMBER | We have 2 numbers. | Tenemos 2 números. | Nous avons 2 numéros. |
+| 456 | NUMBER | He is near my number. | Él está cerca de mi número. | Il est près de mon numéro. |
+| 457 | EMAIL | I see the email. | Veo el correo. | Je vois le mail. |
+| 458 | EMAIL | We have 2 emails. | Tenemos 2 correos. | Nous avons 2 mails. |
+| 459 | EMAIL | He is near my email. | Él está cerca de mi correo. | Il est près de mon mail. |
+| 460 | PACKAGE | I see the package. | Veo el paquete. | Je vois le colis. |
+| 461 | PACKAGE | We have 2 packages. | Tenemos 2 paquetes. | Nous avons 2 colis. |
+| 462 | PACKAGE | He is near my package. | Él está cerca de mi paquete. | Il est près de mon colis. |
+| 463 | BILL | I see the bill. | Veo la factura. | Je vois la facture. |
+| 464 | BILL | We have 2 bills. | Tenemos 2 facturas. | Nous avons 2 factures. |
+| 465 | BILL | He is near my bill. | Él está cerca de mi factura. | Il est près de ma facture. |
+| 466 | CLASS | I see the class. | Veo la clase. | Je vois la leçon. |
+| 467 | CLASS | We have 2 classes. | Tenemos 2 clases. | Nous avons 2 leçons. |
+| 468 | CLASS | He is near my class. | Él está cerca de mi clase. | Il est près de ma leçon. |
+| 469 | TEAM | I see the team. | Veo el equipo. | Je vois l'équipe. |
+| 470 | TEAM | We have 2 teams. | Tenemos 2 equipos. | Nous avons 2 équipes. |
+| 471 | TEAM | He is near my team. | Él está cerca de mi equipo. | Il est près de mon équipe. |
+| 472 | VACATION | I see the vacation. | Veo la vacación. | Je vois le congé. |
+| 473 | VACATION | We have 2 vacations. | Tenemos 2 vacaciones. | Nous avons 2 congés. |
+| 474 | VACATION | He is near my vacation. | Él está cerca de mi vacación. | Il est près de mon congé. |
+| 475 | TRAFFIC | I see the traffic. | Veo el tráfico. | Je vois la circulation. |
+| 476 | TRAFFIC | We have 2 traffics. | Tenemos 2 tráficos. | Nous avons 2 circulations. |
+| 477 | TRAFFIC | He is near my traffic. | Él está cerca de mi tráfico. | Il est près de ma circulation. |
+| 478 | ACCIDENT | I see the accident. | Veo el accidente. | Je vois l'accident. |
+| 479 | ACCIDENT | We have 2 accidents. | Tenemos 2 accidentes. | Nous avons 2 accidents. |
+| 480 | ACCIDENT | He is near my accident. | Él está cerca de mi accidente. | Il est près de mon accident. |
+| 481 | CHURCH | I see the church. | Veo la iglesia. | Je vois l'église. |
+| 482 | CHURCH | We have 2 churches. | Tenemos 2 iglesias. | Nous avons 2 églises. |
+| 483 | CHURCH | He is near my church. | Él está cerca de mi iglesia. | Il est près de mon église. |
+| 484 | GYM | I see the gym. | Veo el gimnasio. | Je vois la salle de sport. |
+| 485 | GYM | We have 2 gyms. | Tenemos 2 gimnasios. | Nous avons 2 salles de sport. |
+| 486 | GYM | He is near my gym. | Él está cerca de mi gimnasio. | Il est près de ma salle de sport. |
+| 487 | BANK | I see the bank. | Veo el banco. | Je vois la banque. |
+| 488 | BANK | We have 2 banks. | Tenemos 2 bancos. | Nous avons 2 banques. |
+| 489 | BANK | He is near my bank. | Él está cerca de mi banco. | Il est près de ma banque. |
+| 490 | PHARMACY | I see the pharmacy. | Veo la farmacia. | Je vois la pharmacie. |
+| 491 | PHARMACY | We have 2 pharmacies. | Tenemos 2 farmacias. | Nous avons 2 pharmacies. |
+| 492 | PHARMACY | He is near my pharmacy. | Él está cerca de mi farmacia. | Il est près de ma pharmacie. |
+| 493 | MENU | I see the menu. | Veo el menú. | Je vois le menu. |
+| 494 | MENU | We have 2 menus. | Tenemos 2 menús. | Nous avons 2 menus. |
+| 495 | MENU | He is near my menu. | Él está cerca de mi menú. | Il est près de mon menu. |
+| 496 | TABLE | I see the table. | Veo la mesa. | Je vois la table. |
+| 497 | TABLE | We have 2 tables. | Tenemos 2 mesas. | Nous avons 2 tables. |
+| 498 | TABLE | He is near my table. | Él está cerca de mi mesa. | Il est près de ma table. |
+| 499 | BED | I see the bed. | Veo la cama. | Je vois le lit. |
+| 500 | BED | We have 2 beds. | Tenemos 2 camas. | Nous avons 2 lits. |
+| 501 | BED | He is near my bed. | Él está cerca de mi cama. | Il est près de mon lit. |
+| 502 | SHOE | I see the shoe. | Veo el zapato. | Je vois la chaussure. |
+| 503 | SHOE | We have 2 shoes. | Tenemos 2 zapatos. | Nous avons 2 chaussures. |
+| 504 | SHOE | He is near my shoe. | Él está cerca de mi zapato. | Il est près de ma chaussure. |
+| 505 | COMPUTER | I see the computer. | Veo el ordenador. | Je vois l'ordinateur. |
+| 506 | COMPUTER | We have 2 computers. | Tenemos 2 ordenadores. | Nous avons 2 ordinateurs. |
+| 507 | COMPUTER | He is near my computer. | Él está cerca de mi ordenador. | Il est près de mon ordinateur. |
+| 508 | TV | I see the TV. | Veo la tele. | Je vois la télé. |
+| 509 | TV | We have 2 TVs. | Tenemos 2 teles. | Nous avons 2 télés. |
+| 510 | TV | He is near my TV. | Él está cerca de mi tele. | Il est près de ma télé. |
+| 511 | MUSIC | I see the music. | Veo la música. | Je vois la musique. |
+| 512 | MUSIC | We have 2 musics. | Tenemos 2 músicas. | Nous avons 2 musiques. |
+| 513 | MUSIC | He is near my music. | Él está cerca de mi música. | Il est près de ma musique. |
 
 ## Adjectives
 
@@ -637,6 +859,66 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 106 | EXTRA | I am extra. | Soy extra. | Je suis supplémentaire. |
 | 107 | EXTRA | The doors were not extra. | Las puertas no eran extra. | Les portes n'étaient pas supplémentaires. |
 | 108 | EXTRA | I need an extra bag. | Necesito una bolsa extra. | J'ai besoin d'un sac supplémentaire. |
+| 109 | GREAT | I am great. | Soy genial. | Je suis génial. |
+| 110 | GREAT | The doors were not great. | Las puertas no eran geniales. | Les portes n'étaient pas géniales. |
+| 111 | GREAT | I need a great bag. | Necesito una bolsa genial. | J'ai besoin d'un sac génial. |
+| 112 | NICE | I am nice. | Soy agradable. | Je suis sympa. |
+| 113 | NICE | The doors were not nice. | Las puertas no eran agradables. | Les portes n'étaient pas sympa. |
+| 114 | NICE | I need a nice bag. | Necesito una bolsa agradable. | J'ai besoin d'un sac sympa. |
+| 115 | FUN | I am fun. | Soy divertido. | Je suis amusant. |
+| 116 | FUN | The doors were not fun. | Las puertas no eran divertidas. | Les portes n'étaient pas amusantes. |
+| 117 | FUN | I need a fun bag. | Necesito una bolsa divertida. | J'ai besoin d'un sac amusant. |
+| 118 | BEAUTIFUL | I am beautiful. | Soy bonito. | Je suis beau. |
+| 119 | BEAUTIFUL | The doors were not beautiful. | Las puertas no eran bonitas. | Les portes n'étaient pas belles. |
+| 120 | BEAUTIFUL | I need a beautiful bag. | Necesito una bolsa bonita. | J'ai besoin d'un beau sac. |
+| 121 | HUNGRY | I am hungry. | Tengo hambre. | J'ai faim. |
+| 122 | HUNGRY | The doors were not hungry. | Las puertas no estaban hambrientas. | Les portes n'étaient pas affamées. |
+| 123 | HUNGRY | I need a hungry bag. | Necesito una bolsa hambrienta. | J'ai besoin d'un sac affamé. |
+| 124 | THIRSTY | I am thirsty. | Tengo sed. | J'ai soif. |
+| 125 | THIRSTY | The doors were not thirsty. | Las puertas no estaban sedientas. | Les portes n'étaient pas assoiffées. |
+| 126 | THIRSTY | I need a thirsty bag. | Necesito una bolsa sedienta. | J'ai besoin d'un sac assoiffé. |
+| 127 | EXCITED | I am excited. | Estoy ilusionado. | Je suis impatient. |
+| 128 | EXCITED | The doors were not excited. | Las puertas no estaban ilusionadas. | Les portes n'étaient pas impatientes. |
+| 129 | EXCITED | I need an excited bag. | Necesito una bolsa ilusionada. | J'ai besoin d'un sac impatient. |
+| 130 | WORRIED | I am worried. | Estoy preocupado. | Je suis inquiet. |
+| 131 | WORRIED | The doors were not worried. | Las puertas no estaban preocupadas. | Les portes n'étaient pas inquiètes. |
+| 132 | WORRIED | I need a worried bag. | Necesito una bolsa preocupada. | J'ai besoin d'un sac inquiet. |
+| 133 | AVAILABLE | I am available. | Estoy disponible. | Je suis disponible. |
+| 134 | AVAILABLE | The doors were not available. | Las puertas no estaban disponibles. | Les portes n'étaient pas disponibles. |
+| 135 | AVAILABLE | I need an available bag. | Necesito una bolsa disponible. | J'ai besoin d'un sac disponible. |
+| 136 | EASY | I am easy. | Soy fácil. | Je suis facile. |
+| 137 | EASY | The doors were not easy. | Las puertas no eran fáciles. | Les portes n'étaient pas faciles. |
+| 138 | EASY | I need an easy bag. | Necesito una bolsa fácil. | J'ai besoin d'un sac facile. |
+| 139 | HARD | I am hard. | Soy difícil. | Je suis difficile. |
+| 140 | HARD | The doors were not hard. | Las puertas no eran difíciles. | Les portes n'étaient pas difficiles. |
+| 141 | HARD | I need a hard bag. | Necesito una bolsa difícil. | J'ai besoin d'un sac difficile. |
+| 142 | CHEAP | I am cheap. | Soy barato. | Je suis bon marché. |
+| 143 | CHEAP | The doors were not cheap. | Las puertas no eran baratas. | Les portes n'étaient pas bon marché. |
+| 144 | CHEAP | I need a cheap bag. | Necesito una bolsa barata. | J'ai besoin d'un sac bon marché. |
+| 145 | EXPENSIVE | I am expensive. | Soy caro. | Je suis cher. |
+| 146 | EXPENSIVE | The doors were not expensive. | Las puertas no eran caras. | Les portes n'étaient pas chères. |
+| 147 | EXPENSIVE | I need an expensive bag. | Necesito una bolsa cara. | J'ai besoin d'un sac cher. |
+| 148 | CLEAN | I am clean. | Estoy limpio. | Je suis propre. |
+| 149 | CLEAN | The doors were not clean. | Las puertas no estaban limpias. | Les portes n'étaient pas propres. |
+| 150 | CLEAN | I need a clean bag. | Necesito una bolsa limpia. | J'ai besoin d'un sac propre. |
+| 151 | DIRTY | I am dirty. | Estoy sucio. | Je suis sale. |
+| 152 | DIRTY | The doors were not dirty. | Las puertas no estaban sucias. | Les portes n'étaient pas sales. |
+| 153 | DIRTY | I need a dirty bag. | Necesito una bolsa sucia. | J'ai besoin d'un sac sale. |
+| 154 | RIGHT | I am correct. | Tengo razón. | J'ai raison. |
+| 155 | RIGHT | The doors were not correct. | Las puertas no eran correctas. | Les portes n'étaient pas correctes. |
+| 156 | RIGHT | I need a correct bag. | Necesito una bolsa correcta. | J'ai besoin d'un sac correct. |
+| 157 | WRONG | I am wrong. | Estoy equivocado. | J'ai tort. |
+| 158 | WRONG | The doors were not wrong. | Las puertas no eran incorrectas. | Les portes n'étaient pas fausses. |
+| 159 | WRONG | I need a wrong bag. | Necesito una bolsa incorrecta. | J'ai besoin d'un sac faux. |
+| 160 | IMPORTANT | I am important. | Soy importante. | Je suis important. |
+| 161 | IMPORTANT | The doors were not important. | Las puertas no eran importantes. | Les portes n'étaient pas importantes. |
+| 162 | IMPORTANT | I need an important bag. | Necesito una bolsa importante. | J'ai besoin d'un sac important. |
+| 163 | POSSIBLE | I am possible. | Soy posible. | Je suis possible. |
+| 164 | POSSIBLE | The doors were not possible. | Las puertas no eran posibles. | Les portes n'étaient pas possibles. |
+| 165 | POSSIBLE | I need a possible bag. | Necesito una bolsa posible. | J'ai besoin d'un sac possible. |
+| 166 | BETTER | I am better. | Estoy mejor. | Je vais mieux. |
+| 167 | BETTER | The doors were not better. | Las puertas no estaban mejores. | Les portes n'étaient pas mieux. |
+| 168 | BETTER | I need a better bag. | Necesito una bolsa mejor. | J'ai besoin d'un sac mieux. |
 
 ## Adverbs
 
@@ -652,6 +934,11 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 8 | INSTEAD | We wait instead. | Esperamos en cambio. | Nous attendons à la place. |
 | 9 | ONLY | We wait only. | Solo esperamos. | Nous attendons seulement. |
 | 10 | TOGETHER | We wait together. | Esperamos juntos. | Nous attendons ensemble. |
+| 11 | ALWAYS | We wait always. | Siempre esperamos. | Nous attendons tout le temps. |
+| 12 | SOMETIMES | We wait sometimes. | A veces esperamos. | Nous attendons parfois. |
+| 13 | PROBABLY | We wait probably. | Probablemente esperamos. | Nous attendons probablement. |
+| 14 | DEFINITELY | We wait definitely. | Sin duda esperamos. | Nous attendons certainement. |
+| 15 | ALMOST | We wait almost. | Casi esperamos. | Nous attendons presque. |
 
 ## Times
 
@@ -684,6 +971,18 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 25 | FRI | They will arrive on Friday. | Ellos llegarán el viernes. | Ils arriveront vendredi. |
 | 26 | SAT | They will arrive on Saturday. | Ellos llegarán el sábado. | Ils arriveront samedi. |
 | 27 | SUN | They will arrive on Sunday. | Ellos llegarán el domingo. | Ils arriveront dimanche. |
+| 28 | THIS_MONTH | They will arrive this month. | Ellos llegarán este mes. | Ils arriveront ce mois-ci. |
+| 29 | NEXT_MONTH | They will arrive next month. | Ellos llegarán el próximo mes. | Ils arriveront le mois prochain. |
+| 30 | LAST_WEEK | They will arrive last week. | Ellos llegarán la semana pasada. | Ils arriveront la semaine dernière. |
+| 31 | LAST_MONTH | They will arrive last month. | Ellos llegarán el mes pasado. | Ils arriveront le mois dernier. |
+| 32 | THIS_YEAR | They will arrive this year. | Ellos llegarán este año. | Ils arriveront cette année. |
+| 33 | NEXT_YEAR | They will arrive next year. | Ellos llegarán el próximo año. | Ils arriveront l'année prochaine. |
+| 34 | LAST_YEAR | They will arrive last year. | Ellos llegarán el año pasado. | Ils arriveront l'année dernière. |
+| 35 | LAST_WEEKEND | They will arrive last weekend. | Ellos llegarán el fin de semana pasado. | Ils arriveront le week-end dernier. |
+| 36 | NEXT_WEEKEND | They will arrive next weekend. | Ellos llegarán el próximo fin de semana. | Ils arriveront le week-end prochain. |
+| 37 | EVERY_DAY | They will arrive every day. | Ellos llegarán todos los días. | Ils arriveront tous les jours. |
+| 38 | AFTER_WORK | They will arrive after work. | Ellos llegarán después del trabajo. | Ils arriveront après le travail. |
+| 39 | DAY_AFTER_TOMORROW | They will arrive the day after tomorrow. | Ellos llegarán pasado mañana. | Ils arriveront après-demain. |
 
 ## Stock phrases
 
@@ -705,6 +1004,52 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 14 | GREAT | Great. | Genial. | Super. |
 | 15 | ON_MY_WAY | On my way. | Voy de camino. | Je suis en route. |
 | 16 | GOOD_LUCK | Good luck. | Buena suerte. | Bonne chance. |
+| 17 | GOOD | Good. | Bien. | Bien. |
+| 18 | COOL | Cool. | Guay. | Cool. |
+| 19 | NICE | Nice. | Qué bien. | Sympa. |
+| 20 | AWESOME | Awesome. | Increíble. | Génial. |
+| 21 | LOL | Lol. | Jaja. | Mdr. |
+| 22 | YAY | Yay. | Yupi. | Youpi. |
+| 23 | WOW | Wow. | Guau. | Waouh. |
+| 24 | RIGHT | Right. | Eso es. | C'est ça. |
+| 25 | TRUE | True. | Es verdad. | C'est vrai. |
+| 26 | SURE | Sure. | Claro. | Volontiers. |
+| 27 | YES_PLEASE | Yes please. | Sí, por favor. | Oui s'il te plaît. |
+| 28 | LET_ME_KNOW | Let me know. | Avísame. | Tiens-moi au courant. |
+| 29 | ME_TOO | Me too. | Yo también. | Moi aussi. |
+| 30 | HOW_ARE_YOU | How are you? | ¿Cómo estás? | Ça va ? |
+| 31 | SOUNDS_GOOD | Sounds good. | Me parece bien. | Ça me va. |
+| 32 | GOT_IT | Got it. | Entendido. | Compris. |
+| 33 | NO_THANKS | No thanks. | No, gracias. | Non merci. |
+| 34 | WILL_DO | Will do. | Así lo haré. | Je m'en occupe. |
+| 35 | SAME_TO_YOU | Same to you. | Igualmente. | Pareillement. |
+| 36 | HAPPY_BIRTHDAY | Happy birthday. | Feliz cumpleaños. | Joyeux anniversaire. |
+| 37 | MERRY_CHRISTMAS | Merry Christmas. | Feliz Navidad. | Joyeux Noël. |
+| 38 | HAPPY_NEW_YEAR | Happy New Year. | Feliz año nuevo. | Bonne année. |
+| 39 | CONGRATS | Congrats. | Enhorabuena. | Félicitations. |
+| 40 | TAKE_CARE | Take care. | Cuídate. | Prends soin de toi. |
+| 41 | FEEL_BETTER | Feel better. | Que te mejores. | Bon rétablissement. |
+| 42 | CANT_WAIT | Can't wait. | Qué ganas. | J'ai trop hâte. |
+| 43 | YOURE_WELCOME | You're welcome. | De nada. | De rien. |
+| 44 | LOVE_YOU | Love you. | Te quiero mucho. | Je t'aime fort. |
+| 45 | MISS_YOU | Miss you. | Te echo de menos. | Tu me manques. |
+| 46 | HAVE_FUN | Have fun. | Pásalo bien. | Amuse-toi bien. |
+| 47 | GOOD_JOB | Good job. | Buen trabajo. | Bien joué. |
+| 48 | OH_NO | Oh no. | Oh no. | Oh non. |
+| 49 | REALLY | Really? | ¿De verdad? | Vraiment ? |
+| 50 | EXACTLY | Exactly. | Exacto. | Exactement. |
+| 51 | NOT_YET | Not yet. | Todavía no. | Pas encore. |
+| 52 | PLEASE | Please. | Por favor. | S'il te plaît. |
+| 53 | NEVER_MIND | Never mind. | No importa. | Laisse tomber. |
+| 54 | I_DONT_KNOW | No idea. | Ni idea. | Aucune idée. |
+| 55 | SAFE_TRAVELS | Safe travels. | Buen viaje. | Bon voyage. |
+| 56 | THANKS_A_LOT | Thanks a lot. | Muchísimas gracias. | Merci beaucoup. |
+| 57 | WHAT_HAPPENED | What happened? | ¿Qué ha pasado? | Qu'est-ce qui s'est passé ? |
+| 58 | WELCOME | Welcome. | Bienvenido. | Bienvenue. |
+| 59 | ENJOY | Enjoy. | Que lo disfrutes. | Profite bien. |
+| 60 | I_AGREE | I agree. | Estoy de acuerdo. | Je suis d'accord. |
+| 61 | NO_WAY | No way. | No puede ser. | Pas possible. |
+| 62 | LOOKING_FORWARD | Looking forward to it. | Tengo muchas ganas. | J'ai hâte. |
 
 ## Grammar
 
@@ -802,9 +1147,41 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 90 | time at 12 0 AM | I will call you at 12 am. | Te llamaré a las 12 de la noche. | Je t'appellerai à minuit pile. |
 | 91 | time at 12 0 PM | I will call you at 12 pm. | Te llamaré a las 12 del mediodía. | Je t'appellerai à midi pile. |
 | 92 | time at 9 15 PM | I will call you at 9:15 pm. | Te llamaré a las 9:15 de la noche. | Je t'appellerai à 21 h 15. |
-| 93 | connector AND | And we are tired. | Y estamos cansados. | Et nous sommes fatigués. |
-| 94 | connector BUT | But we are tired. | Pero estamos cansados. | Mais nous sommes fatigués. |
-| 95 | connector SO | So we are tired. | Así que estamos cansados. | Donc nous sommes fatigués. |
-| 96 | connector BECAUSE | Because we are tired. | Porque estamos cansados. | Parce que nous sommes fatigués. |
-| 97 | connector THEN | Then we are tired. | Luego estamos cansados. | Puis nous sommes fatigués. |
-| 98 | connector OR | Or we are tired. | O estamos cansados. | Ou nous sommes fatigués. |
+| 93 | let's | Let's eat. | Comamos. | Mangeons. |
+| 94 | let's not | Let's not eat. | No comamos. | Ne mangeons pas. |
+| 95 | let's | Let's call them. | Llamémoslos. | Appelons-les. |
+| 96 | let's not | Let's not call them. | No los llamemos. | Ne les appelons pas. |
+| 97 | let's | Let's book a table. | Reservemos una mesa. | Réservons une table. |
+| 98 | let's not | Let's not book a table. | No reservemos una mesa. | Ne réservons pas de table. |
+| 99 | stance THINK present | I think we are ready. | Creo que estamos listos. | Je pense que nous sommes prêts. |
+| 100 | stance THINK past | I think she arrived yesterday. | Creo que ella llegó ayer. | Je pense qu'elle est arrivée hier. |
+| 101 | stance THINK future | I think Ana will come. | Creo que Ana vendrá. | Je pense qu'Ana viendra. |
+| 102 | stance THINK negative | I think you do not have the keys. | Creo que no tienes las llaves. | Je pense que tu n'as pas les clés. |
+| 103 | stance THINK after but | But I think they are late. | Pero creo que ellos llegan tarde. | Mais je pense qu'ils sont en retard. |
+| 104 | stance HOPE present | I hope we are ready. | Espero que estemos listos. | J'espère que nous sommes prêts. |
+| 105 | stance HOPE past | I hope she arrived yesterday. | Espero que ella haya llegado ayer. | J'espère qu'elle est arrivée hier. |
+| 106 | stance HOPE future | I hope Ana will come. | Espero que Ana vaya a venir. | J'espère qu'Ana viendra. |
+| 107 | stance HOPE negative | I hope you do not have the keys. | Espero que no tengas las llaves. | J'espère que tu n'as pas les clés. |
+| 108 | stance HOPE after but | But I hope they are late. | Pero espero que ellos lleguen tarde. | Mais j'espère qu'ils sont en retard. |
+| 109 | stance KNOW present | I know we are ready. | Sé que estamos listos. | Je sais que nous sommes prêts. |
+| 110 | stance KNOW past | I know she arrived yesterday. | Sé que ella llegó ayer. | Je sais qu'elle est arrivée hier. |
+| 111 | stance KNOW future | I know Ana will come. | Sé que Ana vendrá. | Je sais qu'Ana viendra. |
+| 112 | stance KNOW negative | I know you do not have the keys. | Sé que no tienes las llaves. | Je sais que tu n'as pas les clés. |
+| 113 | stance KNOW after but | But I know they are late. | Pero sé que ellos llegan tarde. | Mais je sais qu'ils sont en retard. |
+| 114 | stance SURE present | I am sure we are ready. | Estoy seguro de que estamos listos. | Je suis sûr que nous sommes prêts. |
+| 115 | stance SURE past | I am sure she arrived yesterday. | Estoy seguro de que ella llegó ayer. | Je suis sûr qu'elle est arrivée hier. |
+| 116 | stance SURE future | I am sure Ana will come. | Estoy seguro de que Ana vendrá. | Je suis sûr qu'Ana viendra. |
+| 117 | stance SURE negative | I am sure you do not have the keys. | Estoy seguro de que no tienes las llaves. | Je suis sûr que tu n'as pas les clés. |
+| 118 | stance SURE after but | But I am sure they are late. | Pero estoy seguro de que ellos llegan tarde. | Mais je suis sûr qu'ils sont en retard. |
+| 119 | addressed phrase | Thanks Ana. | Gracias Ana. | Merci Ana. |
+| 120 | addressed phrase | Hello Ana. | Hola Ana. | Salut Ana. |
+| 121 | addressed phrase | How are you Ana? | ¿Cómo estás Ana? | Ça va Ana ? |
+| 122 | addressed phrase | Happy birthday Ana. | Feliz cumpleaños Ana. | Joyeux anniversaire Ana. |
+| 123 | addressed phrase | Sorry Ana. | Lo siento Ana. | Désolé Ana. |
+| 124 | connector AND | And we are tired. | Y estamos cansados. | Et nous sommes fatigués. |
+| 125 | connector BUT | But we are tired. | Pero estamos cansados. | Mais nous sommes fatigués. |
+| 126 | connector SO | So we are tired. | Así que estamos cansados. | Donc nous sommes fatigués. |
+| 127 | connector BECAUSE | Because we are tired. | Porque estamos cansados. | Parce que nous sommes fatigués. |
+| 128 | connector THEN | Then we are tired. | Luego estamos cansados. | Puis nous sommes fatigués. |
+| 129 | connector OR | Or we are tired. | O estamos cansados. | Ou nous sommes fatigués. |
+| 130 | connector IF | If we are tired. | Si estamos cansados. | Si nous sommes fatigués. |
