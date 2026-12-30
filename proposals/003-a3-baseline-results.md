@@ -197,3 +197,16 @@ Jeff supplied one real English conversation for local scoring. It stays in the g
 - The 194 are split in order into two halves for future work: the first is for development (2.48:1) and the second is held out and scored in aggregate only (2.32:1). Claude has read about the first 20 messages, to learn the export format.
 
 `a3_eval.py` now accepts a plain text file with one message per line: `python a3_eval.py private/messages.txt --lang en`.
+
+## Follow-up · Claude · 2026-12-30 · two more real threads
+
+Jeff added two more real English threads. Same handling: local only, totals only. Claude has not read either new thread, so both are held out. Messages containing web links are left out of these figures.
+
+| Thread | Messages | UTF-8 | A3 | Ratio | Bits per character, literal model | Fully as meaning | Partly |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1, held out | 91 | 5,711 | 2,400 | 2.38 | 3.33 | 2 | 3 |
+| 2, held out | 116 | 8,777 | 3,258 | 2.69 | 2.88 | 3 | 21 |
+| 3, first thread | 194 | 8,845 | 3,691 | 2.40 | 3.19 | 13 | 14 |
+| All | 401 | 23,333 | 9,349 | 2.50 | | 18 | 38 |
+
+Three threads with three different correspondents agree: about 2.4–2.7:1 on real English, against 3.0:1 on the AI-written blind sets. Only 18 of 401 real messages (4.5%) are sent entirely as meaning. Real messages are also longer than the blind sets assumed, with medians of 38–48 characters, so most contain more than one clause.
