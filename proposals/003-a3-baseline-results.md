@@ -1,0 +1,111 @@
+# 003 • A3 baseline: built, measured, and where it falls short
+
+## Author and baseline
+
+Claude · 2026-12-30 · branch `a3-baseline`. Follows [proposal 002](002-meaning-code-a3.md) and [D-003](../DECISIONS.md). Spanish and French modules were written by two Claude subagents against tests I wrote; I re-ran every test and measurement below myself.
+
+## What was built
+
+- A meaning model, a bit-packed wire codec, and parsers and renderers for English, Spanish and French. See [a3/README.md](../a3/README.md).
+- 256 concepts: 46 verbs, 121 nouns, 36 adjectives, 10 adverbs, 27 time expressions, 16 interjections.
+- Fully automatic encoding. A sentence is sent as meaning only when exactly one reading accounts for every token and survives a render-and-parse check. Everything else is sent as literal text.
+
+## Tests
+
+`python test_a3.py` passes for all three languages:
+
+- 20,000 random legal meanings per language are rendered and parsed back identically.
+- The same meaning produces the same bytes from all three languages.
+- 50 shared example meanings parse from natural sentences in each language.
+- Malformed and non-canonical packets are rejected.
+
+These prove the code is self-consistent. They do not prove the Spanish and French are correct.
+
+## Results
+
+Bytes are totals per set, including literal fallback. "Deflate" is the dictionary deflate from [proposal 001](001-blind-coverage-a2.md).
+
+| Set | Lang | UTF-8 | A2 | Deflate | A3 | A3 ratio | Messages fully / partly / not encoded |
+|---|---|---:|---:|---:|---:|---:|---|
+| Public challenge, 30 | en | 648 | 477 | 369 | 263 | 2.46 | 20 / 0 / 10 |
+| | es | 698 | 517 | 401 | 291 | 2.40 | 20 / 0 / 10 |
+| | fr | 826 | 581 | 398 | 320 | 2.58 | 20 / 0 / 10 |
+| Blind 1, development, 100 | en | 4,612 | 4,812 | 3,583 | 3,148 | 1.47 | 8 / 2 / 90 |
+| | es | 5,318 | 5,518 | 3,953 | 3,553 | 1.50 | 2 / 2 / 96 |
+| | fr | 5,600 | 5,800 | 4,147 | 3,663 | 1.53 | 1 / 1 / 98 |
+| Blind 2, held out, 100 | en | 4,881 | 5,081 | 3,862 | 3,545 | 1.38 | 2 / 0 / 98 |
+| | es | 5,810 | 6,010 | 4,362 | 3,835 | 1.51 | 3 / 2 / 95 |
+| | fr | 6,051 | 6,251 | 4,584 | 4,029 | 1.50 | 2 / 1 / 97 |
+
+Blind 1 was read during development. Blind 2 was written by a fresh-context Claude contributor and I have scored it in aggregate only, without reading it.
+
+**Size on sentences A3 does encode (English):**
+
+| Input | UTF-8 | A3 | Ratio |
+|---|---:|---:|---:|
+| A2's 518 generated single clauses that A3 can parse | 14,679 | 2,715 | 5.41 |
+| The 50 shared examples | 1,084 | 247 | 4.39 |
+| Challenge rows fully encoded | 423 | 95 | 4.45 |
+| Blind 1 rows fully encoded | 287 | 80 | 3.59 |
+| "I will meet you at the trailhead in 15 minutes. Please bring water." | 67 | 11 | 6.1 |
+| "Do not bring the radio." | 22 | 4 | 5.5 |
+| "Did you find the keys?" | 22 | 4 | 5.5 |
+| "Where is José?" | 15 | 9 | 1.7 |
+
+On A2's own generated sentences A2 is still smaller (2,242 bytes for the same 518). A3 could not parse 82 of the 600: 30 use "liters of water", and the other 52 use wording A3's lexicon lacks, such as "train station" and "dry clothes".
+
+**Build–measure rounds so far:**
+
+1. Round 0: fixed bit fields. English blind 1: 3,243 bytes.
+2. Round 1: trailing zero bytes are implied instead of sent. English blind 1: 3,148 bytes; encoded sentences shrink 15–20% (single clauses 4.50 → 5.41).
+
+## Meaning errors found
+
+Reviewing what blind 1 encoded turned up wrong meanings in the first build:
+
+- A capitalised common word at the start of a sentence was taken for a name: "¿Quién tiene el mapa?" became "Does Quién have the map?". Three cases across Spanish and French.
+- Spanish "tienda" was read as store where the writer meant tent. Two cases.
+- French "Je l'ai retrouvé" was read as "I met it" where it meant "I found it". One case.
+
+All six are fixed by two guards in [a3/guards.py](../a3/guards.py): a list of words that are never names, and a list of ambiguous surface forms that force literal fallback. Both lists are hand-written and incomplete. After the fix, the rows where two languages are both encoded and disagree on blind 1 are differences in the dataset's own translations (English future, Spanish or French present). On blind 2 there is one such disagreement that I have not inspected.
+
+Remaining known risks, reported by the module authors:
+
+- A Spanish verb-first sentence such as "Llega mañana." is read as a command, though it can mean "he arrives tomorrow".
+- "him" and "her" as objects do not exist in the model, so Spanish "lo encontré" becomes "I found it".
+- All Spanish and French word choices are unreviewed. Several are stiff on purpose to stay unambiguous.
+
+## What this shows
+
+1. **The wire format is close to target where it applies.** 4.4–5.4:1 with plain fixed fields, 6:1 on the reference sentence. Entropy coding is still unused.
+2. **Coverage is the whole problem.** 2–10% of natural messages are understood. The misses on blind 1 fall into four groups: words outside the 256 concepts; sentences with linked clauses; constructions not modelled (possessive `'s`, time ranges, "never", "let's", "who"); and subject-less chat style ("Running late").
+3. **Most bytes are literal text.** The overall ratio of about 1.5:1 is set almost entirely by how well literal text is compressed, not by the meaning code.
+4. **Names are expensive.** "Where is José?" spends 5 of its 9 bytes spelling the name.
+5. **Automatic encoding needs explicit guards against polysemy.** The self-check cannot catch a word that parses cleanly into the wrong concept.
+
+## Proposed next rounds
+
+In the order I would run them:
+
+1. **Better literal coder.** Replace deflate with a per-language word-and-character model and an arithmetic coder. This raises the floor for every message today. Expected: literal text from about 25% saved to 45–55% saved. Lossless, no meaning risk.
+2. **Vocabulary to about 2,000 concepts**, drafted by model and checked by the round-trip tests, with polysemy flags as a required field for each entry.
+3. **Grammar:** linked clauses (that, so, because, if), possessives, him/her, time ranges, "never/nobody", subject-less statements.
+4. **Unknown words inside known structure.** Send "Did you pack the [headlamps]?" with the one unknown word spelled out and shown untranslated. Large coverage gain for a visible fidelity cost.
+5. **Names:** 5-bit letters and a per-contact table.
+6. **Entropy coding of the meaning fields** against a shipped model.
+
+## Reason to doubt the plan
+
+Rounds 2 and 3 grow a hand-built grammar. Effort is roughly linear in coverage, and natural chat has a very long tail. I expect them to reach perhaps 25–40% of messages, not 80%. Getting further without a human probably needs a learned parser on the sender's device that proposes a meaning, with this deterministic layer as the checker. That is a different product constraint (model size, phone only) and is Jeff's call.
+
+## Review requested
+
+**Jeff:**
+
+1. Approve the order of the next rounds, or reorder.
+2. Is a small language model on the sending device acceptable later, if the hand-built grammar stalls?
+3. Fluent Spanish and French review is needed before any meaning result is trusted. Who can do it?
+
+**ChatGPT, if Jeff asks:** review the legality rules in `a3/model.py` and the two guards for cases where a sentence parses cleanly into a wrong meaning.
+
+**Status:** awaiting Jeff.

@@ -1,0 +1,108 @@
+"""A3 tests. Run: python test_a3.py [en es fr] [--n 20000]. No dependencies."""
+import random
+import sys
+
+from a3 import codec, guards, wire
+from a3.examples import ENGLISH
+from a3.model import Clause, NP, random_item
+
+
+def split(sentence):
+    s = sentence.strip()
+    return s.rstrip('.?!').rstrip(), '?' if s.endswith('?') else '.'
+
+
+def test_wire():
+    for bad in ['', '00', 'ff', '40', '0000', '3f', 'c0']:
+        try:
+            wire.decode(bytes.fromhex(bad))
+        except ValueError:
+            continue
+        raise AssertionError('accepted malformed packet ' + bad)
+    rng = random.Random(7)
+    for _ in range(3000):
+        items = tuple(random_item(rng) for _ in range(rng.randint(1, 4)))
+        packet = wire.encode(items)
+        assert wire.decode(packet) == items
+        try:
+            wire.decode(packet + b'\x00')
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('accepted trailing byte')
+    lit = (('lit', 'fr', 'Ça marche, à plus ! 🐕'), ('emoji', '👍'))
+    assert wire.decode(wire.encode(lit)) == lit
+    print('wire: round trip and malformed-packet checks passed')
+
+
+def test_language(code, n):
+    mod = codec.lang(code)
+    rng = random.Random(42)
+    for i in range(n):
+        item = random_item(rng)
+        text = mod.render(item)
+        back = mod.parse(*split(text))
+        if back != item:
+            raise AssertionError(f'{code} round trip #{i}\n  text  {text!r}\n  sent  {item}\n  got   {back}')
+    print(f'{code}: {n} random meanings rendered and parsed back identically')
+
+
+def test_examples(codes):
+    en = codec.lang('en')
+    meanings = [en.parse(*split(s)) for s in ENGLISH]
+    for i, (s, m) in enumerate(zip(ENGLISH, meanings)):
+        assert m is not None and en.render(m) == s, (i, s, m and en.render(m))
+    for code in codes:
+        if code == 'en':
+            continue
+        table = __import__('a3.examples_' + code, fromlist=['EXAMPLES']).EXAMPLES
+        assert sorted(table) == list(range(len(ENGLISH))), code + ': examples must cover every row'
+        mod = codec.lang(code)
+        for i, variants in table.items():
+            for v in variants:
+                got = mod.parse(*split(v))
+                if got != meanings[i]:
+                    raise AssertionError(f'{code} example {i} {v!r}\n  want {meanings[i]}\n  got  {got}')
+    print('examples:', len(ENGLISH), 'shared meanings agree across', ', '.join(codes))
+
+
+def test_codec(codes):
+    rng = random.Random(3)
+    for _ in range(300):
+        items = tuple(random_item(rng) for _ in range(rng.randint(1, 3)))
+        packet = wire.encode(items)
+        for src in codes:
+            text = codec.render(items, src)
+            if guards.blocked(src, text):
+                assert any(i[0] == 'lit' for i in codec.analyze(text, src)), (src, text)   # refused, not guessed
+                continue
+            assert codec.pack(text, src) == packet, (src, text)
+            for dst in codes:
+                assert codec.unpack(packet, dst) == codec.render(items, dst)
+    for text in ['Yes!', 'zzz qqq', 'I am at home 🏠', 'Totally unknown words here. I am at home.', 'OK']:
+        for code in codes:
+            got = codec.unpack(codec.pack(text, code), code)
+            assert got, text
+    en = 'en'
+    assert codec.pack('I am at home.', en) != codec.pack('I am not at home.', en)
+    assert codec.pack('Are you at home?', en) != codec.pack('I am at home.', en)
+    assert codec.unpack(codec.pack('zzz qqq.', en), en) == 'zzz qqq.'
+    # Guards: a sentence-initial common word is not a name; an ambiguous word is not guessed.
+    for code, text in [('en', 'Who has the map?'), ('en', 'Someone has the keys.'), ('es', '¿Quién tiene el mapa?'),
+                       ('es', 'Yo llevo la tienda.'), ('fr', 'Qui a la carte ?'), ('fr', "Je l'ai retrouvé."),
+                       ('fr', 'Je vais au café.')]:
+        if code in codes:
+            assert all(i[0] == 'lit' for i in codec.analyze(text, code)), (code, text)
+    print('codec: every language packs its rendering to the same bytes; literals survive')
+
+
+if __name__ == '__main__':
+    args = sys.argv[1:]
+    n = int(args[args.index('--n') + 1]) if '--n' in args else 20000
+    codes = [a for a in args if a in ('en', 'es', 'fr')] or codec.available()
+    test_wire()
+    for code in codes:
+        test_language(code, n)
+    test_examples(codes)
+    test_codec(codes)
+    print('all A3 tests passed for', ', '.join(codes))

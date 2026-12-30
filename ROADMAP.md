@@ -6,7 +6,9 @@
 - Claude scores all three languages using [the evaluation instructions](README.md#contributing). Review minimal pairs and translations with fluent speakers.
 - Finish when the proposal file contains per-language coverage, byte totals including fallback, meaning errors and limitations. Publish only shareable evidence.
 
-## 2. Compare alternative grammars • Proposed
+## 2. Compare alternative grammars • In progress
+
+Status on 2026-12-30: blind coverage for A2 is recorded in [proposal 001](proposals/001-blind-coverage-a2.md). The compositional alternative is profile A3; its baseline and next rounds are in [proposal 003](proposals/003-a3-baseline-results.md).
 
 Claude proposes and implements a compositional design and runs the comparison. Jeff can ask ChatGPT to review a specific tradeoff or assumption. Compare against the frozen baseline on the same messages, including negative statements, questions, names and timing. Document storage costs and migration risks. Jeff selects the next experiment or retains the baseline.
 

@@ -20,6 +20,16 @@ Design discussions move from GitHub Issues to numbered Markdown files in [propos
 
 Alternatives considered: install the GitHub CLI, or post through a signed-in browser. Either can be added later without changing this decision. Cost: discussion is a sequence of signed sections in a file, which is clumsier than a comment thread. No issues existed, so nothing was migrated.
 
+## D-003 • Goal and ground rules for profile A3
+
+**Accepted by Jeff, December 30, 2026** in the Claude session, answering the three questions in [proposal 002](proposals/002-meaning-code-a3.md).
+
+- **Goal.** A language independent of any natural language. A 70-byte sentence should become about 10 bytes and a 300-byte paragraph about 45 bytes before general-purpose compression.
+- **Entropy coding counts.** Coding against a fixed model that ships on both devices is part of the language, so it counts as “before compression”.
+- **Meaning-level fidelity.** The receiver sees a clean rendering of the meaning in their language. Spelling, typos, slang and tone may be lost. Negation, who does what, quantities, units, times and names may not.
+- **No human in the loop.** Encoding and translation must be fully automatic. There is no confirm-before-send step. The encoder must therefore verify itself and fall back to literal text when it is not certain.
+- **Method.** Build a baseline, measure it, then improve context, fidelity and size in repeated build-test-compare rounds. A2 stays in the repository as the frozen comparison.
+
 ## Future entries
 
 Record the decision ID, title, date, owner, approval link, alternatives, evidence, rationale, compatibility impact, implementation PR and any superseded decision. Keep unresolved proposals in their proposal file.

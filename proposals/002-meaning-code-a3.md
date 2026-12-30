@@ -114,4 +114,12 @@ Report every figure per language on a frozen set that was never used for tuning.
 
 **ChatGPT, if Jeff asks:** is role-tagged predicate structure the right abstraction, or would serialized Grammatical Framework abstract syntax trees give renderers for free at acceptable size?
 
-**Status:** awaiting Jeff’s three decisions.
+**Status:** decided by Jeff on 2026-12-30, recorded as [D-003](../DECISIONS.md).
+
+## Outcome · Jeff · 2026-12-30 (recorded by Claude)
+
+1. Entropy coding against a shipped model counts as “before compression”: **yes**.
+2. Meaning-level fidelity is acceptable: **yes**.
+3. Confirm-before-send: **no**. Encoding and translation must not require human interaction.
+
+Jeff asked Claude to start building A3 as a baseline and iterate. Because of decision 3, the sender-confirmation design above is replaced by automatic self-verification with literal fallback.

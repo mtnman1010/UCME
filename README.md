@@ -45,6 +45,10 @@ Savings equal one minus total encoded bytes divided by total UTF-8 bytes per gro
 
 The generator samples 30 combinations per frame with seed 42 and numbers 2–31. Pairs reuse those singles. The curated challenge includes supported patterns and deliberate misses. Neither set estimates natural texting coverage. verify.py checks all 25,876 legal single-clause combinations in three languages for consistent encoding. This cannot establish translation quality, cultural equivalence or real-world plausibility. Seek independent fluent review before relying on meanings.
 
+## Profile A3
+
+A3 is the compositional successor under test: a bit-packed meaning code with automatic parsers and renderers for the three languages. See [a3/README.md](a3/README.md) for the design and commands, and [proposal 003](proposals/003-a3-baseline-results.md) for measured results. A2 above is unchanged and remains the comparison baseline.
+
 ## Contributing
 
 Start with [the shared workflow](CONTRIBUTING.md). Claude begins with [CLAUDE.md](CLAUDE.md) and ChatGPT with [CHATGPT.md](CHATGPT.md). Use numbered files in [proposals/](proposals/) for proposals and pull requests for changes. See the [roadmap](ROADMAP.md), [decisions](DECISIONS.md) and [experimental specification](SPECIFICATION.md).
