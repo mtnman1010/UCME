@@ -1,0 +1,803 @@
+{
+  "TRAILHEAD": {
+    "id": 1,
+    "kind": "place",
+    "en": "at the trailhead",
+    "es": "en el inicio del sendero",
+    "fr": "au départ du sentier"
+  },
+  "BRIDGE": {
+    "id": 2,
+    "kind": "place",
+    "en": "at the bridge",
+    "es": "en el puente",
+    "fr": "au pont"
+  },
+  "PARK": {
+    "id": 3,
+    "kind": "place",
+    "en": "at the park",
+    "es": "en el parque",
+    "fr": "au parc"
+  },
+  "STATION": {
+    "id": 4,
+    "kind": "place",
+    "en": "at the train station",
+    "es": "en la estación de tren",
+    "fr": "à la gare"
+  },
+  "CABIN": {
+    "id": 5,
+    "kind": "place",
+    "en": "at the cabin",
+    "es": "en la cabaña",
+    "fr": "au chalet"
+  },
+  "CAMP": {
+    "id": 6,
+    "kind": "place",
+    "en": "at the campsite",
+    "es": "en el campamento",
+    "fr": "au campement"
+  },
+  "CAR": {
+    "id": 7,
+    "kind": "place",
+    "en": "at the car",
+    "es": "junto al coche",
+    "fr": "près de la voiture"
+  },
+  "LAKE": {
+    "id": 8,
+    "kind": "place",
+    "en": "by the lake",
+    "es": "junto al lago",
+    "fr": "au bord du lac"
+  },
+  "OFFICE": {
+    "id": 9,
+    "kind": "place",
+    "en": "at the office",
+    "es": "en la oficina",
+    "fr": "au bureau"
+  },
+  "SCHOOL": {
+    "id": 10,
+    "kind": "place",
+    "en": "at the school",
+    "es": "en la escuela",
+    "fr": "à l’école"
+  },
+  "HOTEL": {
+    "id": 11,
+    "kind": "place",
+    "en": "at the hotel",
+    "es": "en el hotel",
+    "fr": "à l’hôtel"
+  },
+  "ENTRANCE": {
+    "id": 12,
+    "kind": "place",
+    "en": "at the entrance",
+    "es": "en la entrada",
+    "fr": "à l’entrée"
+  },
+  "EXIT": {
+    "id": 13,
+    "kind": "place",
+    "en": "at the exit",
+    "es": "en la salida",
+    "fr": "à la sortie"
+  },
+  "FARM": {
+    "id": 14,
+    "kind": "place",
+    "en": "at the farm",
+    "es": "en la granja",
+    "fr": "à la ferme"
+  },
+  "PARKING": {
+    "id": 15,
+    "kind": "place",
+    "en": "in the parking lot",
+    "es": "en el estacionamiento",
+    "fr": "au parking"
+  },
+  "RIVER": {
+    "id": 16,
+    "kind": "place",
+    "en": "by the river",
+    "es": "junto al río",
+    "fr": "près de la rivière"
+  },
+  "HOSPITAL": {
+    "id": 17,
+    "kind": "place",
+    "en": "at the hospital",
+    "es": "en el hospital",
+    "fr": "à l’hôpital"
+  },
+  "AIRPORT": {
+    "id": 18,
+    "kind": "place",
+    "en": "at the airport",
+    "es": "en el aeropuerto",
+    "fr": "à l’aéroport"
+  },
+  "MUSEUM": {
+    "id": 19,
+    "kind": "place",
+    "en": "at the museum",
+    "es": "en el museo",
+    "fr": "au musée"
+  },
+  "LIBRARY": {
+    "id": 20,
+    "kind": "place",
+    "en": "at the library",
+    "es": "en la biblioteca",
+    "fr": "à la bibliothèque"
+  },
+  "STORE": {
+    "id": 21,
+    "kind": "place",
+    "en": "at the store",
+    "es": "en la tienda",
+    "fr": "au magasin"
+  },
+  "CAFE": {
+    "id": 22,
+    "kind": "place",
+    "en": "at the café",
+    "es": "en la cafetería",
+    "fr": "au café"
+  },
+  "SUMMIT": {
+    "id": 23,
+    "kind": "place",
+    "en": "at the summit",
+    "es": "en la cima",
+    "fr": "au sommet"
+  },
+  "SHELTER": {
+    "id": 24,
+    "kind": "place",
+    "en": "at the shelter",
+    "es": "en el refugio",
+    "fr": "au refuge"
+  },
+  "HOME": {
+    "id": 25,
+    "kind": "place",
+    "en": "at home",
+    "es": "en casa",
+    "fr": "à la maison"
+  },
+  "BEACH": {
+    "id": 26,
+    "kind": "place",
+    "en": "at the beach",
+    "es": "en la playa",
+    "fr": "à la plage"
+  },
+  "CORNER": {
+    "id": 27,
+    "kind": "place",
+    "en": "at the corner",
+    "es": "en la esquina",
+    "fr": "au coin de la rue"
+  },
+  "BUS_STOP": {
+    "id": 28,
+    "kind": "place",
+    "en": "at the bus stop",
+    "es": "en la parada de autobús",
+    "fr": "à l’arrêt de bus"
+  },
+  "GATE": {
+    "id": 29,
+    "kind": "place",
+    "en": "at the gate",
+    "es": "en el portón",
+    "fr": "au portail"
+  },
+  "TENT": {
+    "id": 30,
+    "kind": "place",
+    "en": "by the tent",
+    "es": "junto a la tienda de campaña",
+    "fr": "près de la tente"
+  },
+  "WATER": {
+    "id": 40,
+    "kind": "item",
+    "en": "drinking water",
+    "es": "agua potable",
+    "fr": "de l’eau potable"
+  },
+  "FOOD": {
+    "id": 41,
+    "kind": "item",
+    "en": "some food",
+    "es": "algo de comida",
+    "fr": "de la nourriture"
+  },
+  "KEYS": {
+    "id": 42,
+    "kind": "item",
+    "en": "the keys",
+    "es": "las llaves",
+    "fr": "les clés"
+  },
+  "MAP": {
+    "id": 43,
+    "kind": "item",
+    "en": "the map",
+    "es": "el mapa",
+    "fr": "la carte"
+  },
+  "RADIO": {
+    "id": 44,
+    "kind": "item",
+    "en": "the radio",
+    "es": "la radio",
+    "fr": "la radio"
+  },
+  "PHONE": {
+    "id": 45,
+    "kind": "item",
+    "en": "the phone",
+    "es": "el teléfono",
+    "fr": "le téléphone"
+  },
+  "CHARGER": {
+    "id": 46,
+    "kind": "item",
+    "en": "the charger",
+    "es": "el cargador",
+    "fr": "le chargeur"
+  },
+  "BATTERY": {
+    "id": 47,
+    "kind": "item",
+    "en": "a spare battery",
+    "es": "una batería de repuesto",
+    "fr": "une batterie de rechange"
+  },
+  "FLASHLIGHT": {
+    "id": 48,
+    "kind": "item",
+    "en": "a flashlight",
+    "es": "una linterna",
+    "fr": "une lampe de poche"
+  },
+  "JACKET": {
+    "id": 49,
+    "kind": "item",
+    "en": "a jacket",
+    "es": "una chaqueta",
+    "fr": "une veste"
+  },
+  "BLANKET": {
+    "id": 50,
+    "kind": "item",
+    "en": "a blanket",
+    "es": "una manta",
+    "fr": "une couverture"
+  },
+  "BAG": {
+    "id": 51,
+    "kind": "item",
+    "en": "the bag",
+    "es": "la bolsa",
+    "fr": "le sac"
+  },
+  "BACKPACK": {
+    "id": 52,
+    "kind": "item",
+    "en": "the backpack",
+    "es": "la mochila",
+    "fr": "le sac à dos"
+  },
+  "ROPE": {
+    "id": 53,
+    "kind": "item",
+    "en": "the rope",
+    "es": "la cuerda",
+    "fr": "la corde"
+  },
+  "FIRST_AID": {
+    "id": 54,
+    "kind": "item",
+    "en": "the first aid kit",
+    "es": "el botiquín",
+    "fr": "la trousse de secours"
+  },
+  "BOOTS": {
+    "id": 55,
+    "kind": "item",
+    "en": "the boots",
+    "es": "las botas",
+    "fr": "les bottes"
+  },
+  "GLOVES": {
+    "id": 56,
+    "kind": "item",
+    "en": "the gloves",
+    "es": "los guantes",
+    "fr": "les gants"
+  },
+  "HAT": {
+    "id": 57,
+    "kind": "item",
+    "en": "a hat",
+    "es": "un sombrero",
+    "fr": "un chapeau"
+  },
+  "CABLE": {
+    "id": 58,
+    "kind": "item",
+    "en": "the cable",
+    "es": "el cable",
+    "fr": "le câble"
+  },
+  "LUNCH": {
+    "id": 59,
+    "kind": "item",
+    "en": "lunch",
+    "es": "el almuerzo",
+    "fr": "le déjeuner"
+  },
+  "TICKETS": {
+    "id": 60,
+    "kind": "item",
+    "en": "the tickets",
+    "es": "los boletos",
+    "fr": "les billets"
+  },
+  "TOOLS": {
+    "id": 61,
+    "kind": "item",
+    "en": "the tools",
+    "es": "las herramientas",
+    "fr": "les outils"
+  },
+  "CAMERA": {
+    "id": 62,
+    "kind": "item",
+    "en": "the camera",
+    "es": "la cámara",
+    "fr": "l’appareil photo"
+  },
+  "PASSPORT": {
+    "id": 63,
+    "kind": "item",
+    "en": "the passport",
+    "es": "el pasaporte",
+    "fr": "le passeport"
+  },
+  "WALLET": {
+    "id": 64,
+    "kind": "item",
+    "en": "the wallet",
+    "es": "la cartera",
+    "fr": "le portefeuille"
+  },
+  "UMBRELLA": {
+    "id": 65,
+    "kind": "item",
+    "en": "an umbrella",
+    "es": "un paraguas",
+    "fr": "un parapluie"
+  },
+  "HELMET": {
+    "id": 66,
+    "kind": "item",
+    "en": "a helmet",
+    "es": "un casco",
+    "fr": "un casque"
+  },
+  "COMPASS": {
+    "id": 67,
+    "kind": "item",
+    "en": "a compass",
+    "es": "una brújula",
+    "fr": "une boussole"
+  },
+  "ICE": {
+    "id": 68,
+    "kind": "item",
+    "en": "some ice",
+    "es": "hielo",
+    "fr": "des glaçons"
+  },
+  "BREAD": {
+    "id": 69,
+    "kind": "item",
+    "en": "some bread",
+    "es": "pan",
+    "fr": "du pain"
+  },
+  "COFFEE": {
+    "id": 70,
+    "kind": "item",
+    "en": "some coffee",
+    "es": "café",
+    "fr": "du café"
+  },
+  "MILK": {
+    "id": 71,
+    "kind": "item",
+    "en": "some milk",
+    "es": "leche",
+    "fr": "du lait"
+  },
+  "CLOTHES": {
+    "id": 72,
+    "kind": "item",
+    "en": "dry clothes",
+    "es": "ropa seca",
+    "fr": "des vêtements secs"
+  },
+  "SUITCASE": {
+    "id": 73,
+    "kind": "item",
+    "en": "the suitcase",
+    "es": "la maleta",
+    "fr": "la valise"
+  },
+  "BICYCLE": {
+    "id": 74,
+    "kind": "item",
+    "en": "the bicycle",
+    "es": "la bicicleta",
+    "fr": "le vélo"
+  },
+  "BOOK": {
+    "id": 75,
+    "kind": "item",
+    "en": "the book",
+    "es": "el libro",
+    "fr": "le livre"
+  },
+  "DOCUMENTS": {
+    "id": 76,
+    "kind": "item",
+    "en": "the documents",
+    "es": "los documentos",
+    "fr": "les documents"
+  },
+  "BOTTLE": {
+    "id": 77,
+    "kind": "item",
+    "en": "the bottle",
+    "es": "la botella",
+    "fr": "la bouteille"
+  },
+  "WATER_FILTER": {
+    "id": 78,
+    "kind": "item",
+    "en": "the water filter",
+    "es": "el filtro de agua",
+    "fr": "le filtre à eau"
+  },
+  "SOLAR_PANEL": {
+    "id": 79,
+    "kind": "item",
+    "en": "the solar panel",
+    "es": "el panel solar",
+    "fr": "le panneau solaire"
+  },
+  "TODAY": {
+    "id": 90,
+    "kind": "when",
+    "en": "today",
+    "es": "hoy",
+    "fr": "aujourd’hui"
+  },
+  "TOMORROW": {
+    "id": 91,
+    "kind": "when",
+    "en": "tomorrow",
+    "es": "mañana",
+    "fr": "demain"
+  },
+  "TONIGHT": {
+    "id": 92,
+    "kind": "when",
+    "en": "tonight",
+    "es": "esta noche",
+    "fr": "ce soir"
+  },
+  "THIS_AFTERNOON": {
+    "id": 93,
+    "kind": "when",
+    "en": "this afternoon",
+    "es": "esta tarde",
+    "fr": "cet après-midi"
+  },
+  "TOMORROW_AM": {
+    "id": 94,
+    "kind": "when",
+    "en": "tomorrow morning",
+    "es": "mañana por la mañana",
+    "fr": "demain matin"
+  },
+  "TOMORROW_PM": {
+    "id": 95,
+    "kind": "when",
+    "en": "tomorrow afternoon",
+    "es": "mañana por la tarde",
+    "fr": "demain après-midi"
+  },
+  "NEXT_WEEK": {
+    "id": 96,
+    "kind": "when",
+    "en": "next week",
+    "es": "la próxima semana",
+    "fr": "la semaine prochaine"
+  },
+  "AFTER_LUNCH": {
+    "id": 97,
+    "kind": "when",
+    "en": "after lunch",
+    "es": "después del almuerzo",
+    "fr": "après le déjeuner"
+  },
+  "BEFORE_DINNER": {
+    "id": 98,
+    "kind": "when",
+    "en": "before dinner",
+    "es": "antes de la cena",
+    "fr": "avant le dîner"
+  },
+  "AT_NOON": {
+    "id": 99,
+    "kind": "when",
+    "en": "at noon",
+    "es": "al mediodía",
+    "fr": "à midi"
+  },
+  "AT_MIDNIGHT": {
+    "id": 100,
+    "kind": "when",
+    "en": "at midnight",
+    "es": "a medianoche",
+    "fr": "à minuit"
+  },
+  "AT_SUNRISE": {
+    "id": 101,
+    "kind": "when",
+    "en": "at sunrise",
+    "es": "al amanecer",
+    "fr": "au lever du soleil"
+  },
+  "AT_SUNSET": {
+    "id": 102,
+    "kind": "when",
+    "en": "at sunset",
+    "es": "al atardecer",
+    "fr": "au coucher du soleil"
+  },
+  "THIS_WEEKEND": {
+    "id": 103,
+    "kind": "when",
+    "en": "this weekend",
+    "es": "este fin de semana",
+    "fr": "ce week-end"
+  },
+  "LATER": {
+    "id": 104,
+    "kind": "when",
+    "en": "later",
+    "es": "más tarde",
+    "fr": "plus tard"
+  },
+  "MEET_IN": {
+    "id": 128,
+    "kind": "frame",
+    "en": "I will meet you {place} in {n} minutes.",
+    "es": "Nos encontraremos {place} dentro de {n} minutos.",
+    "fr": "Je te retrouverai {place} dans {n} minutes.",
+    "roles": [
+      "place",
+      "n"
+    ]
+  },
+  "MEET_WHEN": {
+    "id": 129,
+    "kind": "frame",
+    "en": "I will meet you {place} {when}.",
+    "es": "Nos encontraremos {place} {when}.",
+    "fr": "Je te retrouverai {place} {when}.",
+    "roles": [
+      "place",
+      "when"
+    ]
+  },
+  "WAIT": {
+    "id": 130,
+    "kind": "frame",
+    "en": "Please wait for me {place}.",
+    "es": "Por favor, espérame {place}.",
+    "fr": "Attends-moi {place}, s’il te plaît.",
+    "roles": [
+      "place"
+    ]
+  },
+  "LOCATED": {
+    "id": 131,
+    "kind": "frame",
+    "en": "I am {place}.",
+    "es": "Estoy {place}.",
+    "fr": "Je suis {place}.",
+    "roles": [
+      "place"
+    ]
+  },
+  "LOCATE_Q": {
+    "id": 132,
+    "kind": "frame",
+    "en": "Are you {place}?",
+    "es": "¿Estás {place}?",
+    "fr": "Est-ce que tu es {place} ?",
+    "roles": [
+      "place"
+    ]
+  },
+  "WAS": {
+    "id": 133,
+    "kind": "frame",
+    "en": "I was {place}.",
+    "es": "Estuve {place}.",
+    "fr": "J’étais {place}.",
+    "roles": [
+      "place"
+    ]
+  },
+  "NOT_LOCATED": {
+    "id": 134,
+    "kind": "frame",
+    "en": "I am not {place}.",
+    "es": "No estoy {place}.",
+    "fr": "Je ne suis pas {place}.",
+    "roles": [
+      "place"
+    ]
+  },
+  "BE_IN": {
+    "id": 135,
+    "kind": "frame",
+    "en": "I will be {place} in {n} minutes.",
+    "es": "Estaré {place} dentro de {n} minutos.",
+    "fr": "Je serai {place} dans {n} minutes.",
+    "roles": [
+      "place",
+      "n"
+    ]
+  },
+  "BRING": {
+    "id": 136,
+    "kind": "frame",
+    "en": "Please bring {item}.",
+    "es": "Por favor, trae {item}.",
+    "fr": "Apporte {item}, s’il te plaît.",
+    "roles": [
+      "item"
+    ]
+  },
+  "HAVE": {
+    "id": 137,
+    "kind": "frame",
+    "en": "I have {item}.",
+    "es": "Tengo {item}.",
+    "fr": "J’ai {item}.",
+    "roles": [
+      "item"
+    ]
+  },
+  "HAVE_Q": {
+    "id": 138,
+    "kind": "frame",
+    "en": "Do you have {item}?",
+    "es": "¿Tienes {item}?",
+    "fr": "Est-ce que tu as {item} ?",
+    "roles": [
+      "item"
+    ]
+  },
+  "FOUND": {
+    "id": 139,
+    "kind": "frame",
+    "en": "I found {item}.",
+    "es": "Encontré {item}.",
+    "fr": "J’ai trouvé {item}.",
+    "roles": [
+      "item"
+    ]
+  },
+  "FORGOT": {
+    "id": 140,
+    "kind": "frame",
+    "en": "I forgot {item}.",
+    "es": "Olvidé {item}.",
+    "fr": "J’ai oublié {item}.",
+    "roles": [
+      "item"
+    ]
+  },
+  "WILL_BRING": {
+    "id": 141,
+    "kind": "frame",
+    "en": "I will bring {item} {when}.",
+    "es": "Traeré {item} {when}.",
+    "fr": "J’apporterai {item} {when}.",
+    "roles": [
+      "item",
+      "when"
+    ]
+  },
+  "CAN_BRING": {
+    "id": 142,
+    "kind": "frame",
+    "en": "Can you bring {item} {when}?",
+    "es": "¿Puedes traer {item} {when}?",
+    "fr": "Peux-tu apporter {item} {when} ?",
+    "roles": [
+      "item",
+      "when"
+    ]
+  },
+  "CALL_IN": {
+    "id": 143,
+    "kind": "frame",
+    "en": "I will call you in {n} minutes.",
+    "es": "Te llamaré dentro de {n} minutos.",
+    "fr": "Je t’appellerai dans {n} minutes.",
+    "roles": [
+      "n"
+    ]
+  },
+  "DELAY": {
+    "id": 144,
+    "kind": "frame",
+    "en": "I will be {n} minutes late.",
+    "es": "Llegaré con {n} minutos de retraso.",
+    "fr": "J’aurai {n} minutes de retard.",
+    "roles": [
+      "n"
+    ]
+  },
+  "NEED_WATER": {
+    "id": 145,
+    "kind": "frame",
+    "en": "I need {n} liters of drinking water.",
+    "es": "Necesito {n} litros de agua potable.",
+    "fr": "Il me faut {n} litres d’eau potable.",
+    "roles": [
+      "n"
+    ]
+  },
+  "STAY": {
+    "id": 146,
+    "kind": "frame",
+    "en": "I will stay {place} for {n} minutes.",
+    "es": "Me quedaré {place} durante {n} minutos.",
+    "fr": "Je resterai {place} pendant {n} minutes.",
+    "roles": [
+      "place",
+      "n"
+    ]
+  },
+  "LEAVE": {
+    "id": 147,
+    "kind": "frame",
+    "en": "I will leave in {n} minutes.",
+    "es": "Saldré dentro de {n} minutos.",
+    "fr": "Je partirai dans {n} minutes.",
+    "roles": [
+      "n"
+    ]
+  }
+}

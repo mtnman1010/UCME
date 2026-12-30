@@ -1,0 +1,2071 @@
+group,id,lang,text,hex,mode,utf8,ucme,zlib,reduction_pct
+single,1,en,I will meet you at the café in 26 minutes.,a2 01 80 16 1a,semantic,43,5,51,88.37
+single,1,es,Nos encontraremos en la cafetería dentro de 26 minutos.,a2 01 80 16 1a,semantic,56,5,58,91.07
+single,1,fr,Je te retrouverai au café dans 26 minutes.,a2 01 80 16 1a,semantic,43,5,51,88.37
+single,2,en,I will meet you at the train station in 26 minutes.,a2 01 80 04 1a,semantic,51,5,57,90.2
+single,2,es,Nos encontraremos en la estación de tren dentro de 26 minutos.,a2 01 80 04 1a,semantic,63,5,62,92.06
+single,2,fr,Je te retrouverai à la gare dans 26 minutes.,a2 01 80 04 1a,semantic,45,5,53,88.89
+single,3,en,I will meet you at the trailhead in 27 minutes.,a2 01 80 01 1b,semantic,47,5,55,89.36
+single,3,es,Nos encontraremos en el inicio del sendero dentro de 27 minutos.,a2 01 80 01 1b,semantic,64,5,62,92.19
+single,3,fr,Je te retrouverai au départ du sentier dans 27 minutes.,a2 01 80 01 1b,semantic,56,5,64,91.07
+single,4,en,I will meet you at the beach in 11 minutes.,a2 01 80 1a 0b,semantic,43,5,51,88.37
+single,4,es,Nos encontraremos en la playa dentro de 11 minutos.,a2 01 80 1a 0b,semantic,51,5,53,90.2
+single,4,fr,Je te retrouverai à la plage dans 11 minutes.,a2 01 80 1a 0b,semantic,46,5,54,89.13
+single,5,en,I will meet you at the school in 13 minutes.,a2 01 80 0a 0d,semantic,44,5,52,88.64
+single,5,es,Nos encontraremos en la escuela dentro de 13 minutos.,a2 01 80 0a 0d,semantic,53,5,54,90.57
+single,5,fr,Je te retrouverai à l’école dans 13 minutes.,a2 01 80 0a 0d,semantic,48,5,56,89.58
+single,6,en,I will meet you at the office in 12 minutes.,a2 01 80 09 0c,semantic,44,5,52,88.64
+single,6,es,Nos encontraremos en la oficina dentro de 12 minutos.,a2 01 80 09 0c,semantic,53,5,55,90.57
+single,6,fr,Je te retrouverai au bureau dans 12 minutes.,a2 01 80 09 0c,semantic,44,5,50,88.64
+single,7,en,I will meet you by the lake in 20 minutes.,a2 01 80 08 14,semantic,42,5,50,88.1
+single,7,es,Nos encontraremos junto al lago dentro de 20 minutos.,a2 01 80 08 14,semantic,53,5,56,90.57
+single,7,fr,Je te retrouverai au bord du lac dans 20 minutes.,a2 01 80 08 14,semantic,49,5,57,89.8
+single,8,en,I will meet you at the cabin in 24 minutes.,a2 01 80 05 18,semantic,43,5,49,88.37
+single,8,es,Nos encontraremos en la cabaña dentro de 24 minutos.,a2 01 80 05 18,semantic,53,5,55,90.57
+single,8,fr,Je te retrouverai au chalet dans 24 minutes.,a2 01 80 05 18,semantic,44,5,52,88.64
+single,9,en,I will meet you at the beach in 6 minutes.,a2 01 80 1a 06,semantic,42,5,50,88.1
+single,9,es,Nos encontraremos en la playa dentro de 6 minutos.,a2 01 80 1a 06,semantic,50,5,52,90.0
+single,9,fr,Je te retrouverai à la plage dans 6 minutes.,a2 01 80 1a 06,semantic,45,5,53,88.89
+single,10,en,I will meet you at the train station in 16 minutes.,a2 01 80 04 10,semantic,51,5,57,90.2
+single,10,es,Nos encontraremos en la estación de tren dentro de 16 minutos.,a2 01 80 04 10,semantic,63,5,62,92.06
+single,10,fr,Je te retrouverai à la gare dans 16 minutes.,a2 01 80 04 10,semantic,45,5,53,88.89
+single,11,en,I will meet you at the shelter in 4 minutes.,a2 01 80 18 04,semantic,44,5,52,88.64
+single,11,es,Nos encontraremos en el refugio dentro de 4 minutos.,a2 01 80 18 04,semantic,52,5,53,90.38
+single,11,fr,Je te retrouverai au refuge dans 4 minutes.,a2 01 80 18 04,semantic,43,5,49,88.37
+single,12,en,I will meet you at the beach in 10 minutes.,a2 01 80 1a 0a,semantic,43,5,51,88.37
+single,12,es,Nos encontraremos en la playa dentro de 10 minutos.,a2 01 80 1a 0a,semantic,51,5,53,90.2
+single,12,fr,Je te retrouverai à la plage dans 10 minutes.,a2 01 80 1a 0a,semantic,46,5,54,89.13
+single,13,en,I will meet you at the museum in 20 minutes.,a2 01 80 13 14,semantic,44,5,52,88.64
+single,13,es,Nos encontraremos en el museo dentro de 20 minutos.,a2 01 80 13 14,semantic,51,5,52,90.2
+single,13,fr,Je te retrouverai au musée dans 20 minutes.,a2 01 80 13 14,semantic,44,5,52,88.64
+single,14,en,I will meet you at the park in 31 minutes.,a2 01 80 03 1f,semantic,42,5,50,88.1
+single,14,es,Nos encontraremos en el parque dentro de 31 minutos.,a2 01 80 03 1f,semantic,52,5,54,90.38
+single,14,fr,Je te retrouverai au parc dans 31 minutes.,a2 01 80 03 1f,semantic,42,5,50,88.1
+single,15,en,I will meet you at the store in 6 minutes.,a2 01 80 15 06,semantic,42,5,50,88.1
+single,15,es,Nos encontraremos en la tienda dentro de 6 minutos.,a2 01 80 15 06,semantic,51,5,53,90.2
+single,15,fr,Je te retrouverai au magasin dans 6 minutes.,a2 01 80 15 06,semantic,44,5,52,88.64
+single,16,en,I will meet you in the parking lot in 14 minutes.,a2 01 80 0f 0e,semantic,49,5,55,89.8
+single,16,es,Nos encontraremos en el estacionamiento dentro de 14 minutos.,a2 01 80 0f 0e,semantic,61,5,62,91.8
+single,16,fr,Je te retrouverai au parking dans 14 minutes.,a2 01 80 0f 0e,semantic,45,5,53,88.89
+single,17,en,I will meet you at the bridge in 4 minutes.,a2 01 80 02 04,semantic,43,5,51,88.37
+single,17,es,Nos encontraremos en el puente dentro de 4 minutos.,a2 01 80 02 04,semantic,51,5,53,90.2
+single,17,fr,Je te retrouverai au pont dans 4 minutes.,a2 01 80 02 04,semantic,41,5,49,87.8
+single,18,en,I will meet you at the bridge in 2 minutes.,a2 01 80 02 02,semantic,43,5,51,88.37
+single,18,es,Nos encontraremos en el puente dentro de 2 minutos.,a2 01 80 02 02,semantic,51,5,53,90.2
+single,18,fr,Je te retrouverai au pont dans 2 minutes.,a2 01 80 02 02,semantic,41,5,49,87.8
+single,19,en,I will meet you at the train station in 7 minutes.,a2 01 80 04 07,semantic,50,5,56,90.0
+single,19,es,Nos encontraremos en la estación de tren dentro de 7 minutos.,a2 01 80 04 07,semantic,62,5,61,91.94
+single,19,fr,Je te retrouverai à la gare dans 7 minutes.,a2 01 80 04 07,semantic,44,5,52,88.64
+single,20,en,I will meet you by the lake in 15 minutes.,a2 01 80 08 0f,semantic,42,5,50,88.1
+single,20,es,Nos encontraremos junto al lago dentro de 15 minutos.,a2 01 80 08 0f,semantic,53,5,56,90.57
+single,20,fr,Je te retrouverai au bord du lac dans 15 minutes.,a2 01 80 08 0f,semantic,49,5,57,89.8
+single,21,en,I will meet you by the lake in 30 minutes.,a2 01 80 08 1e,semantic,42,5,50,88.1
+single,21,es,Nos encontraremos junto al lago dentro de 30 minutos.,a2 01 80 08 1e,semantic,53,5,56,90.57
+single,21,fr,Je te retrouverai au bord du lac dans 30 minutes.,a2 01 80 08 1e,semantic,49,5,57,89.8
+single,22,en,I will meet you at the airport in 9 minutes.,a2 01 80 12 09,semantic,44,5,52,88.64
+single,22,es,Nos encontraremos en el aeropuerto dentro de 9 minutos.,a2 01 80 12 09,semantic,55,5,56,90.91
+single,22,fr,Je te retrouverai à l’aéroport dans 9 minutes.,a2 01 80 12 09,semantic,50,5,58,90.0
+single,23,en,I will meet you at the store in 18 minutes.,a2 01 80 15 12,semantic,43,5,51,88.37
+single,23,es,Nos encontraremos en la tienda dentro de 18 minutos.,a2 01 80 15 12,semantic,52,5,54,90.38
+single,23,fr,Je te retrouverai au magasin dans 18 minutes.,a2 01 80 15 12,semantic,45,5,53,88.89
+single,24,en,I will meet you at the trailhead in 29 minutes.,a2 01 80 01 1d,semantic,47,5,55,89.36
+single,24,es,Nos encontraremos en el inicio del sendero dentro de 29 minutos.,a2 01 80 01 1d,semantic,64,5,62,92.19
+single,24,fr,Je te retrouverai au départ du sentier dans 29 minutes.,a2 01 80 01 1d,semantic,56,5,64,91.07
+single,25,en,I will meet you at the library in 6 minutes.,a2 01 80 14 06,semantic,44,5,52,88.64
+single,25,es,Nos encontraremos en la biblioteca dentro de 6 minutos.,a2 01 80 14 06,semantic,55,5,57,90.91
+single,25,fr,Je te retrouverai à la bibliothèque dans 6 minutes.,a2 01 80 14 06,semantic,53,5,61,90.57
+single,26,en,I will meet you at the car in 25 minutes.,a2 01 80 07 19,semantic,41,5,49,87.8
+single,26,es,Nos encontraremos junto al coche dentro de 25 minutos.,a2 01 80 07 19,semantic,54,5,58,90.74
+single,26,fr,Je te retrouverai près de la voiture dans 25 minutes.,a2 01 80 07 19,semantic,54,5,62,90.74
+single,27,en,I will meet you at home in 15 minutes.,a2 01 80 19 0f,semantic,38,5,46,86.84
+single,27,es,Nos encontraremos en casa dentro de 15 minutos.,a2 01 80 19 0f,semantic,47,5,49,89.36
+single,27,fr,Je te retrouverai à la maison dans 15 minutes.,a2 01 80 19 0f,semantic,47,5,55,89.36
+single,28,en,I will meet you at the summit in 7 minutes.,a2 01 80 17 07,semantic,43,5,51,88.37
+single,28,es,Nos encontraremos en la cima dentro de 7 minutos.,a2 01 80 17 07,semantic,49,5,51,89.8
+single,28,fr,Je te retrouverai au sommet dans 7 minutes.,a2 01 80 17 07,semantic,43,5,51,88.37
+single,29,en,I will meet you at the shelter in 30 minutes.,a2 01 80 18 1e,semantic,45,5,53,88.89
+single,29,es,Nos encontraremos en el refugio dentro de 30 minutos.,a2 01 80 18 1e,semantic,53,5,54,90.57
+single,29,fr,Je te retrouverai au refuge dans 30 minutes.,a2 01 80 18 1e,semantic,44,5,50,88.64
+single,30,en,I will meet you in the parking lot in 11 minutes.,a2 01 80 0f 0b,semantic,49,5,55,89.8
+single,30,es,Nos encontraremos en el estacionamiento dentro de 11 minutos.,a2 01 80 0f 0b,semantic,61,5,62,91.8
+single,30,fr,Je te retrouverai au parking dans 11 minutes.,a2 01 80 0f 0b,semantic,45,5,53,88.89
+single,31,en,I will meet you by the lake after lunch.,a2 01 81 08 61,semantic,40,5,48,87.5
+single,31,es,Nos encontraremos junto al lago después del almuerzo.,a2 01 81 08 61,semantic,54,5,58,90.74
+single,31,fr,Je te retrouverai au bord du lac après le déjeuner.,a2 01 81 08 61,semantic,53,5,61,90.57
+single,32,en,I will meet you by the river tomorrow morning.,a2 01 81 10 5e,semantic,46,5,52,89.13
+single,32,es,Nos encontraremos junto al río mañana por la mañana.,a2 01 81 10 5e,semantic,55,5,56,90.91
+single,32,fr,Je te retrouverai près de la rivière demain matin.,a2 01 81 10 5e,semantic,52,5,59,90.38
+single,33,en,I will meet you at the store tomorrow.,a2 01 81 15 5b,semantic,38,5,46,86.84
+single,33,es,Nos encontraremos en la tienda mañana.,a2 01 81 15 5b,semantic,39,5,44,87.18
+single,33,fr,Je te retrouverai au magasin demain.,a2 01 81 15 5b,semantic,36,5,44,86.11
+single,34,en,I will meet you at the school after lunch.,a2 01 81 0a 61,semantic,42,5,50,88.1
+single,34,es,Nos encontraremos en la escuela después del almuerzo.,a2 01 81 0a 61,semantic,54,5,56,90.74
+single,34,fr,Je te retrouverai à l’école après le déjeuner.,a2 01 81 0a 61,semantic,52,5,60,90.38
+single,35,en,I will meet you at the bus stop at noon.,a2 01 81 1c 63,semantic,40,5,45,87.5
+single,35,es,Nos encontraremos en la parada de autobús al mediodía.,a2 01 81 1c 63,semantic,56,5,61,91.07
+single,35,fr,Je te retrouverai à l’arrêt de bus à midi.,a2 01 81 1c 63,semantic,47,5,53,89.36
+single,36,en,I will meet you by the tent at midnight.,a2 01 81 1e 64,semantic,40,5,48,87.5
+single,36,es,Nos encontraremos junto a la tienda de campaña a medianoche.,a2 01 81 1e 64,semantic,61,5,66,91.8
+single,36,fr,Je te retrouverai près de la tente à minuit.,a2 01 81 1e 64,semantic,46,5,52,89.13
+single,37,en,I will meet you at the trailhead this afternoon.,a2 01 81 01 5d,semantic,48,5,54,89.58
+single,37,es,Nos encontraremos en el inicio del sendero esta tarde.,a2 01 81 01 5d,semantic,54,5,56,90.74
+single,37,fr,Je te retrouverai au départ du sentier cet après-midi.,a2 01 81 01 5d,semantic,56,5,64,91.07
+single,38,en,I will meet you at the beach this weekend.,a2 01 81 1a 67,semantic,42,5,48,88.1
+single,38,es,Nos encontraremos en la playa este fin de semana.,a2 01 81 1a 67,semantic,49,5,53,89.8
+single,38,fr,Je te retrouverai à la plage ce week-end.,a2 01 81 1a 67,semantic,42,5,50,88.1
+single,39,en,I will meet you at the bus stop after lunch.,a2 01 81 1c 61,semantic,44,5,52,88.64
+single,39,es,Nos encontraremos en la parada de autobús después del almuerzo.,a2 01 81 1c 61,semantic,65,5,66,92.31
+single,39,fr,Je te retrouverai à l’arrêt de bus après le déjeuner.,a2 01 81 1c 61,semantic,59,5,68,91.53
+single,40,en,I will meet you at the campsite next week.,a2 01 81 06 60,semantic,42,5,50,88.1
+single,40,es,Nos encontraremos en el campamento la próxima semana.,a2 01 81 06 60,semantic,54,5,59,90.74
+single,40,fr,Je te retrouverai au campement la semaine prochaine.,a2 01 81 06 60,semantic,52,5,57,90.38
+single,41,en,I will meet you at the shelter at sunset.,a2 01 81 18 66,semantic,41,5,46,87.8
+single,41,es,Nos encontraremos en el refugio al atardecer.,a2 01 81 18 66,semantic,45,5,49,88.89
+single,41,fr,Je te retrouverai au refuge au coucher du soleil.,a2 01 81 18 66,semantic,49,5,53,89.8
+single,42,en,I will meet you in the parking lot next week.,a2 01 81 0f 60,semantic,45,5,53,88.89
+single,42,es,Nos encontraremos en el estacionamiento la próxima semana.,a2 01 81 0f 60,semantic,59,5,64,91.53
+single,42,fr,Je te retrouverai au parking la semaine prochaine.,a2 01 81 0f 60,semantic,50,5,55,90.0
+single,43,en,I will meet you at the entrance at noon.,a2 01 81 0c 63,semantic,40,5,45,87.5
+single,43,es,Nos encontraremos en la entrada al mediodía.,a2 01 81 0c 63,semantic,45,5,47,88.89
+single,43,fr,Je te retrouverai à l’entrée à midi.,a2 01 81 0c 63,semantic,41,5,47,87.8
+single,44,en,I will meet you at the campsite tomorrow morning.,a2 01 81 06 5e,semantic,49,5,55,89.8
+single,44,es,Nos encontraremos en el campamento mañana por la mañana.,a2 01 81 06 5e,semantic,58,5,56,91.38
+single,44,fr,Je te retrouverai au campement demain matin.,a2 01 81 06 5e,semantic,44,5,51,88.64
+single,45,en,I will meet you by the lake tomorrow afternoon.,a2 01 81 08 5f,semantic,47,5,54,89.36
+single,45,es,Nos encontraremos junto al lago mañana por la tarde.,a2 01 81 08 5f,semantic,53,5,59,90.57
+single,45,fr,Je te retrouverai au bord du lac demain après-midi.,a2 01 81 08 5f,semantic,52,5,60,90.38
+single,46,en,I will meet you at the corner today.,a2 01 81 1b 5a,semantic,36,5,44,86.11
+single,46,es,Nos encontraremos en la esquina hoy.,a2 01 81 1b 5a,semantic,36,5,40,86.11
+single,46,fr,Je te retrouverai au coin de la rue aujourd’hui.,a2 01 81 1b 5a,semantic,50,5,57,90.0
+single,47,en,I will meet you at the entrance after lunch.,a2 01 81 0c 61,semantic,44,5,52,88.64
+single,47,es,Nos encontraremos en la entrada después del almuerzo.,a2 01 81 0c 61,semantic,54,5,55,90.74
+single,47,fr,Je te retrouverai à l’entrée après le déjeuner.,a2 01 81 0c 61,semantic,53,5,62,90.57
+single,48,en,I will meet you at the train station after lunch.,a2 01 81 04 61,semantic,49,5,57,89.8
+single,48,es,Nos encontraremos en la estación de tren después del almuerzo.,a2 01 81 04 61,semantic,64,5,65,92.19
+single,48,fr,Je te retrouverai à la gare après le déjeuner.,a2 01 81 04 61,semantic,49,5,57,89.8
+single,49,en,I will meet you at the train station tonight.,a2 01 81 04 5c,semantic,45,5,53,88.89
+single,49,es,Nos encontraremos en la estación de tren esta noche.,a2 01 81 04 5c,semantic,53,5,54,90.57
+single,49,fr,Je te retrouverai à la gare ce soir.,a2 01 81 04 5c,semantic,37,5,45,86.49
+single,50,en,I will meet you at the exit later.,a2 01 81 0d 68,semantic,34,5,42,85.29
+single,50,es,Nos encontraremos en la salida más tarde.,a2 01 81 0d 68,semantic,42,5,47,88.1
+single,50,fr,Je te retrouverai à la sortie plus tard.,a2 01 81 0d 68,semantic,41,5,49,87.8
+single,51,en,I will meet you at the train station tomorrow morning.,a2 01 81 04 5e,semantic,54,5,60,90.74
+single,51,es,Nos encontraremos en la estación de tren mañana por la mañana.,a2 01 81 04 5e,semantic,65,5,62,92.31
+single,51,fr,Je te retrouverai à la gare demain matin.,a2 01 81 04 5e,semantic,42,5,50,88.1
+single,52,en,I will meet you at the exit this afternoon.,a2 01 81 0d 5d,semantic,43,5,48,88.37
+single,52,es,Nos encontraremos en la salida esta tarde.,a2 01 81 0d 5d,semantic,42,5,46,88.1
+single,52,fr,Je te retrouverai à la sortie cet après-midi.,a2 01 81 0d 5d,semantic,47,5,55,89.36
+single,53,en,I will meet you at the gate this weekend.,a2 01 81 1d 67,semantic,41,5,47,87.8
+single,53,es,Nos encontraremos en el portón este fin de semana.,a2 01 81 1d 67,semantic,51,5,54,90.2
+single,53,fr,Je te retrouverai au portail ce week-end.,a2 01 81 1d 67,semantic,41,5,49,87.8
+single,54,en,I will meet you at the entrance at sunrise.,a2 01 81 0c 65,semantic,43,5,48,88.37
+single,54,es,Nos encontraremos en la entrada al amanecer.,a2 01 81 0c 65,semantic,44,5,46,88.64
+single,54,fr,Je te retrouverai à l’entrée au lever du soleil.,a2 01 81 0c 65,semantic,52,5,59,90.38
+single,55,en,I will meet you at the store at noon.,a2 01 81 15 63,semantic,37,5,42,86.49
+single,55,es,Nos encontraremos en la tienda al mediodía.,a2 01 81 15 63,semantic,44,5,49,88.64
+single,55,fr,Je te retrouverai au magasin à midi.,a2 01 81 15 63,semantic,37,5,45,86.49
+single,56,en,I will meet you at the school today.,a2 01 81 0a 5a,semantic,36,5,44,86.11
+single,56,es,Nos encontraremos en la escuela hoy.,a2 01 81 0a 5a,semantic,36,5,39,86.11
+single,56,fr,Je te retrouverai à l’école aujourd’hui.,a2 01 81 0a 5a,semantic,46,5,53,89.13
+single,57,en,I will meet you at the bus stop before dinner.,a2 01 81 1c 62,semantic,46,5,54,89.13
+single,57,es,Nos encontraremos en la parada de autobús antes de la cena.,a2 01 81 1c 62,semantic,60,5,61,91.67
+single,57,fr,Je te retrouverai à l’arrêt de bus avant le dîner.,a2 01 81 1c 62,semantic,55,5,64,90.91
+single,58,en,I will meet you at the bridge after lunch.,a2 01 81 02 61,semantic,42,5,50,88.1
+single,58,es,Nos encontraremos en el puente después del almuerzo.,a2 01 81 02 61,semantic,53,5,56,90.57
+single,58,fr,Je te retrouverai au pont après le déjeuner.,a2 01 81 02 61,semantic,46,5,54,89.13
+single,59,en,I will meet you at home this weekend.,a2 01 81 19 67,semantic,37,5,45,86.49
+single,59,es,Nos encontraremos en casa este fin de semana.,a2 01 81 19 67,semantic,45,5,49,88.89
+single,59,fr,Je te retrouverai à la maison ce week-end.,a2 01 81 19 67,semantic,43,5,51,88.37
+single,60,en,I will meet you by the river at midnight.,a2 01 81 10 64,semantic,41,5,49,87.8
+single,60,es,Nos encontraremos junto al río a medianoche.,a2 01 81 10 64,semantic,45,5,50,88.89
+single,60,fr,Je te retrouverai près de la rivière à minuit.,a2 01 81 10 64,semantic,49,5,57,89.8
+single,61,en,Please wait for me at the airport.,a2 01 82 12,semantic,34,4,40,88.24
+single,61,es,"Por favor, espérame en el aeropuerto.",a2 01 82 12,semantic,38,4,46,89.47
+single,61,fr,"Attends-moi à l’aéroport, s’il te plaît.",a2 01 82 12,semantic,47,4,54,91.49
+single,62,en,Please wait for me at the train station.,a2 01 82 04,semantic,40,4,48,90.0
+single,62,es,"Por favor, espérame en la estación de tren.",a2 01 82 04,semantic,45,4,52,91.11
+single,62,fr,"Attends-moi à la gare, s’il te plaît.",a2 01 82 04,semantic,41,4,49,90.24
+single,63,en,Please wait for me at the exit.,a2 01 82 0d,semantic,31,4,39,87.1
+single,63,es,"Por favor, espérame en la salida.",a2 01 82 0d,semantic,34,4,42,88.24
+single,63,fr,"Attends-moi à la sortie, s’il te plaît.",a2 01 82 0d,semantic,43,4,51,90.7
+single,64,en,Please wait for me at the park.,a2 01 82 03,semantic,31,4,39,87.1
+single,64,es,"Por favor, espérame en el parque.",a2 01 82 03,semantic,34,4,42,88.24
+single,64,fr,"Attends-moi au parc, s’il te plaît.",a2 01 82 03,semantic,38,4,46,89.47
+single,65,en,Please wait for me by the tent.,a2 01 82 1e,semantic,31,4,39,87.1
+single,65,es,"Por favor, espérame junto a la tienda de campaña.",a2 01 82 1e,semantic,51,4,59,92.16
+single,65,fr,"Attends-moi près de la tente, s’il te plaît.",a2 01 82 1e,semantic,48,4,54,91.67
+single,66,en,Please wait for me at the school.,a2 01 82 0a,semantic,33,4,41,87.88
+single,66,es,"Por favor, espérame en la escuela.",a2 01 82 0a,semantic,35,4,42,88.57
+single,66,fr,"Attends-moi à l’école, s’il te plaît.",a2 01 82 0a,semantic,44,4,51,90.91
+single,67,en,Please wait for me at the store.,a2 01 82 15,semantic,32,4,40,87.5
+single,67,es,"Por favor, espérame en la tienda.",a2 01 82 15,semantic,34,4,42,88.24
+single,67,fr,"Attends-moi au magasin, s’il te plaît.",a2 01 82 15,semantic,41,4,49,90.24
+single,68,en,Please wait for me at the library.,a2 01 82 14,semantic,34,4,42,88.24
+single,68,es,"Por favor, espérame en la biblioteca.",a2 01 82 14,semantic,38,4,46,89.47
+single,68,fr,"Attends-moi à la bibliothèque, s’il te plaît.",a2 01 82 14,semantic,50,4,59,92.0
+single,69,en,Please wait for me at the entrance.,a2 01 82 0c,semantic,35,4,43,88.57
+single,69,es,"Por favor, espérame en la entrada.",a2 01 82 0c,semantic,35,4,42,88.57
+single,69,fr,"Attends-moi à l’entrée, s’il te plaît.",a2 01 82 0c,semantic,45,4,52,91.11
+single,70,en,Please wait for me at the museum.,a2 01 82 13,semantic,33,4,41,87.88
+single,70,es,"Por favor, espérame en el museo.",a2 01 82 13,semantic,33,4,41,87.88
+single,70,fr,"Attends-moi au musée, s’il te plaît.",a2 01 82 13,semantic,40,4,48,90.0
+single,71,en,Please wait for me at the car.,a2 01 82 07,semantic,30,4,38,86.67
+single,71,es,"Por favor, espérame junto al coche.",a2 01 82 07,semantic,36,4,44,88.89
+single,71,fr,"Attends-moi près de la voiture, s’il te plaît.",a2 01 82 07,semantic,50,4,58,92.0
+single,72,en,Please wait for me at the corner.,a2 01 82 1b,semantic,33,4,41,87.88
+single,72,es,"Por favor, espérame en la esquina.",a2 01 82 1b,semantic,35,4,42,88.57
+single,72,fr,"Attends-moi au coin de la rue, s’il te plaît.",a2 01 82 1b,semantic,48,4,56,91.67
+single,73,en,Please wait for me at the bridge.,a2 01 82 02,semantic,33,4,41,87.88
+single,73,es,"Por favor, espérame en el puente.",a2 01 82 02,semantic,34,4,42,88.24
+single,73,fr,"Attends-moi au pont, s’il te plaît.",a2 01 82 02,semantic,38,4,46,89.47
+single,74,en,Please wait for me by the lake.,a2 01 82 08,semantic,31,4,39,87.1
+single,74,es,"Por favor, espérame junto al lago.",a2 01 82 08,semantic,35,4,43,88.57
+single,74,fr,"Attends-moi au bord du lac, s’il te plaît.",a2 01 82 08,semantic,45,4,53,91.11
+single,75,en,Please wait for me at home.,a2 01 82 19,semantic,27,4,35,85.19
+single,75,es,"Por favor, espérame en casa.",a2 01 82 19,semantic,29,4,37,86.21
+single,75,fr,"Attends-moi à la maison, s’il te plaît.",a2 01 82 19,semantic,43,4,51,90.7
+single,76,en,Please wait for me at the beach.,a2 01 82 1a,semantic,32,4,40,87.5
+single,76,es,"Por favor, espérame en la playa.",a2 01 82 1a,semantic,33,4,41,87.88
+single,76,fr,"Attends-moi à la plage, s’il te plaît.",a2 01 82 1a,semantic,42,4,48,90.48
+single,77,en,Please wait for me at the farm.,a2 01 82 0e,semantic,31,4,39,87.1
+single,77,es,"Por favor, espérame en la granja.",a2 01 82 0e,semantic,34,4,42,88.24
+single,77,fr,"Attends-moi à la ferme, s’il te plaît.",a2 01 82 0e,semantic,42,4,50,90.48
+single,78,en,Please wait for me at the gate.,a2 01 82 1d,semantic,31,4,39,87.1
+single,78,es,"Por favor, espérame en el portón.",a2 01 82 1d,semantic,35,4,43,88.57
+single,78,fr,"Attends-moi au portail, s’il te plaît.",a2 01 82 1d,semantic,41,4,49,90.24
+single,79,en,Please wait for me in the parking lot.,a2 01 82 0f,semantic,38,4,46,89.47
+single,79,es,"Por favor, espérame en el estacionamiento.",a2 01 82 0f,semantic,43,4,50,90.7
+single,79,fr,"Attends-moi au parking, s’il te plaît.",a2 01 82 0f,semantic,41,4,49,90.24
+single,80,en,Please wait for me at the summit.,a2 01 82 17,semantic,33,4,41,87.88
+single,80,es,"Por favor, espérame en la cima.",a2 01 82 17,semantic,32,4,40,87.5
+single,80,fr,"Attends-moi au sommet, s’il te plaît.",a2 01 82 17,semantic,40,4,48,90.0
+single,81,en,Please wait for me at the cabin.,a2 01 82 05,semantic,32,4,40,87.5
+single,81,es,"Por favor, espérame en la cabaña.",a2 01 82 05,semantic,35,4,43,88.57
+single,81,fr,"Attends-moi au chalet, s’il te plaît.",a2 01 82 05,semantic,40,4,48,90.0
+single,82,en,Please wait for me at the hospital.,a2 01 82 11,semantic,35,4,43,88.57
+single,82,es,"Por favor, espérame en el hospital.",a2 01 82 11,semantic,36,4,44,88.89
+single,82,fr,"Attends-moi à l’hôpital, s’il te plaît.",a2 01 82 11,semantic,46,4,53,91.3
+single,83,en,Please wait for me at the campsite.,a2 01 82 06,semantic,35,4,43,88.57
+single,83,es,"Por favor, espérame en el campamento.",a2 01 82 06,semantic,38,4,45,89.47
+single,83,fr,"Attends-moi au campement, s’il te plaît.",a2 01 82 06,semantic,43,4,51,90.7
+single,84,en,Please wait for me at the café.,a2 01 82 16,semantic,32,4,40,87.5
+single,84,es,"Por favor, espérame en la cafetería.",a2 01 82 16,semantic,38,4,46,89.47
+single,84,fr,"Attends-moi au café, s’il te plaît.",a2 01 82 16,semantic,39,4,47,89.74
+single,85,en,Please wait for me at the shelter.,a2 01 82 18,semantic,34,4,42,88.24
+single,85,es,"Por favor, espérame en el refugio.",a2 01 82 18,semantic,35,4,43,88.57
+single,85,fr,"Attends-moi au refuge, s’il te plaît.",a2 01 82 18,semantic,40,4,48,90.0
+single,86,en,Please wait for me at the office.,a2 01 82 09,semantic,33,4,41,87.88
+single,86,es,"Por favor, espérame en la oficina.",a2 01 82 09,semantic,35,4,43,88.57
+single,86,fr,"Attends-moi au bureau, s’il te plaît.",a2 01 82 09,semantic,40,4,48,90.0
+single,87,en,Please wait for me at the hotel.,a2 01 82 0b,semantic,32,4,40,87.5
+single,87,es,"Por favor, espérame en el hotel.",a2 01 82 0b,semantic,33,4,41,87.88
+single,87,fr,"Attends-moi à l’hôtel, s’il te plaît.",a2 01 82 0b,semantic,44,4,51,90.91
+single,88,en,Please wait for me by the river.,a2 01 82 10,semantic,32,4,40,87.5
+single,88,es,"Por favor, espérame junto al río.",a2 01 82 10,semantic,35,4,43,88.57
+single,88,fr,"Attends-moi près de la rivière, s’il te plaît.",a2 01 82 10,semantic,51,4,60,92.16
+single,89,en,Please wait for me at the bus stop.,a2 01 82 1c,semantic,35,4,43,88.57
+single,89,es,"Por favor, espérame en la parada de autobús.",a2 01 82 1c,semantic,46,4,54,91.3
+single,89,fr,"Attends-moi à l’arrêt de bus, s’il te plaît.",a2 01 82 1c,semantic,51,4,59,92.16
+single,90,en,Please wait for me at the trailhead.,a2 01 82 01,semantic,36,4,44,88.89
+single,90,es,"Por favor, espérame en el inicio del sendero.",a2 01 82 01,semantic,46,4,53,91.3
+single,90,fr,"Attends-moi au départ du sentier, s’il te plaît.",a2 01 82 01,semantic,52,4,60,92.31
+single,91,en,I am at the library.,a2 01 83 14,semantic,20,4,28,80.0
+single,91,es,Estoy en la biblioteca.,a2 01 83 14,semantic,23,4,31,82.61
+single,91,fr,Je suis à la bibliothèque.,a2 01 83 14,semantic,28,4,36,85.71
+single,92,en,I am at the store.,a2 01 83 15,semantic,18,4,26,77.78
+single,92,es,Estoy en la tienda.,a2 01 83 15,semantic,19,4,27,78.95
+single,92,fr,Je suis au magasin.,a2 01 83 15,semantic,19,4,27,78.95
+single,93,en,I am at the campsite.,a2 01 83 06,semantic,21,4,29,80.95
+single,93,es,Estoy en el campamento.,a2 01 83 06,semantic,23,4,31,82.61
+single,93,fr,Je suis au campement.,a2 01 83 06,semantic,21,4,29,80.95
+single,94,en,I am at the airport.,a2 01 83 12,semantic,20,4,28,80.0
+single,94,es,Estoy en el aeropuerto.,a2 01 83 12,semantic,23,4,31,82.61
+single,94,fr,Je suis à l’aéroport.,a2 01 83 12,semantic,25,4,33,84.0
+single,95,en,I am at the shelter.,a2 01 83 18,semantic,20,4,28,80.0
+single,95,es,Estoy en el refugio.,a2 01 83 18,semantic,20,4,28,80.0
+single,95,fr,Je suis au refuge.,a2 01 83 18,semantic,18,4,26,77.78
+single,96,en,I am by the lake.,a2 01 83 08,semantic,17,4,25,76.47
+single,96,es,Estoy junto al lago.,a2 01 83 08,semantic,20,4,28,80.0
+single,96,fr,Je suis au bord du lac.,a2 01 83 08,semantic,23,4,31,82.61
+single,97,en,I am at the bus stop.,a2 01 83 1c,semantic,21,4,29,80.95
+single,97,es,Estoy en la parada de autobús.,a2 01 83 1c,semantic,31,4,39,87.1
+single,97,fr,Je suis à l’arrêt de bus.,a2 01 83 1c,semantic,29,4,37,86.21
+single,98,en,I am in the parking lot.,a2 01 83 0f,semantic,24,4,32,83.33
+single,98,es,Estoy en el estacionamiento.,a2 01 83 0f,semantic,28,4,36,85.71
+single,98,fr,Je suis au parking.,a2 01 83 0f,semantic,19,4,27,78.95
+single,99,en,I am at the exit.,a2 01 83 0d,semantic,17,4,25,76.47
+single,99,es,Estoy en la salida.,a2 01 83 0d,semantic,19,4,27,78.95
+single,99,fr,Je suis à la sortie.,a2 01 83 0d,semantic,21,4,29,80.95
+single,100,en,I am at the office.,a2 01 83 09,semantic,19,4,27,78.95
+single,100,es,Estoy en la oficina.,a2 01 83 09,semantic,20,4,28,80.0
+single,100,fr,Je suis au bureau.,a2 01 83 09,semantic,18,4,26,77.78
+single,101,en,I am at the corner.,a2 01 83 1b,semantic,19,4,27,78.95
+single,101,es,Estoy en la esquina.,a2 01 83 1b,semantic,20,4,28,80.0
+single,101,fr,Je suis au coin de la rue.,a2 01 83 1b,semantic,26,4,34,84.62
+single,102,en,I am at home.,a2 01 83 19,semantic,13,4,21,69.23
+single,102,es,Estoy en casa.,a2 01 83 19,semantic,14,4,22,71.43
+single,102,fr,Je suis à la maison.,a2 01 83 19,semantic,21,4,29,80.95
+single,103,en,I am at the hotel.,a2 01 83 0b,semantic,18,4,26,77.78
+single,103,es,Estoy en el hotel.,a2 01 83 0b,semantic,18,4,26,77.78
+single,103,fr,Je suis à l’hôtel.,a2 01 83 0b,semantic,22,4,30,81.82
+single,104,en,I am at the bridge.,a2 01 83 02,semantic,19,4,27,78.95
+single,104,es,Estoy en el puente.,a2 01 83 02,semantic,19,4,27,78.95
+single,104,fr,Je suis au pont.,a2 01 83 02,semantic,16,4,24,75.0
+single,105,en,I am at the museum.,a2 01 83 13,semantic,19,4,27,78.95
+single,105,es,Estoy en el museo.,a2 01 83 13,semantic,18,4,26,77.78
+single,105,fr,Je suis au musée.,a2 01 83 13,semantic,18,4,26,77.78
+single,106,en,I am at the farm.,a2 01 83 0e,semantic,17,4,25,76.47
+single,106,es,Estoy en la granja.,a2 01 83 0e,semantic,19,4,27,78.95
+single,106,fr,Je suis à la ferme.,a2 01 83 0e,semantic,20,4,28,80.0
+single,107,en,I am at the trailhead.,a2 01 83 01,semantic,22,4,30,81.82
+single,107,es,Estoy en el inicio del sendero.,a2 01 83 01,semantic,31,4,37,87.1
+single,107,fr,Je suis au départ du sentier.,a2 01 83 01,semantic,30,4,38,86.67
+single,108,en,I am at the café.,a2 01 83 16,semantic,18,4,26,77.78
+single,108,es,Estoy en la cafetería.,a2 01 83 16,semantic,23,4,31,82.61
+single,108,fr,Je suis au café.,a2 01 83 16,semantic,17,4,25,76.47
+single,109,en,I am at the beach.,a2 01 83 1a,semantic,18,4,26,77.78
+single,109,es,Estoy en la playa.,a2 01 83 1a,semantic,18,4,26,77.78
+single,109,fr,Je suis à la plage.,a2 01 83 1a,semantic,20,4,28,80.0
+single,110,en,I am at the car.,a2 01 83 07,semantic,16,4,24,75.0
+single,110,es,Estoy junto al coche.,a2 01 83 07,semantic,21,4,29,80.95
+single,110,fr,Je suis près de la voiture.,a2 01 83 07,semantic,28,4,36,85.71
+single,111,en,I am at the cabin.,a2 01 83 05,semantic,18,4,26,77.78
+single,111,es,Estoy en la cabaña.,a2 01 83 05,semantic,20,4,28,80.0
+single,111,fr,Je suis au chalet.,a2 01 83 05,semantic,18,4,26,77.78
+single,112,en,I am at the hospital.,a2 01 83 11,semantic,21,4,29,80.95
+single,112,es,Estoy en el hospital.,a2 01 83 11,semantic,21,4,29,80.95
+single,112,fr,Je suis à l’hôpital.,a2 01 83 11,semantic,24,4,32,83.33
+single,113,en,I am at the train station.,a2 01 83 04,semantic,26,4,34,84.62
+single,113,es,Estoy en la estación de tren.,a2 01 83 04,semantic,30,4,38,86.67
+single,113,fr,Je suis à la gare.,a2 01 83 04,semantic,19,4,27,78.95
+single,114,en,I am at the school.,a2 01 83 0a,semantic,19,4,27,78.95
+single,114,es,Estoy en la escuela.,a2 01 83 0a,semantic,20,4,28,80.0
+single,114,fr,Je suis à l’école.,a2 01 83 0a,semantic,22,4,30,81.82
+single,115,en,I am at the entrance.,a2 01 83 0c,semantic,21,4,29,80.95
+single,115,es,Estoy en la entrada.,a2 01 83 0c,semantic,20,4,26,80.0
+single,115,fr,Je suis à l’entrée.,a2 01 83 0c,semantic,23,4,31,82.61
+single,116,en,I am at the park.,a2 01 83 03,semantic,17,4,25,76.47
+single,116,es,Estoy en el parque.,a2 01 83 03,semantic,19,4,27,78.95
+single,116,fr,Je suis au parc.,a2 01 83 03,semantic,16,4,24,75.0
+single,117,en,I am at the gate.,a2 01 83 1d,semantic,17,4,25,76.47
+single,117,es,Estoy en el portón.,a2 01 83 1d,semantic,20,4,28,80.0
+single,117,fr,Je suis au portail.,a2 01 83 1d,semantic,19,4,27,78.95
+single,118,en,I am by the tent.,a2 01 83 1e,semantic,17,4,25,76.47
+single,118,es,Estoy junto a la tienda de campaña.,a2 01 83 1e,semantic,36,4,44,88.89
+single,118,fr,Je suis près de la tente.,a2 01 83 1e,semantic,26,4,34,84.62
+single,119,en,I am by the river.,a2 01 83 10,semantic,18,4,26,77.78
+single,119,es,Estoy junto al río.,a2 01 83 10,semantic,20,4,28,80.0
+single,119,fr,Je suis près de la rivière.,a2 01 83 10,semantic,29,4,37,86.21
+single,120,en,I am at the summit.,a2 01 83 17,semantic,19,4,27,78.95
+single,120,es,Estoy en la cima.,a2 01 83 17,semantic,17,4,25,76.47
+single,120,fr,Je suis au sommet.,a2 01 83 17,semantic,18,4,26,77.78
+single,121,en,Are you at the gate?,a2 01 84 1d,semantic,20,4,28,80.0
+single,121,es,¿Estás en el portón?,a2 01 84 1d,semantic,23,4,31,82.61
+single,121,fr,Est-ce que tu es au portail ?,a2 01 84 1d,semantic,29,4,37,86.21
+single,122,en,Are you at the store?,a2 01 84 15,semantic,21,4,29,80.95
+single,122,es,¿Estás en la tienda?,a2 01 84 15,semantic,22,4,30,81.82
+single,122,fr,Est-ce que tu es au magasin ?,a2 01 84 15,semantic,29,4,37,86.21
+single,123,en,Are you in the parking lot?,a2 01 84 0f,semantic,27,4,35,85.19
+single,123,es,¿Estás en el estacionamiento?,a2 01 84 0f,semantic,31,4,39,87.1
+single,123,fr,Est-ce que tu es au parking ?,a2 01 84 0f,semantic,29,4,37,86.21
+single,124,en,Are you at the cabin?,a2 01 84 05,semantic,21,4,29,80.95
+single,124,es,¿Estás en la cabaña?,a2 01 84 05,semantic,23,4,31,82.61
+single,124,fr,Est-ce que tu es au chalet ?,a2 01 84 05,semantic,28,4,36,85.71
+single,125,en,Are you at the office?,a2 01 84 09,semantic,22,4,30,81.82
+single,125,es,¿Estás en la oficina?,a2 01 84 09,semantic,23,4,31,82.61
+single,125,fr,Est-ce que tu es au bureau ?,a2 01 84 09,semantic,28,4,34,85.71
+single,126,en,Are you at the corner?,a2 01 84 1b,semantic,22,4,30,81.82
+single,126,es,¿Estás en la esquina?,a2 01 84 1b,semantic,23,4,31,82.61
+single,126,fr,Est-ce que tu es au coin de la rue ?,a2 01 84 1b,semantic,36,4,43,88.89
+single,127,en,Are you by the lake?,a2 01 84 08,semantic,20,4,28,80.0
+single,127,es,¿Estás junto al lago?,a2 01 84 08,semantic,23,4,31,82.61
+single,127,fr,Est-ce que tu es au bord du lac ?,a2 01 84 08,semantic,33,4,41,87.88
+single,128,en,Are you at the airport?,a2 01 84 12,semantic,23,4,31,82.61
+single,128,es,¿Estás en el aeropuerto?,a2 01 84 12,semantic,26,4,34,84.62
+single,128,fr,Est-ce que tu es à l’aéroport ?,a2 01 84 12,semantic,35,4,43,88.57
+single,129,en,Are you at the summit?,a2 01 84 17,semantic,22,4,30,81.82
+single,129,es,¿Estás en la cima?,a2 01 84 17,semantic,20,4,28,80.0
+single,129,fr,Est-ce que tu es au sommet ?,a2 01 84 17,semantic,28,4,36,85.71
+single,130,en,Are you at the beach?,a2 01 84 1a,semantic,21,4,29,80.95
+single,130,es,¿Estás en la playa?,a2 01 84 1a,semantic,21,4,29,80.95
+single,130,fr,Est-ce que tu es à la plage ?,a2 01 84 1a,semantic,30,4,38,86.67
+single,131,en,Are you at the museum?,a2 01 84 13,semantic,22,4,30,81.82
+single,131,es,¿Estás en el museo?,a2 01 84 13,semantic,21,4,29,80.95
+single,131,fr,Est-ce que tu es au musée ?,a2 01 84 13,semantic,28,4,36,85.71
+single,132,en,Are you at the farm?,a2 01 84 0e,semantic,20,4,28,80.0
+single,132,es,¿Estás en la granja?,a2 01 84 0e,semantic,22,4,30,81.82
+single,132,fr,Est-ce que tu es à la ferme ?,a2 01 84 0e,semantic,30,4,38,86.67
+single,133,en,Are you at the exit?,a2 01 84 0d,semantic,20,4,28,80.0
+single,133,es,¿Estás en la salida?,a2 01 84 0d,semantic,22,4,30,81.82
+single,133,fr,Est-ce que tu es à la sortie ?,a2 01 84 0d,semantic,31,4,39,87.1
+single,134,en,Are you at the entrance?,a2 01 84 0c,semantic,24,4,32,83.33
+single,134,es,¿Estás en la entrada?,a2 01 84 0c,semantic,23,4,30,82.61
+single,134,fr,Est-ce que tu es à l’entrée ?,a2 01 84 0c,semantic,33,4,41,87.88
+single,135,en,Are you at the shelter?,a2 01 84 18,semantic,23,4,31,82.61
+single,135,es,¿Estás en el refugio?,a2 01 84 18,semantic,23,4,31,82.61
+single,135,fr,Est-ce que tu es au refuge ?,a2 01 84 18,semantic,28,4,36,85.71
+single,136,en,Are you at the park?,a2 01 84 03,semantic,20,4,28,80.0
+single,136,es,¿Estás en el parque?,a2 01 84 03,semantic,22,4,30,81.82
+single,136,fr,Est-ce que tu es au parc ?,a2 01 84 03,semantic,26,4,34,84.62
+single,137,en,Are you by the tent?,a2 01 84 1e,semantic,20,4,28,80.0
+single,137,es,¿Estás junto a la tienda de campaña?,a2 01 84 1e,semantic,39,4,47,89.74
+single,137,fr,Est-ce que tu es près de la tente ?,a2 01 84 1e,semantic,36,4,44,88.89
+single,138,en,Are you by the river?,a2 01 84 10,semantic,21,4,29,80.95
+single,138,es,¿Estás junto al río?,a2 01 84 10,semantic,23,4,31,82.61
+single,138,fr,Est-ce que tu es près de la rivière ?,a2 01 84 10,semantic,39,4,47,89.74
+single,139,en,Are you at the bridge?,a2 01 84 02,semantic,22,4,30,81.82
+single,139,es,¿Estás en el puente?,a2 01 84 02,semantic,22,4,30,81.82
+single,139,fr,Est-ce que tu es au pont ?,a2 01 84 02,semantic,26,4,34,84.62
+single,140,en,Are you at the trailhead?,a2 01 84 01,semantic,25,4,33,84.0
+single,140,es,¿Estás en el inicio del sendero?,a2 01 84 01,semantic,34,4,41,88.24
+single,140,fr,Est-ce que tu es au départ du sentier ?,a2 01 84 01,semantic,40,4,48,90.0
+single,141,en,Are you at the hospital?,a2 01 84 11,semantic,24,4,32,83.33
+single,141,es,¿Estás en el hospital?,a2 01 84 11,semantic,24,4,32,83.33
+single,141,fr,Est-ce que tu es à l’hôpital ?,a2 01 84 11,semantic,34,4,42,88.24
+single,142,en,Are you at the bus stop?,a2 01 84 1c,semantic,24,4,32,83.33
+single,142,es,¿Estás en la parada de autobús?,a2 01 84 1c,semantic,34,4,42,88.24
+single,142,fr,Est-ce que tu es à l’arrêt de bus ?,a2 01 84 1c,semantic,39,4,47,89.74
+single,143,en,Are you at the library?,a2 01 84 14,semantic,23,4,31,82.61
+single,143,es,¿Estás en la biblioteca?,a2 01 84 14,semantic,26,4,34,84.62
+single,143,fr,Est-ce que tu es à la bibliothèque ?,a2 01 84 14,semantic,38,4,44,89.47
+single,144,en,Are you at the car?,a2 01 84 07,semantic,19,4,27,78.95
+single,144,es,¿Estás junto al coche?,a2 01 84 07,semantic,24,4,32,83.33
+single,144,fr,Est-ce que tu es près de la voiture ?,a2 01 84 07,semantic,38,4,46,89.47
+single,145,en,Are you at the campsite?,a2 01 84 06,semantic,24,4,32,83.33
+single,145,es,¿Estás en el campamento?,a2 01 84 06,semantic,26,4,34,84.62
+single,145,fr,Est-ce que tu es au campement ?,a2 01 84 06,semantic,31,4,39,87.1
+single,146,en,Are you at the train station?,a2 01 84 04,semantic,29,4,37,86.21
+single,146,es,¿Estás en la estación de tren?,a2 01 84 04,semantic,33,4,41,87.88
+single,146,fr,Est-ce que tu es à la gare ?,a2 01 84 04,semantic,29,4,37,86.21
+single,147,en,Are you at the hotel?,a2 01 84 0b,semantic,21,4,29,80.95
+single,147,es,¿Estás en el hotel?,a2 01 84 0b,semantic,21,4,29,80.95
+single,147,fr,Est-ce que tu es à l’hôtel ?,a2 01 84 0b,semantic,32,4,40,87.5
+single,148,en,Are you at the school?,a2 01 84 0a,semantic,22,4,30,81.82
+single,148,es,¿Estás en la escuela?,a2 01 84 0a,semantic,23,4,31,82.61
+single,148,fr,Est-ce que tu es à l’école ?,a2 01 84 0a,semantic,32,4,40,87.5
+single,149,en,Are you at the café?,a2 01 84 16,semantic,21,4,29,80.95
+single,149,es,¿Estás en la cafetería?,a2 01 84 16,semantic,26,4,34,84.62
+single,149,fr,Est-ce que tu es au café ?,a2 01 84 16,semantic,27,4,35,85.19
+single,150,en,Are you at home?,a2 01 84 19,semantic,16,4,24,75.0
+single,150,es,¿Estás en casa?,a2 01 84 19,semantic,17,4,25,76.47
+single,150,fr,Est-ce que tu es à la maison ?,a2 01 84 19,semantic,31,4,39,87.1
+single,151,en,I was at the hospital.,a2 01 85 11,semantic,22,4,30,81.82
+single,151,es,Estuve en el hospital.,a2 01 85 11,semantic,22,4,30,81.82
+single,151,fr,J’étais à l’hôpital.,a2 01 85 11,semantic,27,4,34,85.19
+single,152,en,I was at the office.,a2 01 85 09,semantic,20,4,28,80.0
+single,152,es,Estuve en la oficina.,a2 01 85 09,semantic,21,4,29,80.95
+single,152,fr,J’étais au bureau.,a2 01 85 09,semantic,21,4,29,80.95
+single,153,en,I was at the airport.,a2 01 85 12,semantic,21,4,29,80.95
+single,153,es,Estuve en el aeropuerto.,a2 01 85 12,semantic,24,4,32,83.33
+single,153,fr,J’étais à l’aéroport.,a2 01 85 12,semantic,28,4,35,85.71
+single,154,en,I was at the trailhead.,a2 01 85 01,semantic,23,4,31,82.61
+single,154,es,Estuve en el inicio del sendero.,a2 01 85 01,semantic,32,4,38,87.5
+single,154,fr,J’étais au départ du sentier.,a2 01 85 01,semantic,33,4,41,87.88
+single,155,en,I was at the café.,a2 01 85 16,semantic,19,4,27,78.95
+single,155,es,Estuve en la cafetería.,a2 01 85 16,semantic,24,4,32,83.33
+single,155,fr,J’étais au café.,a2 01 85 16,semantic,20,4,28,80.0
+single,156,en,I was at the shelter.,a2 01 85 18,semantic,21,4,29,80.95
+single,156,es,Estuve en el refugio.,a2 01 85 18,semantic,21,4,29,80.95
+single,156,fr,J’étais au refuge.,a2 01 85 18,semantic,21,4,29,80.95
+single,157,en,I was at the train station.,a2 01 85 04,semantic,27,4,35,85.19
+single,157,es,Estuve en la estación de tren.,a2 01 85 04,semantic,31,4,39,87.1
+single,157,fr,J’étais à la gare.,a2 01 85 04,semantic,22,4,30,81.82
+single,158,en,I was at the beach.,a2 01 85 1a,semantic,19,4,27,78.95
+single,158,es,Estuve en la playa.,a2 01 85 1a,semantic,19,4,27,78.95
+single,158,fr,J’étais à la plage.,a2 01 85 1a,semantic,23,4,31,82.61
+single,159,en,I was at the bus stop.,a2 01 85 1c,semantic,22,4,30,81.82
+single,159,es,Estuve en la parada de autobús.,a2 01 85 1c,semantic,32,4,40,87.5
+single,159,fr,J’étais à l’arrêt de bus.,a2 01 85 1c,semantic,32,4,39,87.5
+single,160,en,I was at the gate.,a2 01 85 1d,semantic,18,4,26,77.78
+single,160,es,Estuve en el portón.,a2 01 85 1d,semantic,21,4,29,80.95
+single,160,fr,J’étais au portail.,a2 01 85 1d,semantic,22,4,29,81.82
+single,161,en,I was at the hotel.,a2 01 85 0b,semantic,19,4,27,78.95
+single,161,es,Estuve en el hotel.,a2 01 85 0b,semantic,19,4,27,78.95
+single,161,fr,J’étais à l’hôtel.,a2 01 85 0b,semantic,25,4,32,84.0
+single,162,en,I was at home.,a2 01 85 19,semantic,14,4,22,71.43
+single,162,es,Estuve en casa.,a2 01 85 19,semantic,15,4,23,73.33
+single,162,fr,J’étais à la maison.,a2 01 85 19,semantic,24,4,31,83.33
+single,163,en,I was at the school.,a2 01 85 0a,semantic,20,4,28,80.0
+single,163,es,Estuve en la escuela.,a2 01 85 0a,semantic,21,4,29,80.95
+single,163,fr,J’étais à l’école.,a2 01 85 0a,semantic,25,4,30,84.0
+single,164,en,I was at the farm.,a2 01 85 0e,semantic,18,4,26,77.78
+single,164,es,Estuve en la granja.,a2 01 85 0e,semantic,20,4,28,80.0
+single,164,fr,J’étais à la ferme.,a2 01 85 0e,semantic,23,4,31,82.61
+single,165,en,I was at the campsite.,a2 01 85 06,semantic,22,4,30,81.82
+single,165,es,Estuve en el campamento.,a2 01 85 06,semantic,24,4,32,83.33
+single,165,fr,J’étais au campement.,a2 01 85 06,semantic,24,4,32,83.33
+single,166,en,I was by the lake.,a2 01 85 08,semantic,18,4,26,77.78
+single,166,es,Estuve junto al lago.,a2 01 85 08,semantic,21,4,29,80.95
+single,166,fr,J’étais au bord du lac.,a2 01 85 08,semantic,26,4,34,84.62
+single,167,en,I was at the corner.,a2 01 85 1b,semantic,20,4,28,80.0
+single,167,es,Estuve en la esquina.,a2 01 85 1b,semantic,21,4,29,80.95
+single,167,fr,J’étais au coin de la rue.,a2 01 85 1b,semantic,29,4,37,86.21
+single,168,en,I was at the entrance.,a2 01 85 0c,semantic,22,4,30,81.82
+single,168,es,Estuve en la entrada.,a2 01 85 0c,semantic,21,4,27,80.95
+single,168,fr,J’étais à l’entrée.,a2 01 85 0c,semantic,26,4,33,84.62
+single,169,en,I was at the exit.,a2 01 85 0d,semantic,18,4,26,77.78
+single,169,es,Estuve en la salida.,a2 01 85 0d,semantic,20,4,28,80.0
+single,169,fr,J’étais à la sortie.,a2 01 85 0d,semantic,24,4,32,83.33
+single,170,en,I was at the cabin.,a2 01 85 05,semantic,19,4,27,78.95
+single,170,es,Estuve en la cabaña.,a2 01 85 05,semantic,21,4,29,80.95
+single,170,fr,J’étais au chalet.,a2 01 85 05,semantic,21,4,29,80.95
+single,171,en,I was at the store.,a2 01 85 15,semantic,19,4,27,78.95
+single,171,es,Estuve en la tienda.,a2 01 85 15,semantic,20,4,28,80.0
+single,171,fr,J’étais au magasin.,a2 01 85 15,semantic,22,4,30,81.82
+single,172,en,I was at the park.,a2 01 85 03,semantic,18,4,26,77.78
+single,172,es,Estuve en el parque.,a2 01 85 03,semantic,20,4,28,80.0
+single,172,fr,J’étais au parc.,a2 01 85 03,semantic,19,4,27,78.95
+single,173,en,I was at the bridge.,a2 01 85 02,semantic,20,4,28,80.0
+single,173,es,Estuve en el puente.,a2 01 85 02,semantic,20,4,28,80.0
+single,173,fr,J’étais au pont.,a2 01 85 02,semantic,19,4,27,78.95
+single,174,en,I was at the car.,a2 01 85 07,semantic,17,4,25,76.47
+single,174,es,Estuve junto al coche.,a2 01 85 07,semantic,22,4,30,81.82
+single,174,fr,J’étais près de la voiture.,a2 01 85 07,semantic,31,4,39,87.1
+single,175,en,I was by the river.,a2 01 85 10,semantic,19,4,27,78.95
+single,175,es,Estuve junto al río.,a2 01 85 10,semantic,21,4,29,80.95
+single,175,fr,J’étais près de la rivière.,a2 01 85 10,semantic,32,4,41,87.5
+single,176,en,I was at the summit.,a2 01 85 17,semantic,20,4,28,80.0
+single,176,es,Estuve en la cima.,a2 01 85 17,semantic,18,4,26,77.78
+single,176,fr,J’étais au sommet.,a2 01 85 17,semantic,21,4,29,80.95
+single,177,en,I was in the parking lot.,a2 01 85 0f,semantic,25,4,33,84.0
+single,177,es,Estuve en el estacionamiento.,a2 01 85 0f,semantic,29,4,37,86.21
+single,177,fr,J’étais au parking.,a2 01 85 0f,semantic,22,4,30,81.82
+single,178,en,I was by the tent.,a2 01 85 1e,semantic,18,4,26,77.78
+single,178,es,Estuve junto a la tienda de campaña.,a2 01 85 1e,semantic,37,4,45,89.19
+single,178,fr,J’étais près de la tente.,a2 01 85 1e,semantic,29,4,37,86.21
+single,179,en,I was at the museum.,a2 01 85 13,semantic,20,4,28,80.0
+single,179,es,Estuve en el museo.,a2 01 85 13,semantic,19,4,27,78.95
+single,179,fr,J’étais au musée.,a2 01 85 13,semantic,21,4,29,80.95
+single,180,en,I was at the library.,a2 01 85 14,semantic,21,4,29,80.95
+single,180,es,Estuve en la biblioteca.,a2 01 85 14,semantic,24,4,32,83.33
+single,180,fr,J’étais à la bibliothèque.,a2 01 85 14,semantic,31,4,40,87.1
+single,181,en,I am not at the airport.,a2 01 86 12,semantic,24,4,32,83.33
+single,181,es,No estoy en el aeropuerto.,a2 01 86 12,semantic,26,4,34,84.62
+single,181,fr,Je ne suis pas à l’aéroport.,a2 01 86 12,semantic,32,4,40,87.5
+single,182,en,I am not at home.,a2 01 86 19,semantic,17,4,25,76.47
+single,182,es,No estoy en casa.,a2 01 86 19,semantic,17,4,25,76.47
+single,182,fr,Je ne suis pas à la maison.,a2 01 86 19,semantic,28,4,36,85.71
+single,183,en,I am not at the hospital.,a2 01 86 11,semantic,25,4,33,84.0
+single,183,es,No estoy en el hospital.,a2 01 86 11,semantic,24,4,32,83.33
+single,183,fr,Je ne suis pas à l’hôpital.,a2 01 86 11,semantic,31,4,39,87.1
+single,184,en,I am not at the trailhead.,a2 01 86 01,semantic,26,4,34,84.62
+single,184,es,No estoy en el inicio del sendero.,a2 01 86 01,semantic,34,4,40,88.24
+single,184,fr,Je ne suis pas au départ du sentier.,a2 01 86 01,semantic,37,4,45,89.19
+single,185,en,I am not at the library.,a2 01 86 14,semantic,24,4,32,83.33
+single,185,es,No estoy en la biblioteca.,a2 01 86 14,semantic,26,4,34,84.62
+single,185,fr,Je ne suis pas à la bibliothèque.,a2 01 86 14,semantic,35,4,43,88.57
+single,186,en,I am not at the hotel.,a2 01 86 0b,semantic,22,4,30,81.82
+single,186,es,No estoy en el hotel.,a2 01 86 0b,semantic,21,4,29,80.95
+single,186,fr,Je ne suis pas à l’hôtel.,a2 01 86 0b,semantic,29,4,37,86.21
+single,187,en,I am not by the river.,a2 01 86 10,semantic,22,4,30,81.82
+single,187,es,No estoy junto al río.,a2 01 86 10,semantic,23,4,31,82.61
+single,187,fr,Je ne suis pas près de la rivière.,a2 01 86 10,semantic,36,4,43,88.89
+single,188,en,I am not at the corner.,a2 01 86 1b,semantic,23,4,31,82.61
+single,188,es,No estoy en la esquina.,a2 01 86 1b,semantic,23,4,29,82.61
+single,188,fr,Je ne suis pas au coin de la rue.,a2 01 86 1b,semantic,33,4,41,87.88
+single,189,en,I am not at the train station.,a2 01 86 04,semantic,30,4,38,86.67
+single,189,es,No estoy en la estación de tren.,a2 01 86 04,semantic,33,4,39,87.88
+single,189,fr,Je ne suis pas à la gare.,a2 01 86 04,semantic,26,4,34,84.62
+single,190,en,I am not at the entrance.,a2 01 86 0c,semantic,25,4,33,84.0
+single,190,es,No estoy en la entrada.,a2 01 86 0c,semantic,23,4,29,82.61
+single,190,fr,Je ne suis pas à l’entrée.,a2 01 86 0c,semantic,30,4,38,86.67
+single,191,en,I am not at the school.,a2 01 86 0a,semantic,23,4,31,82.61
+single,191,es,No estoy en la escuela.,a2 01 86 0a,semantic,23,4,29,82.61
+single,191,fr,Je ne suis pas à l’école.,a2 01 86 0a,semantic,29,4,37,86.21
+single,192,en,I am not by the lake.,a2 01 86 08,semantic,21,4,29,80.95
+single,192,es,No estoy junto al lago.,a2 01 86 08,semantic,23,4,31,82.61
+single,192,fr,Je ne suis pas au bord du lac.,a2 01 86 08,semantic,30,4,38,86.67
+single,193,en,I am not at the bridge.,a2 01 86 02,semantic,23,4,31,82.61
+single,193,es,No estoy en el puente.,a2 01 86 02,semantic,22,4,30,81.82
+single,193,fr,Je ne suis pas au pont.,a2 01 86 02,semantic,23,4,31,82.61
+single,194,en,I am not at the museum.,a2 01 86 13,semantic,23,4,31,82.61
+single,194,es,No estoy en el museo.,a2 01 86 13,semantic,21,4,29,80.95
+single,194,fr,Je ne suis pas au musée.,a2 01 86 13,semantic,25,4,33,84.0
+single,195,en,I am not at the park.,a2 01 86 03,semantic,21,4,29,80.95
+single,195,es,No estoy en el parque.,a2 01 86 03,semantic,22,4,30,81.82
+single,195,fr,Je ne suis pas au parc.,a2 01 86 03,semantic,23,4,29,82.61
+single,196,en,I am not by the tent.,a2 01 86 1e,semantic,21,4,29,80.95
+single,196,es,No estoy junto a la tienda de campaña.,a2 01 86 1e,semantic,39,4,47,89.74
+single,196,fr,Je ne suis pas près de la tente.,a2 01 86 1e,semantic,33,4,39,87.88
+single,197,en,I am not at the store.,a2 01 86 15,semantic,22,4,30,81.82
+single,197,es,No estoy en la tienda.,a2 01 86 15,semantic,22,4,30,81.82
+single,197,fr,Je ne suis pas au magasin.,a2 01 86 15,semantic,26,4,34,84.62
+single,198,en,I am not at the bus stop.,a2 01 86 1c,semantic,25,4,33,84.0
+single,198,es,No estoy en la parada de autobús.,a2 01 86 1c,semantic,34,4,42,88.24
+single,198,fr,Je ne suis pas à l’arrêt de bus.,a2 01 86 1c,semantic,36,4,44,88.89
+single,199,en,I am not in the parking lot.,a2 01 86 0f,semantic,28,4,36,85.71
+single,199,es,No estoy en el estacionamiento.,a2 01 86 0f,semantic,31,4,36,87.1
+single,199,fr,Je ne suis pas au parking.,a2 01 86 0f,semantic,26,4,32,84.62
+single,200,en,I am not at the office.,a2 01 86 09,semantic,23,4,31,82.61
+single,200,es,No estoy en la oficina.,a2 01 86 09,semantic,23,4,31,82.61
+single,200,fr,Je ne suis pas au bureau.,a2 01 86 09,semantic,25,4,33,84.0
+single,201,en,I am not at the shelter.,a2 01 86 18,semantic,24,4,32,83.33
+single,201,es,No estoy en el refugio.,a2 01 86 18,semantic,23,4,31,82.61
+single,201,fr,Je ne suis pas au refuge.,a2 01 86 18,semantic,25,4,33,84.0
+single,202,en,I am not at the beach.,a2 01 86 1a,semantic,22,4,30,81.82
+single,202,es,No estoy en la playa.,a2 01 86 1a,semantic,21,4,29,80.95
+single,202,fr,Je ne suis pas à la plage.,a2 01 86 1a,semantic,27,4,35,85.19
+single,203,en,I am not at the exit.,a2 01 86 0d,semantic,21,4,29,80.95
+single,203,es,No estoy en la salida.,a2 01 86 0d,semantic,22,4,30,81.82
+single,203,fr,Je ne suis pas à la sortie.,a2 01 86 0d,semantic,28,4,36,85.71
+single,204,en,I am not at the cabin.,a2 01 86 05,semantic,22,4,30,81.82
+single,204,es,No estoy en la cabaña.,a2 01 86 05,semantic,23,4,31,82.61
+single,204,fr,Je ne suis pas au chalet.,a2 01 86 05,semantic,25,4,33,84.0
+single,205,en,I am not at the farm.,a2 01 86 0e,semantic,21,4,29,80.95
+single,205,es,No estoy en la granja.,a2 01 86 0e,semantic,22,4,30,81.82
+single,205,fr,Je ne suis pas à la ferme.,a2 01 86 0e,semantic,27,4,35,85.19
+single,206,en,I am not at the gate.,a2 01 86 1d,semantic,21,4,29,80.95
+single,206,es,No estoy en el portón.,a2 01 86 1d,semantic,23,4,31,82.61
+single,206,fr,Je ne suis pas au portail.,a2 01 86 1d,semantic,26,4,34,84.62
+single,207,en,I am not at the café.,a2 01 86 16,semantic,22,4,30,81.82
+single,207,es,No estoy en la cafetería.,a2 01 86 16,semantic,26,4,34,84.62
+single,207,fr,Je ne suis pas au café.,a2 01 86 16,semantic,24,4,32,83.33
+single,208,en,I am not at the summit.,a2 01 86 17,semantic,23,4,31,82.61
+single,208,es,No estoy en la cima.,a2 01 86 17,semantic,20,4,28,80.0
+single,208,fr,Je ne suis pas au sommet.,a2 01 86 17,semantic,25,4,33,84.0
+single,209,en,I am not at the car.,a2 01 86 07,semantic,20,4,28,80.0
+single,209,es,No estoy junto al coche.,a2 01 86 07,semantic,24,4,32,83.33
+single,209,fr,Je ne suis pas près de la voiture.,a2 01 86 07,semantic,35,4,41,88.57
+single,210,en,I am not at the campsite.,a2 01 86 06,semantic,25,4,33,84.0
+single,210,es,No estoy en el campamento.,a2 01 86 06,semantic,26,4,34,84.62
+single,210,fr,Je ne suis pas au campement.,a2 01 86 06,semantic,28,4,36,85.71
+single,211,en,I will be at the farm in 20 minutes.,a2 01 87 0e 14,semantic,36,5,44,86.11
+single,211,es,Estaré en la granja dentro de 20 minutos.,a2 01 87 0e 14,semantic,42,5,49,88.1
+single,211,fr,Je serai à la ferme dans 20 minutes.,a2 01 87 0e 14,semantic,37,5,45,86.49
+single,212,en,I will be at the summit in 29 minutes.,a2 01 87 17 1d,semantic,38,5,46,86.84
+single,212,es,Estaré en la cima dentro de 29 minutos.,a2 01 87 17 1d,semantic,40,5,47,87.5
+single,212,fr,Je serai au sommet dans 29 minutes.,a2 01 87 17 1d,semantic,35,5,43,85.71
+single,213,en,I will be at the summit in 7 minutes.,a2 01 87 17 07,semantic,37,5,45,86.49
+single,213,es,Estaré en la cima dentro de 7 minutos.,a2 01 87 17 07,semantic,39,5,46,87.18
+single,213,fr,Je serai au sommet dans 7 minutes.,a2 01 87 17 07,semantic,34,5,42,85.29
+single,214,en,I will be at the exit in 24 minutes.,a2 01 87 0d 18,semantic,36,5,44,86.11
+single,214,es,Estaré en la salida dentro de 24 minutos.,a2 01 87 0d 18,semantic,42,5,49,88.1
+single,214,fr,Je serai à la sortie dans 24 minutes.,a2 01 87 0d 18,semantic,38,5,46,86.84
+single,215,en,I will be in the parking lot in 30 minutes.,a2 01 87 0f 1e,semantic,43,5,49,88.37
+single,215,es,Estaré en el estacionamiento dentro de 30 minutos.,a2 01 87 0f 1e,semantic,51,5,54,90.2
+single,215,fr,Je serai au parking dans 30 minutes.,a2 01 87 0f 1e,semantic,36,5,44,86.11
+single,216,en,I will be at the airport in 21 minutes.,a2 01 87 12 15,semantic,39,5,45,87.18
+single,216,es,Estaré en el aeropuerto dentro de 21 minutos.,a2 01 87 12 15,semantic,46,5,52,89.13
+single,216,fr,Je serai à l’aéroport dans 21 minutes.,a2 01 87 12 15,semantic,42,5,50,88.1
+single,217,en,I will be by the river in 14 minutes.,a2 01 87 10 0e,semantic,37,5,45,86.49
+single,217,es,Estaré junto al río dentro de 14 minutos.,a2 01 87 10 0e,semantic,43,5,49,88.37
+single,217,fr,Je serai près de la rivière dans 14 minutes.,a2 01 87 10 0e,semantic,46,5,54,89.13
+single,218,en,I will be at the cabin in 5 minutes.,a2 01 87 05 05,semantic,36,5,42,86.11
+single,218,es,Estaré en la cabaña dentro de 5 minutos.,a2 01 87 05 05,semantic,42,5,49,88.1
+single,218,fr,Je serai au chalet dans 5 minutes.,a2 01 87 05 05,semantic,34,5,42,85.29
+single,219,en,I will be at the office in 15 minutes.,a2 01 87 09 0f,semantic,38,5,46,86.84
+single,219,es,Estaré en la oficina dentro de 15 minutos.,a2 01 87 09 0f,semantic,43,5,50,88.37
+single,219,fr,Je serai au bureau dans 15 minutes.,a2 01 87 09 0f,semantic,35,5,41,85.71
+single,220,en,I will be by the lake in 22 minutes.,a2 01 87 08 16,semantic,36,5,44,86.11
+single,220,es,Estaré junto al lago dentro de 22 minutos.,a2 01 87 08 16,semantic,43,5,49,88.37
+single,220,fr,Je serai au bord du lac dans 22 minutes.,a2 01 87 08 16,semantic,40,5,48,87.5
+single,221,en,I will be at the park in 7 minutes.,a2 01 87 03 07,semantic,35,5,43,85.71
+single,221,es,Estaré en el parque dentro de 7 minutos.,a2 01 87 03 07,semantic,41,5,48,87.8
+single,221,fr,Je serai au parc dans 7 minutes.,a2 01 87 03 07,semantic,32,5,40,84.38
+single,222,en,I will be at the entrance in 18 minutes.,a2 01 87 0c 12,semantic,40,5,48,87.5
+single,222,es,Estaré en la entrada dentro de 18 minutos.,a2 01 87 0c 12,semantic,43,5,46,88.37
+single,222,fr,Je serai à l’entrée dans 18 minutes.,a2 01 87 0c 12,semantic,40,5,48,87.5
+single,223,en,I will be at the trailhead in 23 minutes.,a2 01 87 01 17,semantic,41,5,49,87.8
+single,223,es,Estaré en el inicio del sendero dentro de 23 minutos.,a2 01 87 01 17,semantic,54,5,55,90.74
+single,223,fr,Je serai au départ du sentier dans 23 minutes.,a2 01 87 01 17,semantic,47,5,54,89.36
+single,224,en,I will be at the store in 4 minutes.,a2 01 87 15 04,semantic,36,5,44,86.11
+single,224,es,Estaré en la tienda dentro de 4 minutos.,a2 01 87 15 04,semantic,41,5,48,87.8
+single,224,fr,Je serai au magasin dans 4 minutes.,a2 01 87 15 04,semantic,35,5,43,85.71
+single,225,en,I will be at the museum in 29 minutes.,a2 01 87 13 1d,semantic,38,5,46,86.84
+single,225,es,Estaré en el museo dentro de 29 minutos.,a2 01 87 13 1d,semantic,41,5,47,87.8
+single,225,fr,Je serai au musée dans 29 minutes.,a2 01 87 13 1d,semantic,35,5,43,85.71
+single,226,en,I will be by the lake in 27 minutes.,a2 01 87 08 1b,semantic,36,5,44,86.11
+single,226,es,Estaré junto al lago dentro de 27 minutos.,a2 01 87 08 1b,semantic,43,5,49,88.37
+single,226,fr,Je serai au bord du lac dans 27 minutes.,a2 01 87 08 1b,semantic,40,5,48,87.5
+single,227,en,I will be by the lake in 17 minutes.,a2 01 87 08 11,semantic,36,5,44,86.11
+single,227,es,Estaré junto al lago dentro de 17 minutos.,a2 01 87 08 11,semantic,43,5,49,88.37
+single,227,fr,Je serai au bord du lac dans 17 minutes.,a2 01 87 08 11,semantic,40,5,48,87.5
+single,228,en,I will be at the trailhead in 9 minutes.,a2 01 87 01 09,semantic,40,5,48,87.5
+single,228,es,Estaré en el inicio del sendero dentro de 9 minutos.,a2 01 87 01 09,semantic,53,5,54,90.57
+single,228,fr,Je serai au départ du sentier dans 9 minutes.,a2 01 87 01 09,semantic,46,5,53,89.13
+single,229,en,I will be at the park in 14 minutes.,a2 01 87 03 0e,semantic,36,5,44,86.11
+single,229,es,Estaré en el parque dentro de 14 minutos.,a2 01 87 03 0e,semantic,42,5,49,88.1
+single,229,fr,Je serai au parc dans 14 minutes.,a2 01 87 03 0e,semantic,33,5,41,84.85
+single,230,en,I will be at home in 6 minutes.,a2 01 87 19 06,semantic,31,5,39,83.87
+single,230,es,Estaré en casa dentro de 6 minutos.,a2 01 87 19 06,semantic,36,5,43,86.11
+single,230,fr,Je serai à la maison dans 6 minutes.,a2 01 87 19 06,semantic,37,5,45,86.49
+single,231,en,I will be at the café in 18 minutes.,a2 01 87 16 12,semantic,37,5,45,86.49
+single,231,es,Estaré en la cafetería dentro de 18 minutos.,a2 01 87 16 12,semantic,46,5,53,89.13
+single,231,fr,Je serai au café dans 18 minutes.,a2 01 87 16 12,semantic,34,5,42,85.29
+single,232,en,I will be at the park in 2 minutes.,a2 01 87 03 02,semantic,35,5,43,85.71
+single,232,es,Estaré en el parque dentro de 2 minutos.,a2 01 87 03 02,semantic,41,5,48,87.8
+single,232,fr,Je serai au parc dans 2 minutes.,a2 01 87 03 02,semantic,32,5,40,84.38
+single,233,en,I will be by the lake in 26 minutes.,a2 01 87 08 1a,semantic,36,5,44,86.11
+single,233,es,Estaré junto al lago dentro de 26 minutos.,a2 01 87 08 1a,semantic,43,5,49,88.37
+single,233,fr,Je serai au bord du lac dans 26 minutes.,a2 01 87 08 1a,semantic,40,5,48,87.5
+single,234,en,I will be at the park in 11 minutes.,a2 01 87 03 0b,semantic,36,5,44,86.11
+single,234,es,Estaré en el parque dentro de 11 minutos.,a2 01 87 03 0b,semantic,42,5,49,88.1
+single,234,fr,Je serai au parc dans 11 minutes.,a2 01 87 03 0b,semantic,33,5,41,84.85
+single,235,en,I will be at the bridge in 4 minutes.,a2 01 87 02 04,semantic,37,5,45,86.49
+single,235,es,Estaré en el puente dentro de 4 minutos.,a2 01 87 02 04,semantic,41,5,46,87.8
+single,235,fr,Je serai au pont dans 4 minutes.,a2 01 87 02 04,semantic,32,5,40,84.38
+single,236,en,I will be by the tent in 12 minutes.,a2 01 87 1e 0c,semantic,36,5,44,86.11
+single,236,es,Estaré junto a la tienda de campaña dentro de 12 minutos.,a2 01 87 1e 0c,semantic,59,5,63,91.53
+single,236,fr,Je serai près de la tente dans 12 minutes.,a2 01 87 1e 0c,semantic,43,5,51,88.37
+single,237,en,I will be at the entrance in 10 minutes.,a2 01 87 0c 0a,semantic,40,5,48,87.5
+single,237,es,Estaré en la entrada dentro de 10 minutos.,a2 01 87 0c 0a,semantic,43,5,46,88.37
+single,237,fr,Je serai à l’entrée dans 10 minutes.,a2 01 87 0c 0a,semantic,40,5,48,87.5
+single,238,en,I will be at the airport in 18 minutes.,a2 01 87 12 12,semantic,39,5,45,87.18
+single,238,es,Estaré en el aeropuerto dentro de 18 minutos.,a2 01 87 12 12,semantic,46,5,52,89.13
+single,238,fr,Je serai à l’aéroport dans 18 minutes.,a2 01 87 12 12,semantic,42,5,50,88.1
+single,239,en,I will be at the office in 5 minutes.,a2 01 87 09 05,semantic,37,5,45,86.49
+single,239,es,Estaré en la oficina dentro de 5 minutos.,a2 01 87 09 05,semantic,42,5,49,88.1
+single,239,fr,Je serai au bureau dans 5 minutes.,a2 01 87 09 05,semantic,34,5,40,85.29
+single,240,en,I will be at the school in 17 minutes.,a2 01 87 0a 11,semantic,38,5,46,86.84
+single,240,es,Estaré en la escuela dentro de 17 minutos.,a2 01 87 0a 11,semantic,43,5,48,88.37
+single,240,fr,Je serai à l’école dans 17 minutes.,a2 01 87 0a 11,semantic,39,5,47,87.18
+single,241,en,Please bring some milk.,a2 01 88 47,semantic,23,4,31,82.61
+single,241,es,"Por favor, trae leche.",a2 01 88 47,semantic,22,4,30,81.82
+single,241,fr,"Apporte du lait, s’il te plaît.",a2 01 88 47,semantic,34,4,41,88.24
+single,242,en,Please bring the rope.,a2 01 88 35,semantic,22,4,30,81.82
+single,242,es,"Por favor, trae la cuerda.",a2 01 88 35,semantic,26,4,34,84.62
+single,242,fr,"Apporte la corde, s’il te plaît.",a2 01 88 35,semantic,35,4,42,88.57
+single,243,en,Please bring the bicycle.,a2 01 88 4a,semantic,25,4,31,84.0
+single,243,es,"Por favor, trae la bicicleta.",a2 01 88 4a,semantic,29,4,37,86.21
+single,243,fr,"Apporte le vélo, s’il te plaît.",a2 01 88 4a,semantic,35,4,42,88.57
+single,244,en,Please bring a flashlight.,a2 01 88 30,semantic,26,4,34,84.62
+single,244,es,"Por favor, trae una linterna.",a2 01 88 30,semantic,29,4,37,86.21
+single,244,fr,"Apporte une lampe de poche, s’il te plaît.",a2 01 88 30,semantic,45,4,52,91.11
+single,245,en,Please bring some coffee.,a2 01 88 46,semantic,25,4,33,84.0
+single,245,es,"Por favor, trae café.",a2 01 88 46,semantic,22,4,30,81.82
+single,245,fr,"Apporte du café, s’il te plaît.",a2 01 88 46,semantic,35,4,42,88.57
+single,246,en,Please bring the boots.,a2 01 88 37,semantic,23,4,29,82.61
+single,246,es,"Por favor, trae las botas.",a2 01 88 37,semantic,26,4,34,84.62
+single,246,fr,"Apporte les bottes, s’il te plaît.",a2 01 88 37,semantic,37,4,44,89.19
+single,247,en,Please bring the book.,a2 01 88 4b,semantic,22,4,28,81.82
+single,247,es,"Por favor, trae el libro.",a2 01 88 4b,semantic,25,4,33,84.0
+single,247,fr,"Apporte le livre, s’il te plaît.",a2 01 88 4b,semantic,35,4,41,88.57
+single,248,en,Please bring a helmet.,a2 01 88 42,semantic,22,4,30,81.82
+single,248,es,"Por favor, trae un casco.",a2 01 88 42,semantic,25,4,33,84.0
+single,248,fr,"Apporte un casque, s’il te plaît.",a2 01 88 42,semantic,36,4,43,88.89
+single,249,en,Please bring the backpack.,a2 01 88 34,semantic,26,4,31,84.62
+single,249,es,"Por favor, trae la mochila.",a2 01 88 34,semantic,27,4,35,85.19
+single,249,fr,"Apporte le sac à dos, s’il te plaît.",a2 01 88 34,semantic,40,4,47,90.0
+single,250,en,Please bring the map.,a2 01 88 2b,semantic,21,4,29,80.95
+single,250,es,"Por favor, trae el mapa.",a2 01 88 2b,semantic,24,4,32,83.33
+single,250,fr,"Apporte la carte, s’il te plaît.",a2 01 88 2b,semantic,35,4,41,88.57
+single,251,en,Please bring the suitcase.,a2 01 88 49,semantic,26,4,33,84.62
+single,251,es,"Por favor, trae la maleta.",a2 01 88 49,semantic,26,4,34,84.62
+single,251,fr,"Apporte la valise, s’il te plaît.",a2 01 88 49,semantic,36,4,43,88.89
+single,252,en,Please bring the tools.,a2 01 88 3d,semantic,23,4,31,82.61
+single,252,es,"Por favor, trae las herramientas.",a2 01 88 3d,semantic,33,4,41,87.88
+single,252,fr,"Apporte les outils, s’il te plaît.",a2 01 88 3d,semantic,37,4,44,89.19
+single,253,en,Please bring the water filter.,a2 01 88 4e,semantic,30,4,36,86.67
+single,253,es,"Por favor, trae el filtro de agua.",a2 01 88 4e,semantic,34,4,42,88.24
+single,253,fr,"Apporte le filtre à eau, s’il te plaît.",a2 01 88 4e,semantic,43,4,50,90.7
+single,254,en,Please bring the bag.,a2 01 88 33,semantic,21,4,27,80.95
+single,254,es,"Por favor, trae la bolsa.",a2 01 88 33,semantic,25,4,33,84.0
+single,254,fr,"Apporte le sac, s’il te plaît.",a2 01 88 33,semantic,33,4,40,87.88
+single,255,en,Please bring a compass.,a2 01 88 43,semantic,23,4,31,82.61
+single,255,es,"Por favor, trae una brújula.",a2 01 88 43,semantic,29,4,37,86.21
+single,255,fr,"Apporte une boussole, s’il te plaît.",a2 01 88 43,semantic,39,4,46,89.74
+single,256,en,Please bring an umbrella.,a2 01 88 41,semantic,25,4,33,84.0
+single,256,es,"Por favor, trae un paraguas.",a2 01 88 41,semantic,28,4,36,85.71
+single,256,fr,"Apporte un parapluie, s’il te plaît.",a2 01 88 41,semantic,39,4,46,89.74
+single,257,en,Please bring the first aid kit.,a2 01 88 36,semantic,31,4,39,87.1
+single,257,es,"Por favor, trae el botiquín.",a2 01 88 36,semantic,29,4,37,86.21
+single,257,fr,"Apporte la trousse de secours, s’il te plaît.",a2 01 88 36,semantic,48,4,55,91.67
+single,258,en,Please bring some food.,a2 01 88 29,semantic,23,4,31,82.61
+single,258,es,"Por favor, trae algo de comida.",a2 01 88 29,semantic,31,4,39,87.1
+single,258,fr,"Apporte de la nourriture, s’il te plaît.",a2 01 88 29,semantic,43,4,50,90.7
+single,259,en,Please bring some ice.,a2 01 88 44,semantic,22,4,30,81.82
+single,259,es,"Por favor, trae hielo.",a2 01 88 44,semantic,22,4,30,81.82
+single,259,fr,"Apporte des glaçons, s’il te plaît.",a2 01 88 44,semantic,39,4,45,89.74
+single,260,en,Please bring the tickets.,a2 01 88 3c,semantic,25,4,33,84.0
+single,260,es,"Por favor, trae los boletos.",a2 01 88 3c,semantic,28,4,36,85.71
+single,260,fr,"Apporte les billets, s’il te plaît.",a2 01 88 3c,semantic,38,4,45,89.47
+single,261,en,Please bring some bread.,a2 01 88 45,semantic,24,4,29,83.33
+single,261,es,"Por favor, trae pan.",a2 01 88 45,semantic,20,4,28,80.0
+single,261,fr,"Apporte du pain, s’il te plaît.",a2 01 88 45,semantic,34,4,41,88.24
+single,262,en,Please bring the camera.,a2 01 88 3e,semantic,24,4,32,83.33
+single,262,es,"Por favor, trae la cámara.",a2 01 88 3e,semantic,27,4,35,85.19
+single,262,fr,"Apporte l’appareil photo, s’il te plaît.",a2 01 88 3e,semantic,45,4,50,91.11
+single,263,en,Please bring the solar panel.,a2 01 88 4f,semantic,29,4,37,86.21
+single,263,es,"Por favor, trae el panel solar.",a2 01 88 4f,semantic,31,4,37,87.1
+single,263,fr,"Apporte le panneau solaire, s’il te plaît.",a2 01 88 4f,semantic,45,4,52,91.11
+single,264,en,Please bring a blanket.,a2 01 88 32,semantic,23,4,31,82.61
+single,264,es,"Por favor, trae una manta.",a2 01 88 32,semantic,26,4,34,84.62
+single,264,fr,"Apporte une couverture, s’il te plaît.",a2 01 88 32,semantic,41,4,48,90.24
+single,265,en,Please bring lunch.,a2 01 88 3b,semantic,19,4,27,78.95
+single,265,es,"Por favor, trae el almuerzo.",a2 01 88 3b,semantic,28,4,36,85.71
+single,265,fr,"Apporte le déjeuner, s’il te plaît.",a2 01 88 3b,semantic,39,4,46,89.74
+single,266,en,Please bring the bottle.,a2 01 88 4d,semantic,24,4,30,83.33
+single,266,es,"Por favor, trae la botella.",a2 01 88 4d,semantic,27,4,35,85.19
+single,266,fr,"Apporte la bouteille, s’il te plaît.",a2 01 88 4d,semantic,39,4,46,89.74
+single,267,en,Please bring the passport.,a2 01 88 3f,semantic,26,4,34,84.62
+single,267,es,"Por favor, trae el pasaporte.",a2 01 88 3f,semantic,29,4,37,86.21
+single,267,fr,"Apporte le passeport, s’il te plaît.",a2 01 88 3f,semantic,39,4,44,89.74
+single,268,en,Please bring the wallet.,a2 01 88 40,semantic,24,4,32,83.33
+single,268,es,"Por favor, trae la cartera.",a2 01 88 40,semantic,27,4,35,85.19
+single,268,fr,"Apporte le portefeuille, s’il te plaît.",a2 01 88 40,semantic,42,4,46,90.48
+single,269,en,Please bring the documents.,a2 01 88 4c,semantic,27,4,35,85.19
+single,269,es,"Por favor, trae los documentos.",a2 01 88 4c,semantic,31,4,39,87.1
+single,269,fr,"Apporte les documents, s’il te plaît.",a2 01 88 4c,semantic,40,4,47,90.0
+single,270,en,Please bring a spare battery.,a2 01 88 2f,semantic,29,4,35,86.21
+single,270,es,"Por favor, trae una batería de repuesto.",a2 01 88 2f,semantic,41,4,49,90.24
+single,270,fr,"Apporte une batterie de rechange, s’il te plaît.",a2 01 88 2f,semantic,51,4,58,92.16
+single,271,en,I have a flashlight.,a2 01 89 30,semantic,20,4,28,80.0
+single,271,es,Tengo una linterna.,a2 01 89 30,semantic,19,4,27,78.95
+single,271,fr,J’ai une lampe de poche.,a2 01 89 30,semantic,26,4,34,84.62
+single,272,en,I have a compass.,a2 01 89 43,semantic,17,4,25,76.47
+single,272,es,Tengo una brújula.,a2 01 89 43,semantic,19,4,27,78.95
+single,272,fr,J’ai une boussole.,a2 01 89 43,semantic,20,4,28,80.0
+single,273,en,I have the bag.,a2 01 89 33,semantic,15,4,23,73.33
+single,273,es,Tengo la bolsa.,a2 01 89 33,semantic,15,4,23,73.33
+single,273,fr,J’ai le sac.,a2 01 89 33,semantic,14,4,22,71.43
+single,274,en,I have a hat.,a2 01 89 39,semantic,13,4,19,69.23
+single,274,es,Tengo un sombrero.,a2 01 89 39,semantic,18,4,26,77.78
+single,274,fr,J’ai un chapeau.,a2 01 89 39,semantic,18,4,26,77.78
+single,275,en,I have some bread.,a2 01 89 45,semantic,18,4,26,77.78
+single,275,es,Tengo pan.,a2 01 89 45,semantic,10,4,18,60.0
+single,275,fr,J’ai du pain.,a2 01 89 45,semantic,15,4,23,73.33
+single,276,en,I have the boots.,a2 01 89 37,semantic,17,4,25,76.47
+single,276,es,Tengo las botas.,a2 01 89 37,semantic,16,4,24,75.0
+single,276,fr,J’ai les bottes.,a2 01 89 37,semantic,18,4,26,77.78
+single,277,en,I have the radio.,a2 01 89 2c,semantic,17,4,25,76.47
+single,277,es,Tengo la radio.,a2 01 89 2c,semantic,15,4,23,73.33
+single,277,fr,J’ai la radio.,a2 01 89 2c,semantic,16,4,24,75.0
+single,278,en,I have some ice.,a2 01 89 44,semantic,16,4,24,75.0
+single,278,es,Tengo hielo.,a2 01 89 44,semantic,12,4,20,66.67
+single,278,fr,J’ai des glaçons.,a2 01 89 44,semantic,20,4,28,80.0
+single,279,en,I have the charger.,a2 01 89 2e,semantic,19,4,27,78.95
+single,279,es,Tengo el cargador.,a2 01 89 2e,semantic,18,4,26,77.78
+single,279,fr,J’ai le chargeur.,a2 01 89 2e,semantic,19,4,27,78.95
+single,280,en,I have some food.,a2 01 89 29,semantic,17,4,25,76.47
+single,280,es,Tengo algo de comida.,a2 01 89 29,semantic,21,4,27,80.95
+single,280,fr,J’ai de la nourriture.,a2 01 89 29,semantic,24,4,32,83.33
+single,281,en,I have the tickets.,a2 01 89 3c,semantic,19,4,25,78.95
+single,281,es,Tengo los boletos.,a2 01 89 3c,semantic,18,4,26,77.78
+single,281,fr,J’ai les billets.,a2 01 89 3c,semantic,19,4,27,78.95
+single,282,en,I have the documents.,a2 01 89 4c,semantic,21,4,29,80.95
+single,282,es,Tengo los documentos.,a2 01 89 4c,semantic,21,4,29,80.95
+single,282,fr,J’ai les documents.,a2 01 89 4c,semantic,21,4,29,80.95
+single,283,en,I have a helmet.,a2 01 89 42,semantic,16,4,24,75.0
+single,283,es,Tengo un casco.,a2 01 89 42,semantic,15,4,23,73.33
+single,283,fr,J’ai un casque.,a2 01 89 42,semantic,17,4,25,76.47
+single,284,en,I have drinking water.,a2 01 89 28,semantic,22,4,30,81.82
+single,284,es,Tengo agua potable.,a2 01 89 28,semantic,19,4,27,78.95
+single,284,fr,J’ai de l’eau potable.,a2 01 89 28,semantic,26,4,33,84.62
+single,285,en,I have the keys.,a2 01 89 2a,semantic,16,4,24,75.0
+single,285,es,Tengo las llaves.,a2 01 89 2a,semantic,17,4,25,76.47
+single,285,fr,J’ai les clés.,a2 01 89 2a,semantic,17,4,25,76.47
+single,286,en,I have the wallet.,a2 01 89 40,semantic,18,4,26,77.78
+single,286,es,Tengo la cartera.,a2 01 89 40,semantic,17,4,25,76.47
+single,286,fr,J’ai le portefeuille.,a2 01 89 40,semantic,23,4,31,82.61
+single,287,en,I have a spare battery.,a2 01 89 2f,semantic,23,4,31,82.61
+single,287,es,Tengo una batería de repuesto.,a2 01 89 2f,semantic,31,4,39,87.1
+single,287,fr,J’ai une batterie de rechange.,a2 01 89 2f,semantic,32,4,40,87.5
+single,288,en,I have the phone.,a2 01 89 2d,semantic,17,4,25,76.47
+single,288,es,Tengo el teléfono.,a2 01 89 2d,semantic,19,4,27,78.95
+single,288,fr,J’ai le téléphone.,a2 01 89 2d,semantic,22,4,30,81.82
+single,289,en,I have the rope.,a2 01 89 35,semantic,16,4,24,75.0
+single,289,es,Tengo la cuerda.,a2 01 89 35,semantic,16,4,24,75.0
+single,289,fr,J’ai la corde.,a2 01 89 35,semantic,16,4,24,75.0
+single,290,en,I have the bicycle.,a2 01 89 4a,semantic,19,4,27,78.95
+single,290,es,Tengo la bicicleta.,a2 01 89 4a,semantic,19,4,27,78.95
+single,290,fr,J’ai le vélo.,a2 01 89 4a,semantic,16,4,24,75.0
+single,291,en,I have the book.,a2 01 89 4b,semantic,16,4,24,75.0
+single,291,es,Tengo el libro.,a2 01 89 4b,semantic,15,4,23,73.33
+single,291,fr,J’ai le livre.,a2 01 89 4b,semantic,16,4,24,75.0
+single,292,en,I have some milk.,a2 01 89 47,semantic,17,4,25,76.47
+single,292,es,Tengo leche.,a2 01 89 47,semantic,12,4,20,66.67
+single,292,fr,J’ai du lait.,a2 01 89 47,semantic,15,4,23,73.33
+single,293,en,I have the backpack.,a2 01 89 34,semantic,20,4,26,80.0
+single,293,es,Tengo la mochila.,a2 01 89 34,semantic,17,4,25,76.47
+single,293,fr,J’ai le sac à dos.,a2 01 89 34,semantic,21,4,29,80.95
+single,294,en,I have some coffee.,a2 01 89 46,semantic,19,4,27,78.95
+single,294,es,Tengo café.,a2 01 89 46,semantic,12,4,20,66.67
+single,294,fr,J’ai du café.,a2 01 89 46,semantic,16,4,24,75.0
+single,295,en,I have the camera.,a2 01 89 3e,semantic,18,4,26,77.78
+single,295,es,Tengo la cámara.,a2 01 89 3e,semantic,17,4,25,76.47
+single,295,fr,J’ai l’appareil photo.,a2 01 89 3e,semantic,26,4,32,84.62
+single,296,en,I have the cable.,a2 01 89 3a,semantic,17,4,25,76.47
+single,296,es,Tengo el cable.,a2 01 89 3a,semantic,15,4,23,73.33
+single,296,fr,J’ai le câble.,a2 01 89 3a,semantic,17,4,25,76.47
+single,297,en,I have the water filter.,a2 01 89 4e,semantic,24,4,30,83.33
+single,297,es,Tengo el filtro de agua.,a2 01 89 4e,semantic,24,4,32,83.33
+single,297,fr,J’ai le filtre à eau.,a2 01 89 4e,semantic,24,4,32,83.33
+single,298,en,I have the first aid kit.,a2 01 89 36,semantic,25,4,33,84.0
+single,298,es,Tengo el botiquín.,a2 01 89 36,semantic,19,4,27,78.95
+single,298,fr,J’ai la trousse de secours.,a2 01 89 36,semantic,29,4,37,86.21
+single,299,en,I have the suitcase.,a2 01 89 49,semantic,20,4,28,80.0
+single,299,es,Tengo la maleta.,a2 01 89 49,semantic,16,4,24,75.0
+single,299,fr,J’ai la valise.,a2 01 89 49,semantic,17,4,25,76.47
+single,300,en,I have the passport.,a2 01 89 3f,semantic,20,4,28,80.0
+single,300,es,Tengo el pasaporte.,a2 01 89 3f,semantic,19,4,27,78.95
+single,300,fr,J’ai le passeport.,a2 01 89 3f,semantic,20,4,28,80.0
+single,301,en,Do you have the cable?,a2 01 8a 3a,semantic,22,4,30,81.82
+single,301,es,¿Tienes el cable?,a2 01 8a 3a,semantic,18,4,26,77.78
+single,301,fr,Est-ce que tu as le câble ?,a2 01 8a 3a,semantic,28,4,35,85.71
+single,302,en,Do you have a compass?,a2 01 8a 43,semantic,22,4,30,81.82
+single,302,es,¿Tienes una brújula?,a2 01 8a 43,semantic,22,4,30,81.82
+single,302,fr,Est-ce que tu as une boussole ?,a2 01 8a 43,semantic,31,4,39,87.1
+single,303,en,Do you have the book?,a2 01 8a 4b,semantic,21,4,29,80.95
+single,303,es,¿Tienes el libro?,a2 01 8a 4b,semantic,18,4,26,77.78
+single,303,fr,Est-ce que tu as le livre ?,a2 01 8a 4b,semantic,27,4,35,85.19
+single,304,en,Do you have some milk?,a2 01 8a 47,semantic,22,4,30,81.82
+single,304,es,¿Tienes leche?,a2 01 8a 47,semantic,15,4,23,73.33
+single,304,fr,Est-ce que tu as du lait ?,a2 01 8a 47,semantic,26,4,34,84.62
+single,305,en,Do you have a jacket?,a2 01 8a 31,semantic,21,4,29,80.95
+single,305,es,¿Tienes una chaqueta?,a2 01 8a 31,semantic,22,4,30,81.82
+single,305,fr,Est-ce que tu as une veste ?,a2 01 8a 31,semantic,28,4,36,85.71
+single,306,en,Do you have the backpack?,a2 01 8a 34,semantic,25,4,31,84.0
+single,306,es,¿Tienes la mochila?,a2 01 8a 34,semantic,20,4,28,80.0
+single,306,fr,Est-ce que tu as le sac à dos ?,a2 01 8a 34,semantic,32,4,40,87.5
+single,307,en,Do you have the solar panel?,a2 01 8a 4f,semantic,28,4,36,85.71
+single,307,es,¿Tienes el panel solar?,a2 01 8a 4f,semantic,24,4,31,83.33
+single,307,fr,Est-ce que tu as le panneau solaire ?,a2 01 8a 4f,semantic,37,4,45,89.19
+single,308,en,Do you have the rope?,a2 01 8a 35,semantic,21,4,29,80.95
+single,308,es,¿Tienes la cuerda?,a2 01 8a 35,semantic,19,4,27,78.95
+single,308,fr,Est-ce que tu as la corde ?,a2 01 8a 35,semantic,27,4,35,85.19
+single,309,en,Do you have the map?,a2 01 8a 2b,semantic,20,4,28,80.0
+single,309,es,¿Tienes el mapa?,a2 01 8a 2b,semantic,17,4,25,76.47
+single,309,fr,Est-ce que tu as la carte ?,a2 01 8a 2b,semantic,27,4,35,85.19
+single,310,en,Do you have the suitcase?,a2 01 8a 49,semantic,25,4,33,84.0
+single,310,es,¿Tienes la maleta?,a2 01 8a 49,semantic,19,4,27,78.95
+single,310,fr,Est-ce que tu as la valise ?,a2 01 8a 49,semantic,28,4,36,85.71
+single,311,en,Do you have the passport?,a2 01 8a 3f,semantic,25,4,33,84.0
+single,311,es,¿Tienes el pasaporte?,a2 01 8a 3f,semantic,22,4,30,81.82
+single,311,fr,Est-ce que tu as le passeport ?,a2 01 8a 3f,semantic,31,4,39,87.1
+single,312,en,Do you have a hat?,a2 01 8a 39,semantic,18,4,24,77.78
+single,312,es,¿Tienes un sombrero?,a2 01 8a 39,semantic,21,4,29,80.95
+single,312,fr,Est-ce que tu as un chapeau ?,a2 01 8a 39,semantic,29,4,37,86.21
+single,313,en,Do you have some food?,a2 01 8a 29,semantic,22,4,30,81.82
+single,313,es,¿Tienes algo de comida?,a2 01 8a 29,semantic,24,4,32,83.33
+single,313,fr,Est-ce que tu as de la nourriture ?,a2 01 8a 29,semantic,35,4,43,88.57
+single,314,en,Do you have some bread?,a2 01 8a 45,semantic,23,4,31,82.61
+single,314,es,¿Tienes pan?,a2 01 8a 45,semantic,13,4,21,69.23
+single,314,fr,Est-ce que tu as du pain ?,a2 01 8a 45,semantic,26,4,34,84.62
+single,315,en,Do you have a blanket?,a2 01 8a 32,semantic,22,4,30,81.82
+single,315,es,¿Tienes una manta?,a2 01 8a 32,semantic,19,4,27,78.95
+single,315,fr,Est-ce que tu as une couverture ?,a2 01 8a 32,semantic,33,4,41,87.88
+single,316,en,Do you have the water filter?,a2 01 8a 4e,semantic,29,4,35,86.21
+single,316,es,¿Tienes el filtro de agua?,a2 01 8a 4e,semantic,27,4,35,85.19
+single,316,fr,Est-ce que tu as le filtre à eau ?,a2 01 8a 4e,semantic,35,4,43,88.57
+single,317,en,Do you have the wallet?,a2 01 8a 40,semantic,23,4,31,82.61
+single,317,es,¿Tienes la cartera?,a2 01 8a 40,semantic,20,4,28,80.0
+single,317,fr,Est-ce que tu as le portefeuille ?,a2 01 8a 40,semantic,34,4,40,88.24
+single,318,en,Do you have some coffee?,a2 01 8a 46,semantic,24,4,32,83.33
+single,318,es,¿Tienes café?,a2 01 8a 46,semantic,15,4,23,73.33
+single,318,fr,Est-ce que tu as du café ?,a2 01 8a 46,semantic,27,4,35,85.19
+single,319,en,Do you have the boots?,a2 01 8a 37,semantic,22,4,30,81.82
+single,319,es,¿Tienes las botas?,a2 01 8a 37,semantic,19,4,27,78.95
+single,319,fr,Est-ce que tu as les bottes ?,a2 01 8a 37,semantic,29,4,35,86.21
+single,320,en,Do you have the gloves?,a2 01 8a 38,semantic,23,4,31,82.61
+single,320,es,¿Tienes los guantes?,a2 01 8a 38,semantic,21,4,29,80.95
+single,320,fr,Est-ce que tu as les gants ?,a2 01 8a 38,semantic,28,4,36,85.71
+single,321,en,Do you have the tickets?,a2 01 8a 3c,semantic,24,4,30,83.33
+single,321,es,¿Tienes los boletos?,a2 01 8a 3c,semantic,21,4,29,80.95
+single,321,fr,Est-ce que tu as les billets ?,a2 01 8a 3c,semantic,30,4,38,86.67
+single,322,en,Do you have the phone?,a2 01 8a 2d,semantic,22,4,30,81.82
+single,322,es,¿Tienes el teléfono?,a2 01 8a 2d,semantic,22,4,30,81.82
+single,322,fr,Est-ce que tu as le téléphone ?,a2 01 8a 2d,semantic,33,4,40,87.88
+single,323,en,Do you have a helmet?,a2 01 8a 42,semantic,21,4,29,80.95
+single,323,es,¿Tienes un casco?,a2 01 8a 42,semantic,18,4,26,77.78
+single,323,fr,Est-ce que tu as un casque ?,a2 01 8a 42,semantic,28,4,33,85.71
+single,324,en,Do you have lunch?,a2 01 8a 3b,semantic,18,4,26,77.78
+single,324,es,¿Tienes el almuerzo?,a2 01 8a 3b,semantic,21,4,29,80.95
+single,324,fr,Est-ce que tu as le déjeuner ?,a2 01 8a 3b,semantic,31,4,39,87.1
+single,325,en,Do you have the keys?,a2 01 8a 2a,semantic,21,4,29,80.95
+single,325,es,¿Tienes las llaves?,a2 01 8a 2a,semantic,20,4,26,80.0
+single,325,fr,Est-ce que tu as les clés ?,a2 01 8a 2a,semantic,28,4,36,85.71
+single,326,en,Do you have dry clothes?,a2 01 8a 48,semantic,24,4,32,83.33
+single,326,es,¿Tienes ropa seca?,a2 01 8a 48,semantic,19,4,27,78.95
+single,326,fr,Est-ce que tu as des vêtements secs ?,a2 01 8a 48,semantic,38,4,46,89.47
+single,327,en,Do you have the tools?,a2 01 8a 3d,semantic,22,4,28,81.82
+single,327,es,¿Tienes las herramientas?,a2 01 8a 3d,semantic,26,4,33,84.62
+single,327,fr,Est-ce que tu as les outils ?,a2 01 8a 3d,semantic,29,4,37,86.21
+single,328,en,Do you have some ice?,a2 01 8a 44,semantic,21,4,29,80.95
+single,328,es,¿Tienes hielo?,a2 01 8a 44,semantic,15,4,23,73.33
+single,328,fr,Est-ce que tu as des glaçons ?,a2 01 8a 44,semantic,31,4,39,87.1
+single,329,en,Do you have the bottle?,a2 01 8a 4d,semantic,23,4,31,82.61
+single,329,es,¿Tienes la botella?,a2 01 8a 4d,semantic,20,4,28,80.0
+single,329,fr,Est-ce que tu as la bouteille ?,a2 01 8a 4d,semantic,31,4,39,87.1
+single,330,en,Do you have the bicycle?,a2 01 8a 4a,semantic,24,4,32,83.33
+single,330,es,¿Tienes la bicicleta?,a2 01 8a 4a,semantic,22,4,30,81.82
+single,330,fr,Est-ce que tu as le vélo ?,a2 01 8a 4a,semantic,27,4,35,85.19
+single,331,en,I found the boots.,a2 01 8b 37,semantic,18,4,26,77.78
+single,331,es,Encontré las botas.,a2 01 8b 37,semantic,20,4,28,80.0
+single,331,fr,J’ai trouvé les bottes.,a2 01 8b 37,semantic,26,4,34,84.62
+single,332,en,I found an umbrella.,a2 01 8b 41,semantic,20,4,28,80.0
+single,332,es,Encontré un paraguas.,a2 01 8b 41,semantic,22,4,30,81.82
+single,332,fr,J’ai trouvé un parapluie.,a2 01 8b 41,semantic,28,4,36,85.71
+single,333,en,I found a spare battery.,a2 01 8b 2f,semantic,24,4,32,83.33
+single,333,es,Encontré una batería de repuesto.,a2 01 8b 2f,semantic,35,4,43,88.57
+single,333,fr,J’ai trouvé une batterie de rechange.,a2 01 8b 2f,semantic,40,4,48,90.0
+single,334,en,I found the documents.,a2 01 8b 4c,semantic,22,4,30,81.82
+single,334,es,Encontré los documentos.,a2 01 8b 4c,semantic,25,4,33,84.0
+single,334,fr,J’ai trouvé les documents.,a2 01 8b 4c,semantic,29,4,37,86.21
+single,335,en,I found the solar panel.,a2 01 8b 4f,semantic,24,4,32,83.33
+single,335,es,Encontré el panel solar.,a2 01 8b 4f,semantic,25,4,32,84.0
+single,335,fr,J’ai trouvé le panneau solaire.,a2 01 8b 4f,semantic,34,4,42,88.24
+single,336,en,I found the keys.,a2 01 8b 2a,semantic,17,4,25,76.47
+single,336,es,Encontré las llaves.,a2 01 8b 2a,semantic,21,4,29,80.95
+single,336,fr,J’ai trouvé les clés.,a2 01 8b 2a,semantic,25,4,33,84.0
+single,337,en,I found the phone.,a2 01 8b 2d,semantic,18,4,26,77.78
+single,337,es,Encontré el teléfono.,a2 01 8b 2d,semantic,23,4,31,82.61
+single,337,fr,J’ai trouvé le téléphone.,a2 01 8b 2d,semantic,30,4,39,86.67
+single,338,en,I found a helmet.,a2 01 8b 42,semantic,17,4,25,76.47
+single,338,es,Encontré un casco.,a2 01 8b 42,semantic,19,4,27,78.95
+single,338,fr,J’ai trouvé un casque.,a2 01 8b 42,semantic,25,4,33,84.0
+single,339,en,I found the tickets.,a2 01 8b 3c,semantic,20,4,28,80.0
+single,339,es,Encontré los boletos.,a2 01 8b 3c,semantic,22,4,30,81.82
+single,339,fr,J’ai trouvé les billets.,a2 01 8b 3c,semantic,27,4,35,85.19
+single,340,en,I found some bread.,a2 01 8b 45,semantic,19,4,27,78.95
+single,340,es,Encontré pan.,a2 01 8b 45,semantic,14,4,22,71.43
+single,340,fr,J’ai trouvé du pain.,a2 01 8b 45,semantic,23,4,31,82.61
+single,341,en,I found a flashlight.,a2 01 8b 30,semantic,21,4,29,80.95
+single,341,es,Encontré una linterna.,a2 01 8b 30,semantic,23,4,31,82.61
+single,341,fr,J’ai trouvé une lampe de poche.,a2 01 8b 30,semantic,34,4,42,88.24
+single,342,en,I found the charger.,a2 01 8b 2e,semantic,20,4,28,80.0
+single,342,es,Encontré el cargador.,a2 01 8b 2e,semantic,22,4,30,81.82
+single,342,fr,J’ai trouvé le chargeur.,a2 01 8b 2e,semantic,27,4,35,85.19
+single,343,en,I found the tools.,a2 01 8b 3d,semantic,18,4,26,77.78
+single,343,es,Encontré las herramientas.,a2 01 8b 3d,semantic,27,4,35,85.19
+single,343,fr,J’ai trouvé les outils.,a2 01 8b 3d,semantic,26,4,34,84.62
+single,344,en,I found the camera.,a2 01 8b 3e,semantic,19,4,27,78.95
+single,344,es,Encontré la cámara.,a2 01 8b 3e,semantic,21,4,29,80.95
+single,344,fr,J’ai trouvé l’appareil photo.,a2 01 8b 3e,semantic,34,4,40,88.24
+single,345,en,I found a blanket.,a2 01 8b 32,semantic,18,4,26,77.78
+single,345,es,Encontré una manta.,a2 01 8b 32,semantic,20,4,28,80.0
+single,345,fr,J’ai trouvé une couverture.,a2 01 8b 32,semantic,30,4,37,86.67
+single,346,en,I found the bottle.,a2 01 8b 4d,semantic,19,4,27,78.95
+single,346,es,Encontré la botella.,a2 01 8b 4d,semantic,21,4,29,80.95
+single,346,fr,J’ai trouvé la bouteille.,a2 01 8b 4d,semantic,28,4,36,85.71
+single,347,en,I found some coffee.,a2 01 8b 46,semantic,20,4,28,80.0
+single,347,es,Encontré café.,a2 01 8b 46,semantic,16,4,24,75.0
+single,347,fr,J’ai trouvé du café.,a2 01 8b 46,semantic,24,4,32,83.33
+single,348,en,I found the backpack.,a2 01 8b 34,semantic,21,4,27,80.95
+single,348,es,Encontré la mochila.,a2 01 8b 34,semantic,21,4,29,80.95
+single,348,fr,J’ai trouvé le sac à dos.,a2 01 8b 34,semantic,29,4,37,86.21
+single,349,en,I found the radio.,a2 01 8b 2c,semantic,18,4,26,77.78
+single,349,es,Encontré la radio.,a2 01 8b 2c,semantic,19,4,27,78.95
+single,349,fr,J’ai trouvé la radio.,a2 01 8b 2c,semantic,24,4,32,83.33
+single,350,en,I found some milk.,a2 01 8b 47,semantic,18,4,26,77.78
+single,350,es,Encontré leche.,a2 01 8b 47,semantic,16,4,24,75.0
+single,350,fr,J’ai trouvé du lait.,a2 01 8b 47,semantic,23,4,31,82.61
+single,351,en,I found a jacket.,a2 01 8b 31,semantic,17,4,25,76.47
+single,351,es,Encontré una chaqueta.,a2 01 8b 31,semantic,23,4,31,82.61
+single,351,fr,J’ai trouvé une veste.,a2 01 8b 31,semantic,25,4,33,84.0
+single,352,en,I found the first aid kit.,a2 01 8b 36,semantic,26,4,34,84.62
+single,352,es,Encontré el botiquín.,a2 01 8b 36,semantic,23,4,31,82.61
+single,352,fr,J’ai trouvé la trousse de secours.,a2 01 8b 36,semantic,37,4,42,89.19
+single,353,en,I found the water filter.,a2 01 8b 4e,semantic,25,4,31,84.0
+single,353,es,Encontré el filtro de agua.,a2 01 8b 4e,semantic,28,4,36,85.71
+single,353,fr,J’ai trouvé le filtre à eau.,a2 01 8b 4e,semantic,32,4,40,87.5
+single,354,en,I found the bicycle.,a2 01 8b 4a,semantic,20,4,28,80.0
+single,354,es,Encontré la bicicleta.,a2 01 8b 4a,semantic,23,4,31,82.61
+single,354,fr,J’ai trouvé le vélo.,a2 01 8b 4a,semantic,24,4,31,83.33
+single,355,en,I found drinking water.,a2 01 8b 28,semantic,23,4,31,82.61
+single,355,es,Encontré agua potable.,a2 01 8b 28,semantic,23,4,31,82.61
+single,355,fr,J’ai trouvé de l’eau potable.,a2 01 8b 28,semantic,34,4,41,88.24
+single,356,en,I found the wallet.,a2 01 8b 40,semantic,19,4,27,78.95
+single,356,es,Encontré la cartera.,a2 01 8b 40,semantic,21,4,29,80.95
+single,356,fr,J’ai trouvé le portefeuille.,a2 01 8b 40,semantic,31,4,39,87.1
+single,357,en,I found lunch.,a2 01 8b 3b,semantic,14,4,22,71.43
+single,357,es,Encontré el almuerzo.,a2 01 8b 3b,semantic,22,4,30,81.82
+single,357,fr,J’ai trouvé le déjeuner.,a2 01 8b 3b,semantic,28,4,36,85.71
+single,358,en,I found the rope.,a2 01 8b 35,semantic,17,4,25,76.47
+single,358,es,Encontré la cuerda.,a2 01 8b 35,semantic,20,4,28,80.0
+single,358,fr,J’ai trouvé la corde.,a2 01 8b 35,semantic,24,4,32,83.33
+single,359,en,I found some food.,a2 01 8b 29,semantic,18,4,24,77.78
+single,359,es,Encontré algo de comida.,a2 01 8b 29,semantic,25,4,33,84.0
+single,359,fr,J’ai trouvé de la nourriture.,a2 01 8b 29,semantic,32,4,40,87.5
+single,360,en,I found the bag.,a2 01 8b 33,semantic,16,4,24,75.0
+single,360,es,Encontré la bolsa.,a2 01 8b 33,semantic,19,4,27,78.95
+single,360,fr,J’ai trouvé le sac.,a2 01 8b 33,semantic,22,4,30,81.82
+single,361,en,I forgot the bicycle.,a2 01 8c 4a,semantic,21,4,29,80.95
+single,361,es,Olvidé la bicicleta.,a2 01 8c 4a,semantic,21,4,29,80.95
+single,361,fr,J’ai oublié le vélo.,a2 01 8c 4a,semantic,24,4,32,83.33
+single,362,en,I forgot the rope.,a2 01 8c 35,semantic,18,4,26,77.78
+single,362,es,Olvidé la cuerda.,a2 01 8c 35,semantic,18,4,26,77.78
+single,362,fr,J’ai oublié la corde.,a2 01 8c 35,semantic,24,4,32,83.33
+single,363,en,I forgot dry clothes.,a2 01 8c 48,semantic,21,4,29,80.95
+single,363,es,Olvidé ropa seca.,a2 01 8c 48,semantic,18,4,26,77.78
+single,363,fr,J’ai oublié des vêtements secs.,a2 01 8c 48,semantic,35,4,43,88.57
+single,364,en,I forgot the gloves.,a2 01 8c 38,semantic,20,4,28,80.0
+single,364,es,Olvidé los guantes.,a2 01 8c 38,semantic,20,4,28,80.0
+single,364,fr,J’ai oublié les gants.,a2 01 8c 38,semantic,25,4,33,84.0
+single,365,en,I forgot a flashlight.,a2 01 8c 30,semantic,22,4,30,81.82
+single,365,es,Olvidé una linterna.,a2 01 8c 30,semantic,21,4,29,80.95
+single,365,fr,J’ai oublié une lampe de poche.,a2 01 8c 30,semantic,34,4,42,88.24
+single,366,en,I forgot the camera.,a2 01 8c 3e,semantic,20,4,28,80.0
+single,366,es,Olvidé la cámara.,a2 01 8c 3e,semantic,19,4,27,78.95
+single,366,fr,J’ai oublié l’appareil photo.,a2 01 8c 3e,semantic,34,4,40,88.24
+single,367,en,I forgot the radio.,a2 01 8c 2c,semantic,19,4,27,78.95
+single,367,es,Olvidé la radio.,a2 01 8c 2c,semantic,17,4,25,76.47
+single,367,fr,J’ai oublié la radio.,a2 01 8c 2c,semantic,24,4,32,83.33
+single,368,en,I forgot the boots.,a2 01 8c 37,semantic,19,4,27,78.95
+single,368,es,Olvidé las botas.,a2 01 8c 37,semantic,18,4,26,77.78
+single,368,fr,J’ai oublié les bottes.,a2 01 8c 37,semantic,26,4,34,84.62
+single,369,en,I forgot the passport.,a2 01 8c 3f,semantic,22,4,30,81.82
+single,369,es,Olvidé el pasaporte.,a2 01 8c 3f,semantic,21,4,29,80.95
+single,369,fr,J’ai oublié le passeport.,a2 01 8c 3f,semantic,28,4,36,85.71
+single,370,en,I forgot a jacket.,a2 01 8c 31,semantic,18,4,26,77.78
+single,370,es,Olvidé una chaqueta.,a2 01 8c 31,semantic,21,4,29,80.95
+single,370,fr,J’ai oublié une veste.,a2 01 8c 31,semantic,25,4,33,84.0
+single,371,en,I forgot the phone.,a2 01 8c 2d,semantic,19,4,27,78.95
+single,371,es,Olvidé el teléfono.,a2 01 8c 2d,semantic,21,4,29,80.95
+single,371,fr,J’ai oublié le téléphone.,a2 01 8c 2d,semantic,30,4,39,86.67
+single,372,en,I forgot the first aid kit.,a2 01 8c 36,semantic,27,4,35,85.19
+single,372,es,Olvidé el botiquín.,a2 01 8c 36,semantic,21,4,29,80.95
+single,372,fr,J’ai oublié la trousse de secours.,a2 01 8c 36,semantic,37,4,45,89.19
+single,373,en,I forgot a helmet.,a2 01 8c 42,semantic,18,4,26,77.78
+single,373,es,Olvidé un casco.,a2 01 8c 42,semantic,17,4,25,76.47
+single,373,fr,J’ai oublié un casque.,a2 01 8c 42,semantic,25,4,33,84.0
+single,374,en,I forgot a hat.,a2 01 8c 39,semantic,15,4,23,73.33
+single,374,es,Olvidé un sombrero.,a2 01 8c 39,semantic,20,4,28,80.0
+single,374,fr,J’ai oublié un chapeau.,a2 01 8c 39,semantic,26,4,34,84.62
+single,375,en,I forgot the solar panel.,a2 01 8c 4f,semantic,25,4,33,84.0
+single,375,es,Olvidé el panel solar.,a2 01 8c 4f,semantic,23,4,30,82.61
+single,375,fr,J’ai oublié le panneau solaire.,a2 01 8c 4f,semantic,34,4,42,88.24
+single,376,en,I forgot some coffee.,a2 01 8c 46,semantic,21,4,29,80.95
+single,376,es,Olvidé café.,a2 01 8c 46,semantic,14,4,22,71.43
+single,376,fr,J’ai oublié du café.,a2 01 8c 46,semantic,24,4,32,83.33
+single,377,en,I forgot lunch.,a2 01 8c 3b,semantic,15,4,23,73.33
+single,377,es,Olvidé el almuerzo.,a2 01 8c 3b,semantic,20,4,28,80.0
+single,377,fr,J’ai oublié le déjeuner.,a2 01 8c 3b,semantic,28,4,36,85.71
+single,378,en,I forgot the tickets.,a2 01 8c 3c,semantic,21,4,29,80.95
+single,378,es,Olvidé los boletos.,a2 01 8c 3c,semantic,20,4,28,80.0
+single,378,fr,J’ai oublié les billets.,a2 01 8c 3c,semantic,27,4,35,85.19
+single,379,en,I forgot the documents.,a2 01 8c 4c,semantic,23,4,31,82.61
+single,379,es,Olvidé los documentos.,a2 01 8c 4c,semantic,23,4,31,82.61
+single,379,fr,J’ai oublié les documents.,a2 01 8c 4c,semantic,29,4,37,86.21
+single,380,en,I forgot drinking water.,a2 01 8c 28,semantic,24,4,32,83.33
+single,380,es,Olvidé agua potable.,a2 01 8c 28,semantic,21,4,29,80.95
+single,380,fr,J’ai oublié de l’eau potable.,a2 01 8c 28,semantic,34,4,41,88.24
+single,381,en,I forgot a compass.,a2 01 8c 43,semantic,19,4,27,78.95
+single,381,es,Olvidé una brújula.,a2 01 8c 43,semantic,21,4,29,80.95
+single,381,fr,J’ai oublié une boussole.,a2 01 8c 43,semantic,28,4,36,85.71
+single,382,en,I forgot the wallet.,a2 01 8c 40,semantic,20,4,28,80.0
+single,382,es,Olvidé la cartera.,a2 01 8c 40,semantic,19,4,27,78.95
+single,382,fr,J’ai oublié le portefeuille.,a2 01 8c 40,semantic,31,4,39,87.1
+single,383,en,I forgot the map.,a2 01 8c 2b,semantic,17,4,25,76.47
+single,383,es,Olvidé el mapa.,a2 01 8c 2b,semantic,16,4,24,75.0
+single,383,fr,J’ai oublié la carte.,a2 01 8c 2b,semantic,24,4,32,83.33
+single,384,en,I forgot the suitcase.,a2 01 8c 49,semantic,22,4,30,81.82
+single,384,es,Olvidé la maleta.,a2 01 8c 49,semantic,18,4,26,77.78
+single,384,fr,J’ai oublié la valise.,a2 01 8c 49,semantic,25,4,33,84.0
+single,385,en,I forgot the book.,a2 01 8c 4b,semantic,18,4,26,77.78
+single,385,es,Olvidé el libro.,a2 01 8c 4b,semantic,17,4,25,76.47
+single,385,fr,J’ai oublié le livre.,a2 01 8c 4b,semantic,24,4,32,83.33
+single,386,en,I forgot some food.,a2 01 8c 29,semantic,19,4,25,78.95
+single,386,es,Olvidé algo de comida.,a2 01 8c 29,semantic,23,4,31,82.61
+single,386,fr,J’ai oublié de la nourriture.,a2 01 8c 29,semantic,32,4,40,87.5
+single,387,en,I forgot some ice.,a2 01 8c 44,semantic,18,4,26,77.78
+single,387,es,Olvidé hielo.,a2 01 8c 44,semantic,14,4,22,71.43
+single,387,fr,J’ai oublié des glaçons.,a2 01 8c 44,semantic,28,4,36,85.71
+single,388,en,I forgot the bag.,a2 01 8c 33,semantic,17,4,25,76.47
+single,388,es,Olvidé la bolsa.,a2 01 8c 33,semantic,17,4,25,76.47
+single,388,fr,J’ai oublié le sac.,a2 01 8c 33,semantic,22,4,30,81.82
+single,389,en,I forgot the bottle.,a2 01 8c 4d,semantic,20,4,28,80.0
+single,389,es,Olvidé la botella.,a2 01 8c 4d,semantic,19,4,27,78.95
+single,389,fr,J’ai oublié la bouteille.,a2 01 8c 4d,semantic,28,4,36,85.71
+single,390,en,I forgot the keys.,a2 01 8c 2a,semantic,18,4,26,77.78
+single,390,es,Olvidé las llaves.,a2 01 8c 2a,semantic,19,4,27,78.95
+single,390,fr,J’ai oublié les clés.,a2 01 8c 2a,semantic,25,4,33,84.0
+single,391,en,I will bring the cable before dinner.,a2 01 8d 3a 62,semantic,37,5,45,86.49
+single,391,es,Traeré el cable antes de la cena.,a2 01 8d 3a 62,semantic,34,5,42,85.29
+single,391,fr,J’apporterai le câble avant le dîner.,a2 01 8d 3a 62,semantic,41,5,46,87.8
+single,392,en,I will bring lunch this afternoon.,a2 01 8d 3b 5d,semantic,34,5,42,85.29
+single,392,es,Traeré el almuerzo esta tarde.,a2 01 8d 3b 5d,semantic,31,5,39,83.87
+single,392,fr,J’apporterai le déjeuner cet après-midi.,a2 01 8d 3b 5d,semantic,44,5,52,88.64
+single,393,en,I will bring the first aid kit tomorrow afternoon.,a2 01 8d 36 5f,semantic,50,5,57,90.0
+single,393,es,Traeré el botiquín mañana por la tarde.,a2 01 8d 36 5f,semantic,42,5,50,88.1
+single,393,fr,J’apporterai la trousse de secours demain après-midi.,a2 01 8d 36 5f,semantic,56,5,63,91.07
+single,394,en,I will bring the passport next week.,a2 01 8d 3f 60,semantic,36,5,44,86.11
+single,394,es,Traeré el pasaporte la próxima semana.,a2 01 8d 3f 60,semantic,40,5,48,87.5
+single,394,fr,J’apporterai le passeport la semaine prochaine.,a2 01 8d 3f 60,semantic,49,5,51,89.8
+single,395,en,I will bring the rope this weekend.,a2 01 8d 35 67,semantic,35,5,41,85.71
+single,395,es,Traeré la cuerda este fin de semana.,a2 01 8d 35 67,semantic,37,5,45,86.49
+single,395,fr,J’apporterai la corde ce week-end.,a2 01 8d 35 67,semantic,36,5,44,86.11
+single,396,en,I will bring the cable today.,a2 01 8d 3a 5a,semantic,29,5,37,82.76
+single,396,es,Traeré el cable hoy.,a2 01 8d 3a 5a,semantic,21,5,29,76.19
+single,396,fr,J’apporterai le câble aujourd’hui.,a2 01 8d 3a 5a,semantic,39,5,45,87.18
+single,397,en,I will bring the bicycle after lunch.,a2 01 8d 4a 61,semantic,37,5,45,86.49
+single,397,es,Traeré la bicicleta después del almuerzo.,a2 01 8d 4a 61,semantic,43,5,50,88.37
+single,397,fr,J’apporterai le vélo après le déjeuner.,a2 01 8d 4a 61,semantic,44,5,50,88.64
+single,398,en,I will bring the suitcase tomorrow afternoon.,a2 01 8d 49 5f,semantic,45,5,53,88.89
+single,398,es,Traeré la maleta mañana por la tarde.,a2 01 8d 49 5f,semantic,39,5,43,87.18
+single,398,fr,J’apporterai la valise demain après-midi.,a2 01 8d 49 5f,semantic,44,5,52,88.64
+single,399,en,I will bring a hat tonight.,a2 01 8d 39 5c,semantic,27,5,35,81.48
+single,399,es,Traeré un sombrero esta noche.,a2 01 8d 39 5c,semantic,31,5,39,83.87
+single,399,fr,J’apporterai un chapeau ce soir.,a2 01 8d 39 5c,semantic,34,5,42,85.29
+single,400,en,I will bring the map after lunch.,a2 01 8d 2b 61,semantic,33,5,41,84.85
+single,400,es,Traeré el mapa después del almuerzo.,a2 01 8d 2b 61,semantic,38,5,45,86.84
+single,400,fr,J’apporterai la carte après le déjeuner.,a2 01 8d 2b 61,semantic,44,5,51,88.64
+single,401,en,I will bring the charger tomorrow morning.,a2 01 8d 2e 5e,semantic,42,5,47,88.1
+single,401,es,Traeré el cargador mañana por la mañana.,a2 01 8d 2e 5e,semantic,43,5,44,88.37
+single,401,fr,J’apporterai le chargeur demain matin.,a2 01 8d 2e 5e,semantic,40,5,48,87.5
+single,402,en,I will bring some ice this weekend.,a2 01 8d 44 67,semantic,35,5,43,85.71
+single,402,es,Traeré hielo este fin de semana.,a2 01 8d 44 67,semantic,33,5,41,84.85
+single,402,fr,J’apporterai des glaçons ce week-end.,a2 01 8d 44 67,semantic,40,5,48,87.5
+single,403,en,I will bring the cable this weekend.,a2 01 8d 3a 67,semantic,36,5,42,86.11
+single,403,es,Traeré el cable este fin de semana.,a2 01 8d 3a 67,semantic,36,5,44,86.11
+single,403,fr,J’apporterai le câble ce week-end.,a2 01 8d 3a 67,semantic,37,5,43,86.49
+single,404,en,I will bring the map today.,a2 01 8d 2b 5a,semantic,27,5,35,81.48
+single,404,es,Traeré el mapa hoy.,a2 01 8d 2b 5a,semantic,20,5,28,75.0
+single,404,fr,J’apporterai la carte aujourd’hui.,a2 01 8d 2b 5a,semantic,38,5,44,86.84
+single,405,en,I will bring drinking water this afternoon.,a2 01 8d 28 5d,semantic,43,5,46,88.37
+single,405,es,Traeré agua potable esta tarde.,a2 01 8d 28 5d,semantic,32,5,40,84.38
+single,405,fr,J’apporterai de l’eau potable cet après-midi.,a2 01 8d 28 5d,semantic,50,5,57,90.0
+single,406,en,I will bring the camera at sunrise.,a2 01 8d 3e 65,semantic,35,5,43,85.71
+single,406,es,Traeré la cámara al amanecer.,a2 01 8d 3e 65,semantic,31,5,39,83.87
+single,406,fr,J’apporterai l’appareil photo au lever du soleil.,a2 01 8d 3e 65,semantic,53,5,56,90.57
+single,407,en,I will bring a flashlight this weekend.,a2 01 8d 30 67,semantic,39,5,47,87.18
+single,407,es,Traeré una linterna este fin de semana.,a2 01 8d 30 67,semantic,40,5,47,87.5
+single,407,fr,J’apporterai une lampe de poche ce week-end.,a2 01 8d 30 67,semantic,46,5,54,89.13
+single,408,en,I will bring a hat this weekend.,a2 01 8d 39 67,semantic,32,5,40,84.38
+single,408,es,Traeré un sombrero este fin de semana.,a2 01 8d 39 67,semantic,39,5,47,87.18
+single,408,fr,J’apporterai un chapeau ce week-end.,a2 01 8d 39 67,semantic,38,5,46,86.84
+single,409,en,I will bring the bag today.,a2 01 8d 33 5a,semantic,27,5,33,81.48
+single,409,es,Traeré la bolsa hoy.,a2 01 8d 33 5a,semantic,21,5,29,76.19
+single,409,fr,J’apporterai le sac aujourd’hui.,a2 01 8d 33 5a,semantic,36,5,43,86.11
+single,410,en,I will bring some coffee tonight.,a2 01 8d 46 5c,semantic,33,5,41,84.85
+single,410,es,Traeré café esta noche.,a2 01 8d 46 5c,semantic,25,5,32,80.0
+single,410,fr,J’apporterai du café ce soir.,a2 01 8d 46 5c,semantic,32,5,40,84.38
+single,411,en,I will bring the bottle at noon.,a2 01 8d 4d 63,semantic,32,5,40,84.38
+single,411,es,Traeré la botella al mediodía.,a2 01 8d 4d 63,semantic,32,5,39,84.38
+single,411,fr,J’apporterai la bouteille à midi.,a2 01 8d 4d 63,semantic,36,5,44,86.11
+single,412,en,I will bring some bread tonight.,a2 01 8d 45 5c,semantic,32,5,38,84.38
+single,412,es,Traeré pan esta noche.,a2 01 8d 45 5c,semantic,23,5,31,78.26
+single,412,fr,J’apporterai du pain ce soir.,a2 01 8d 45 5c,semantic,31,5,39,83.87
+single,413,en,I will bring the water filter tomorrow morning.,a2 01 8d 4e 5e,semantic,47,5,50,89.36
+single,413,es,Traeré el filtro de agua mañana por la mañana.,a2 01 8d 4e 5e,semantic,49,5,50,89.8
+single,413,fr,J’apporterai le filtre à eau demain matin.,a2 01 8d 4e 5e,semantic,45,5,53,88.89
+single,414,en,I will bring drinking water at noon.,a2 01 8d 28 63,semantic,36,5,40,86.11
+single,414,es,Traeré agua potable al mediodía.,a2 01 8d 28 63,semantic,34,5,42,85.29
+single,414,fr,J’apporterai de l’eau potable à midi.,a2 01 8d 28 63,semantic,42,5,49,88.1
+single,415,en,I will bring a spare battery at noon.,a2 01 8d 2f 63,semantic,37,5,45,86.49
+single,415,es,Traeré una batería de repuesto al mediodía.,a2 01 8d 2f 63,semantic,46,5,52,89.13
+single,415,fr,J’apporterai une batterie de rechange à midi.,a2 01 8d 2f 63,semantic,48,5,55,89.58
+single,416,en,I will bring the phone tonight.,a2 01 8d 2d 5c,semantic,31,5,39,83.87
+single,416,es,Traeré el teléfono esta noche.,a2 01 8d 2d 5c,semantic,32,5,40,84.38
+single,416,fr,J’apporterai le téléphone ce soir.,a2 01 8d 2d 5c,semantic,38,5,46,86.84
+single,417,en,I will bring a blanket tonight.,a2 01 8d 32 5c,semantic,31,5,39,83.87
+single,417,es,Traeré una manta esta noche.,a2 01 8d 32 5c,semantic,29,5,36,82.76
+single,417,fr,J’apporterai une couverture ce soir.,a2 01 8d 32 5c,semantic,38,5,45,86.84
+single,418,en,I will bring the bottle this afternoon.,a2 01 8d 4d 5d,semantic,39,5,45,87.18
+single,418,es,Traeré la botella esta tarde.,a2 01 8d 4d 5d,semantic,30,5,37,83.33
+single,418,fr,J’apporterai la bouteille cet après-midi.,a2 01 8d 4d 5d,semantic,44,5,52,88.64
+single,419,en,I will bring the keys next week.,a2 01 8d 2a 60,semantic,32,5,40,84.38
+single,419,es,Traeré las llaves la próxima semana.,a2 01 8d 2a 60,semantic,38,5,45,86.84
+single,419,fr,J’apporterai les clés la semaine prochaine.,a2 01 8d 2a 60,semantic,46,5,52,89.13
+single,420,en,I will bring an umbrella this afternoon.,a2 01 8d 41 5d,semantic,40,5,48,87.5
+single,420,es,Traeré un paraguas esta tarde.,a2 01 8d 41 5d,semantic,31,5,39,83.87
+single,420,fr,J’apporterai un parapluie cet après-midi.,a2 01 8d 41 5d,semantic,44,5,52,88.64
+single,421,en,Can you bring the solar panel at sunrise?,a2 01 8e 4f 65,semantic,41,5,49,87.8
+single,421,es,¿Puedes traer el panel solar al amanecer?,a2 01 8e 4f 65,semantic,42,5,47,88.1
+single,421,fr,Peux-tu apporter le panneau solaire au lever du soleil ?,a2 01 8e 4f 65,semantic,56,5,58,91.07
+single,422,en,Can you bring the bottle at midnight?,a2 01 8e 4d 64,semantic,37,5,45,86.49
+single,422,es,¿Puedes traer la botella a medianoche?,a2 01 8e 4d 64,semantic,39,5,46,87.18
+single,422,fr,Peux-tu apporter la bouteille à minuit ?,a2 01 8e 4d 64,semantic,41,5,49,87.8
+single,423,en,Can you bring a blanket tomorrow?,a2 01 8e 32 5b,semantic,33,5,41,84.85
+single,423,es,¿Puedes traer una manta mañana?,a2 01 8e 32 5b,semantic,33,5,39,84.85
+single,423,fr,Peux-tu apporter une couverture demain ?,a2 01 8e 32 5b,semantic,40,5,48,87.5
+single,424,en,Can you bring some bread tomorrow afternoon?,a2 01 8e 45 5f,semantic,44,5,50,88.64
+single,424,es,¿Puedes traer pan mañana por la tarde?,a2 01 8e 45 5f,semantic,40,5,48,87.5
+single,424,fr,Peux-tu apporter du pain demain après-midi ?,a2 01 8e 45 5f,semantic,45,5,51,88.89
+single,425,en,Can you bring a flashlight at midnight?,a2 01 8e 30 64,semantic,39,5,44,87.18
+single,425,es,¿Puedes traer una linterna a medianoche?,a2 01 8e 30 64,semantic,41,5,48,87.8
+single,425,fr,Peux-tu apporter une lampe de poche à minuit ?,a2 01 8e 30 64,semantic,47,5,55,89.36
+single,426,en,Can you bring the keys at sunset?,a2 01 8e 2a 66,semantic,33,5,41,84.85
+single,426,es,¿Puedes traer las llaves al atardecer?,a2 01 8e 2a 66,semantic,39,5,46,87.18
+single,426,fr,Peux-tu apporter les clés au coucher du soleil ?,a2 01 8e 2a 66,semantic,49,5,56,89.8
+single,427,en,Can you bring the tools today?,a2 01 8e 3d 5a,semantic,30,5,36,83.33
+single,427,es,¿Puedes traer las herramientas hoy?,a2 01 8e 3d 5a,semantic,36,5,42,86.11
+single,427,fr,Peux-tu apporter les outils aujourd’hui ?,a2 01 8e 3d 5a,semantic,43,5,51,88.37
+single,428,en,Can you bring the wallet this weekend?,a2 01 8e 40 67,semantic,38,5,44,86.84
+single,428,es,¿Puedes traer la cartera este fin de semana?,a2 01 8e 40 67,semantic,45,5,53,88.89
+single,428,fr,Peux-tu apporter le portefeuille ce week-end ?,a2 01 8e 40 67,semantic,46,5,49,89.13
+single,429,en,Can you bring the keys at midnight?,a2 01 8e 2a 64,semantic,35,5,43,85.71
+single,429,es,¿Puedes traer las llaves a medianoche?,a2 01 8e 2a 64,semantic,39,5,46,87.18
+single,429,fr,Peux-tu apporter les clés à minuit ?,a2 01 8e 2a 64,semantic,38,5,46,86.84
+single,430,en,Can you bring the wallet next week?,a2 01 8e 40 60,semantic,35,5,43,85.71
+single,430,es,¿Puedes traer la cartera la próxima semana?,a2 01 8e 40 60,semantic,45,5,51,88.89
+single,430,fr,Peux-tu apporter le portefeuille la semaine prochaine ?,a2 01 8e 40 60,semantic,55,5,54,90.91
+single,431,en,Can you bring the first aid kit tomorrow afternoon?,a2 01 8e 36 5f,semantic,51,5,58,90.2
+single,431,es,¿Puedes traer el botiquín mañana por la tarde?,a2 01 8e 36 5f,semantic,49,5,57,89.8
+single,431,fr,Peux-tu apporter la trousse de secours demain après-midi ?,a2 01 8e 36 5f,semantic,59,5,65,91.53
+single,432,en,Can you bring a hat today?,a2 01 8e 39 5a,semantic,26,5,34,80.77
+single,432,es,¿Puedes traer un sombrero hoy?,a2 01 8e 39 5a,semantic,31,5,39,83.87
+single,432,fr,Peux-tu apporter un chapeau aujourd’hui ?,a2 01 8e 39 5a,semantic,43,5,50,88.37
+single,433,en,Can you bring a spare battery today?,a2 01 8e 2f 5a,semantic,36,5,44,86.11
+single,433,es,¿Puedes traer una batería de repuesto hoy?,a2 01 8e 2f 5a,semantic,44,5,52,88.64
+single,433,fr,Peux-tu apporter une batterie de rechange aujourd’hui ?,a2 01 8e 2f 5a,semantic,57,5,64,91.23
+single,434,en,Can you bring the wallet tonight?,a2 01 8e 40 5c,semantic,33,5,41,84.85
+single,434,es,¿Puedes traer la cartera esta noche?,a2 01 8e 40 5c,semantic,37,5,45,86.49
+single,434,fr,Peux-tu apporter le portefeuille ce soir ?,a2 01 8e 40 5c,semantic,42,5,45,88.1
+single,435,en,Can you bring the water filter this afternoon?,a2 01 8e 4e 5d,semantic,46,5,50,89.13
+single,435,es,¿Puedes traer el filtro de agua esta tarde?,a2 01 8e 4e 5d,semantic,44,5,52,88.64
+single,435,fr,Peux-tu apporter le filtre à eau cet après-midi ?,a2 01 8e 4e 5d,semantic,51,5,58,90.2
+single,436,en,Can you bring a compass at sunrise?,a2 01 8e 43 65,semantic,35,5,43,85.71
+single,436,es,¿Puedes traer una brújula al amanecer?,a2 01 8e 43 65,semantic,40,5,48,87.5
+single,436,fr,Peux-tu apporter une boussole au lever du soleil ?,a2 01 8e 43 65,semantic,50,5,54,90.0
+single,437,en,Can you bring a blanket before dinner?,a2 01 8e 32 62,semantic,38,5,46,86.84
+single,437,es,¿Puedes traer una manta antes de la cena?,a2 01 8e 32 62,semantic,42,5,47,88.1
+single,437,fr,Peux-tu apporter une couverture avant le dîner ?,a2 01 8e 32 62,semantic,49,5,56,89.8
+single,438,en,Can you bring the gloves tonight?,a2 01 8e 38 5c,semantic,33,5,41,84.85
+single,438,es,¿Puedes traer los guantes esta noche?,a2 01 8e 38 5c,semantic,38,5,45,86.84
+single,438,fr,Peux-tu apporter les gants ce soir ?,a2 01 8e 38 5c,semantic,36,5,44,86.11
+single,439,en,Can you bring the bag tomorrow?,a2 01 8e 33 5b,semantic,31,5,37,83.87
+single,439,es,¿Puedes traer la bolsa mañana?,a2 01 8e 33 5b,semantic,32,5,40,84.38
+single,439,fr,Peux-tu apporter le sac demain ?,a2 01 8e 33 5b,semantic,32,5,40,84.38
+single,440,en,Can you bring the backpack tomorrow?,a2 01 8e 34 5b,semantic,36,5,42,86.11
+single,440,es,¿Puedes traer la mochila mañana?,a2 01 8e 34 5b,semantic,34,5,40,85.29
+single,440,fr,Peux-tu apporter le sac à dos demain ?,a2 01 8e 34 5b,semantic,39,5,47,87.18
+single,441,en,Can you bring some ice tonight?,a2 01 8e 44 5c,semantic,31,5,39,83.87
+single,441,es,¿Puedes traer hielo esta noche?,a2 01 8e 44 5c,semantic,32,5,40,84.38
+single,441,fr,Peux-tu apporter des glaçons ce soir ?,a2 01 8e 44 5c,semantic,39,5,47,87.18
+single,442,en,Can you bring some food at midnight?,a2 01 8e 29 64,semantic,36,5,44,86.11
+single,442,es,¿Puedes traer algo de comida a medianoche?,a2 01 8e 29 64,semantic,43,5,51,88.37
+single,442,fr,Peux-tu apporter de la nourriture à minuit ?,a2 01 8e 29 64,semantic,45,5,53,88.89
+single,443,en,Can you bring the backpack this afternoon?,a2 01 8e 34 5d,semantic,42,5,47,88.1
+single,443,es,¿Puedes traer la mochila esta tarde?,a2 01 8e 34 5d,semantic,37,5,44,86.49
+single,443,fr,Peux-tu apporter le sac à dos cet après-midi ?,a2 01 8e 34 5d,semantic,48,5,55,89.58
+single,444,en,Can you bring the camera at midnight?,a2 01 8e 3e 64,semantic,37,5,45,86.49
+single,444,es,¿Puedes traer la cámara a medianoche?,a2 01 8e 3e 64,semantic,39,5,47,87.18
+single,444,fr,Peux-tu apporter l’appareil photo à minuit ?,a2 01 8e 3e 64,semantic,47,5,54,89.36
+single,445,en,Can you bring some ice tomorrow?,a2 01 8e 44 5b,semantic,32,5,40,84.38
+single,445,es,¿Puedes traer hielo mañana?,a2 01 8e 44 5b,semantic,29,5,37,82.76
+single,445,fr,Peux-tu apporter des glaçons demain ?,a2 01 8e 44 5b,semantic,38,5,45,86.84
+single,446,en,Can you bring the gloves later?,a2 01 8e 38 68,semantic,31,5,39,83.87
+single,446,es,¿Puedes traer los guantes más tarde?,a2 01 8e 38 68,semantic,38,5,44,86.84
+single,446,fr,Peux-tu apporter les gants plus tard ?,a2 01 8e 38 68,semantic,38,5,46,86.84
+single,447,en,Can you bring the cable this afternoon?,a2 01 8e 3a 5d,semantic,39,5,45,87.18
+single,447,es,¿Puedes traer el cable esta tarde?,a2 01 8e 3a 5d,semantic,35,5,43,85.71
+single,447,fr,Peux-tu apporter le câble cet après-midi ?,a2 01 8e 3a 5d,semantic,44,5,49,88.64
+single,448,en,Can you bring a blanket this weekend?,a2 01 8e 32 67,semantic,37,5,45,86.49
+single,448,es,¿Puedes traer una manta este fin de semana?,a2 01 8e 32 67,semantic,44,5,51,88.64
+single,448,fr,Peux-tu apporter une couverture ce week-end ?,a2 01 8e 32 67,semantic,45,5,51,88.89
+single,449,en,Can you bring a spare battery tomorrow afternoon?,a2 01 8e 2f 5f,semantic,49,5,55,89.8
+single,449,es,¿Puedes traer una batería de repuesto mañana por la tarde?,a2 01 8e 2f 5f,semantic,61,5,67,91.8
+single,449,fr,Peux-tu apporter une batterie de rechange demain après-midi ?,a2 01 8e 2f 5f,semantic,62,5,65,91.94
+single,450,en,Can you bring a helmet tomorrow?,a2 01 8e 42 5b,semantic,32,5,40,84.38
+single,450,es,¿Puedes traer un casco mañana?,a2 01 8e 42 5b,semantic,32,5,40,84.38
+single,450,fr,Peux-tu apporter un casque demain ?,a2 01 8e 42 5b,semantic,35,5,43,85.71
+single,451,en,I will call you in 29 minutes.,a2 01 8f 1d,semantic,30,4,36,86.67
+single,451,es,Te llamaré dentro de 29 minutos.,a2 01 8f 1d,semantic,33,4,40,87.88
+single,451,fr,Je t’appellerai dans 29 minutes.,a2 01 8f 1d,semantic,34,4,42,88.24
+single,452,en,I will call you in 3 minutes.,a2 01 8f 03,semantic,29,4,35,86.21
+single,452,es,Te llamaré dentro de 3 minutos.,a2 01 8f 03,semantic,32,4,39,87.5
+single,452,fr,Je t’appellerai dans 3 minutes.,a2 01 8f 03,semantic,33,4,41,87.88
+single,453,en,I will call you in 31 minutes.,a2 01 8f 1f,semantic,30,4,36,86.67
+single,453,es,Te llamaré dentro de 31 minutos.,a2 01 8f 1f,semantic,33,4,40,87.88
+single,453,fr,Je t’appellerai dans 31 minutes.,a2 01 8f 1f,semantic,34,4,42,88.24
+single,454,en,I will call you in 17 minutes.,a2 01 8f 11,semantic,30,4,36,86.67
+single,454,es,Te llamaré dentro de 17 minutos.,a2 01 8f 11,semantic,33,4,40,87.88
+single,454,fr,Je t’appellerai dans 17 minutes.,a2 01 8f 11,semantic,34,4,42,88.24
+single,455,en,I will call you in 9 minutes.,a2 01 8f 09,semantic,29,4,35,86.21
+single,455,es,Te llamaré dentro de 9 minutos.,a2 01 8f 09,semantic,32,4,39,87.5
+single,455,fr,Je t’appellerai dans 9 minutes.,a2 01 8f 09,semantic,33,4,41,87.88
+single,456,en,I will call you in 8 minutes.,a2 01 8f 08,semantic,29,4,35,86.21
+single,456,es,Te llamaré dentro de 8 minutos.,a2 01 8f 08,semantic,32,4,39,87.5
+single,456,fr,Je t’appellerai dans 8 minutes.,a2 01 8f 08,semantic,33,4,41,87.88
+single,457,en,I will call you in 16 minutes.,a2 01 8f 10,semantic,30,4,36,86.67
+single,457,es,Te llamaré dentro de 16 minutos.,a2 01 8f 10,semantic,33,4,40,87.88
+single,457,fr,Je t’appellerai dans 16 minutes.,a2 01 8f 10,semantic,34,4,42,88.24
+single,458,en,I will call you in 13 minutes.,a2 01 8f 0d,semantic,30,4,36,86.67
+single,458,es,Te llamaré dentro de 13 minutos.,a2 01 8f 0d,semantic,33,4,40,87.88
+single,458,fr,Je t’appellerai dans 13 minutes.,a2 01 8f 0d,semantic,34,4,42,88.24
+single,459,en,I will call you in 11 minutes.,a2 01 8f 0b,semantic,30,4,36,86.67
+single,459,es,Te llamaré dentro de 11 minutos.,a2 01 8f 0b,semantic,33,4,40,87.88
+single,459,fr,Je t’appellerai dans 11 minutes.,a2 01 8f 0b,semantic,34,4,42,88.24
+single,460,en,I will call you in 27 minutes.,a2 01 8f 1b,semantic,30,4,36,86.67
+single,460,es,Te llamaré dentro de 27 minutos.,a2 01 8f 1b,semantic,33,4,40,87.88
+single,460,fr,Je t’appellerai dans 27 minutes.,a2 01 8f 1b,semantic,34,4,42,88.24
+single,461,en,I will call you in 22 minutes.,a2 01 8f 16,semantic,30,4,36,86.67
+single,461,es,Te llamaré dentro de 22 minutos.,a2 01 8f 16,semantic,33,4,40,87.88
+single,461,fr,Je t’appellerai dans 22 minutes.,a2 01 8f 16,semantic,34,4,42,88.24
+single,462,en,I will call you in 2 minutes.,a2 01 8f 02,semantic,29,4,35,86.21
+single,462,es,Te llamaré dentro de 2 minutos.,a2 01 8f 02,semantic,32,4,39,87.5
+single,462,fr,Je t’appellerai dans 2 minutes.,a2 01 8f 02,semantic,33,4,41,87.88
+single,463,en,I will call you in 26 minutes.,a2 01 8f 1a,semantic,30,4,36,86.67
+single,463,es,Te llamaré dentro de 26 minutos.,a2 01 8f 1a,semantic,33,4,40,87.88
+single,463,fr,Je t’appellerai dans 26 minutes.,a2 01 8f 1a,semantic,34,4,42,88.24
+single,464,en,I will call you in 14 minutes.,a2 01 8f 0e,semantic,30,4,36,86.67
+single,464,es,Te llamaré dentro de 14 minutos.,a2 01 8f 0e,semantic,33,4,40,87.88
+single,464,fr,Je t’appellerai dans 14 minutes.,a2 01 8f 0e,semantic,34,4,42,88.24
+single,465,en,I will call you in 12 minutes.,a2 01 8f 0c,semantic,30,4,36,86.67
+single,465,es,Te llamaré dentro de 12 minutos.,a2 01 8f 0c,semantic,33,4,40,87.88
+single,465,fr,Je t’appellerai dans 12 minutes.,a2 01 8f 0c,semantic,34,4,42,88.24
+single,466,en,I will call you in 6 minutes.,a2 01 8f 06,semantic,29,4,35,86.21
+single,466,es,Te llamaré dentro de 6 minutos.,a2 01 8f 06,semantic,32,4,39,87.5
+single,466,fr,Je t’appellerai dans 6 minutes.,a2 01 8f 06,semantic,33,4,41,87.88
+single,467,en,I will call you in 15 minutes.,a2 01 8f 0f,semantic,30,4,36,86.67
+single,467,es,Te llamaré dentro de 15 minutos.,a2 01 8f 0f,semantic,33,4,40,87.88
+single,467,fr,Je t’appellerai dans 15 minutes.,a2 01 8f 0f,semantic,34,4,42,88.24
+single,468,en,I will call you in 30 minutes.,a2 01 8f 1e,semantic,30,4,36,86.67
+single,468,es,Te llamaré dentro de 30 minutos.,a2 01 8f 1e,semantic,33,4,40,87.88
+single,468,fr,Je t’appellerai dans 30 minutes.,a2 01 8f 1e,semantic,34,4,42,88.24
+single,469,en,I will call you in 25 minutes.,a2 01 8f 19,semantic,30,4,36,86.67
+single,469,es,Te llamaré dentro de 25 minutos.,a2 01 8f 19,semantic,33,4,40,87.88
+single,469,fr,Je t’appellerai dans 25 minutes.,a2 01 8f 19,semantic,34,4,42,88.24
+single,470,en,I will call you in 7 minutes.,a2 01 8f 07,semantic,29,4,35,86.21
+single,470,es,Te llamaré dentro de 7 minutos.,a2 01 8f 07,semantic,32,4,39,87.5
+single,470,fr,Je t’appellerai dans 7 minutes.,a2 01 8f 07,semantic,33,4,41,87.88
+single,471,en,I will call you in 10 minutes.,a2 01 8f 0a,semantic,30,4,36,86.67
+single,471,es,Te llamaré dentro de 10 minutos.,a2 01 8f 0a,semantic,33,4,40,87.88
+single,471,fr,Je t’appellerai dans 10 minutes.,a2 01 8f 0a,semantic,34,4,42,88.24
+single,472,en,I will call you in 19 minutes.,a2 01 8f 13,semantic,30,4,36,86.67
+single,472,es,Te llamaré dentro de 19 minutos.,a2 01 8f 13,semantic,33,4,40,87.88
+single,472,fr,Je t’appellerai dans 19 minutes.,a2 01 8f 13,semantic,34,4,42,88.24
+single,473,en,I will call you in 28 minutes.,a2 01 8f 1c,semantic,30,4,36,86.67
+single,473,es,Te llamaré dentro de 28 minutos.,a2 01 8f 1c,semantic,33,4,40,87.88
+single,473,fr,Je t’appellerai dans 28 minutes.,a2 01 8f 1c,semantic,34,4,42,88.24
+single,474,en,I will call you in 20 minutes.,a2 01 8f 14,semantic,30,4,36,86.67
+single,474,es,Te llamaré dentro de 20 minutos.,a2 01 8f 14,semantic,33,4,40,87.88
+single,474,fr,Je t’appellerai dans 20 minutes.,a2 01 8f 14,semantic,34,4,42,88.24
+single,475,en,I will call you in 23 minutes.,a2 01 8f 17,semantic,30,4,36,86.67
+single,475,es,Te llamaré dentro de 23 minutos.,a2 01 8f 17,semantic,33,4,40,87.88
+single,475,fr,Je t’appellerai dans 23 minutes.,a2 01 8f 17,semantic,34,4,42,88.24
+single,476,en,I will call you in 4 minutes.,a2 01 8f 04,semantic,29,4,35,86.21
+single,476,es,Te llamaré dentro de 4 minutos.,a2 01 8f 04,semantic,32,4,39,87.5
+single,476,fr,Je t’appellerai dans 4 minutes.,a2 01 8f 04,semantic,33,4,41,87.88
+single,477,en,I will call you in 18 minutes.,a2 01 8f 12,semantic,30,4,36,86.67
+single,477,es,Te llamaré dentro de 18 minutos.,a2 01 8f 12,semantic,33,4,40,87.88
+single,477,fr,Je t’appellerai dans 18 minutes.,a2 01 8f 12,semantic,34,4,42,88.24
+single,478,en,I will call you in 24 minutes.,a2 01 8f 18,semantic,30,4,36,86.67
+single,478,es,Te llamaré dentro de 24 minutos.,a2 01 8f 18,semantic,33,4,40,87.88
+single,478,fr,Je t’appellerai dans 24 minutes.,a2 01 8f 18,semantic,34,4,42,88.24
+single,479,en,I will call you in 5 minutes.,a2 01 8f 05,semantic,29,4,35,86.21
+single,479,es,Te llamaré dentro de 5 minutos.,a2 01 8f 05,semantic,32,4,39,87.5
+single,479,fr,Je t’appellerai dans 5 minutes.,a2 01 8f 05,semantic,33,4,41,87.88
+single,480,en,I will call you in 21 minutes.,a2 01 8f 15,semantic,30,4,36,86.67
+single,480,es,Te llamaré dentro de 21 minutos.,a2 01 8f 15,semantic,33,4,40,87.88
+single,480,fr,Je t’appellerai dans 21 minutes.,a2 01 8f 15,semantic,34,4,42,88.24
+single,481,en,I will be 5 minutes late.,a2 01 90 05,semantic,25,4,33,84.0
+single,481,es,Llegaré con 5 minutos de retraso.,a2 01 90 05,semantic,34,4,42,88.24
+single,481,fr,J’aurai 5 minutes de retard.,a2 01 90 05,semantic,30,4,38,86.67
+single,482,en,I will be 21 minutes late.,a2 01 90 15,semantic,26,4,34,84.62
+single,482,es,Llegaré con 21 minutos de retraso.,a2 01 90 15,semantic,35,4,43,88.57
+single,482,fr,J’aurai 21 minutes de retard.,a2 01 90 15,semantic,31,4,39,87.1
+single,483,en,I will be 15 minutes late.,a2 01 90 0f,semantic,26,4,34,84.62
+single,483,es,Llegaré con 15 minutos de retraso.,a2 01 90 0f,semantic,35,4,43,88.57
+single,483,fr,J’aurai 15 minutes de retard.,a2 01 90 0f,semantic,31,4,39,87.1
+single,484,en,I will be 13 minutes late.,a2 01 90 0d,semantic,26,4,34,84.62
+single,484,es,Llegaré con 13 minutos de retraso.,a2 01 90 0d,semantic,35,4,43,88.57
+single,484,fr,J’aurai 13 minutes de retard.,a2 01 90 0d,semantic,31,4,39,87.1
+single,485,en,I will be 25 minutes late.,a2 01 90 19,semantic,26,4,34,84.62
+single,485,es,Llegaré con 25 minutos de retraso.,a2 01 90 19,semantic,35,4,43,88.57
+single,485,fr,J’aurai 25 minutes de retard.,a2 01 90 19,semantic,31,4,39,87.1
+single,486,en,I will be 12 minutes late.,a2 01 90 0c,semantic,26,4,34,84.62
+single,486,es,Llegaré con 12 minutos de retraso.,a2 01 90 0c,semantic,35,4,43,88.57
+single,486,fr,J’aurai 12 minutes de retard.,a2 01 90 0c,semantic,31,4,39,87.1
+single,487,en,I will be 29 minutes late.,a2 01 90 1d,semantic,26,4,34,84.62
+single,487,es,Llegaré con 29 minutos de retraso.,a2 01 90 1d,semantic,35,4,43,88.57
+single,487,fr,J’aurai 29 minutes de retard.,a2 01 90 1d,semantic,31,4,39,87.1
+single,488,en,I will be 30 minutes late.,a2 01 90 1e,semantic,26,4,34,84.62
+single,488,es,Llegaré con 30 minutos de retraso.,a2 01 90 1e,semantic,35,4,43,88.57
+single,488,fr,J’aurai 30 minutes de retard.,a2 01 90 1e,semantic,31,4,39,87.1
+single,489,en,I will be 18 minutes late.,a2 01 90 12,semantic,26,4,34,84.62
+single,489,es,Llegaré con 18 minutos de retraso.,a2 01 90 12,semantic,35,4,43,88.57
+single,489,fr,J’aurai 18 minutes de retard.,a2 01 90 12,semantic,31,4,39,87.1
+single,490,en,I will be 31 minutes late.,a2 01 90 1f,semantic,26,4,34,84.62
+single,490,es,Llegaré con 31 minutos de retraso.,a2 01 90 1f,semantic,35,4,43,88.57
+single,490,fr,J’aurai 31 minutes de retard.,a2 01 90 1f,semantic,31,4,39,87.1
+single,491,en,I will be 14 minutes late.,a2 01 90 0e,semantic,26,4,34,84.62
+single,491,es,Llegaré con 14 minutos de retraso.,a2 01 90 0e,semantic,35,4,43,88.57
+single,491,fr,J’aurai 14 minutes de retard.,a2 01 90 0e,semantic,31,4,39,87.1
+single,492,en,I will be 20 minutes late.,a2 01 90 14,semantic,26,4,34,84.62
+single,492,es,Llegaré con 20 minutos de retraso.,a2 01 90 14,semantic,35,4,43,88.57
+single,492,fr,J’aurai 20 minutes de retard.,a2 01 90 14,semantic,31,4,39,87.1
+single,493,en,I will be 8 minutes late.,a2 01 90 08,semantic,25,4,33,84.0
+single,493,es,Llegaré con 8 minutos de retraso.,a2 01 90 08,semantic,34,4,42,88.24
+single,493,fr,J’aurai 8 minutes de retard.,a2 01 90 08,semantic,30,4,38,86.67
+single,494,en,I will be 10 minutes late.,a2 01 90 0a,semantic,26,4,34,84.62
+single,494,es,Llegaré con 10 minutos de retraso.,a2 01 90 0a,semantic,35,4,43,88.57
+single,494,fr,J’aurai 10 minutes de retard.,a2 01 90 0a,semantic,31,4,39,87.1
+single,495,en,I will be 3 minutes late.,a2 01 90 03,semantic,25,4,33,84.0
+single,495,es,Llegaré con 3 minutos de retraso.,a2 01 90 03,semantic,34,4,42,88.24
+single,495,fr,J’aurai 3 minutes de retard.,a2 01 90 03,semantic,30,4,38,86.67
+single,496,en,I will be 28 minutes late.,a2 01 90 1c,semantic,26,4,34,84.62
+single,496,es,Llegaré con 28 minutos de retraso.,a2 01 90 1c,semantic,35,4,43,88.57
+single,496,fr,J’aurai 28 minutes de retard.,a2 01 90 1c,semantic,31,4,39,87.1
+single,497,en,I will be 19 minutes late.,a2 01 90 13,semantic,26,4,34,84.62
+single,497,es,Llegaré con 19 minutos de retraso.,a2 01 90 13,semantic,35,4,43,88.57
+single,497,fr,J’aurai 19 minutes de retard.,a2 01 90 13,semantic,31,4,39,87.1
+single,498,en,I will be 2 minutes late.,a2 01 90 02,semantic,25,4,33,84.0
+single,498,es,Llegaré con 2 minutos de retraso.,a2 01 90 02,semantic,34,4,42,88.24
+single,498,fr,J’aurai 2 minutes de retard.,a2 01 90 02,semantic,30,4,38,86.67
+single,499,en,I will be 23 minutes late.,a2 01 90 17,semantic,26,4,34,84.62
+single,499,es,Llegaré con 23 minutos de retraso.,a2 01 90 17,semantic,35,4,43,88.57
+single,499,fr,J’aurai 23 minutes de retard.,a2 01 90 17,semantic,31,4,39,87.1
+single,500,en,I will be 16 minutes late.,a2 01 90 10,semantic,26,4,34,84.62
+single,500,es,Llegaré con 16 minutos de retraso.,a2 01 90 10,semantic,35,4,43,88.57
+single,500,fr,J’aurai 16 minutes de retard.,a2 01 90 10,semantic,31,4,39,87.1
+single,501,en,I will be 22 minutes late.,a2 01 90 16,semantic,26,4,34,84.62
+single,501,es,Llegaré con 22 minutos de retraso.,a2 01 90 16,semantic,35,4,43,88.57
+single,501,fr,J’aurai 22 minutes de retard.,a2 01 90 16,semantic,31,4,39,87.1
+single,502,en,I will be 7 minutes late.,a2 01 90 07,semantic,25,4,33,84.0
+single,502,es,Llegaré con 7 minutos de retraso.,a2 01 90 07,semantic,34,4,42,88.24
+single,502,fr,J’aurai 7 minutes de retard.,a2 01 90 07,semantic,30,4,38,86.67
+single,503,en,I will be 27 minutes late.,a2 01 90 1b,semantic,26,4,34,84.62
+single,503,es,Llegaré con 27 minutos de retraso.,a2 01 90 1b,semantic,35,4,43,88.57
+single,503,fr,J’aurai 27 minutes de retard.,a2 01 90 1b,semantic,31,4,39,87.1
+single,504,en,I will be 24 minutes late.,a2 01 90 18,semantic,26,4,34,84.62
+single,504,es,Llegaré con 24 minutos de retraso.,a2 01 90 18,semantic,35,4,43,88.57
+single,504,fr,J’aurai 24 minutes de retard.,a2 01 90 18,semantic,31,4,39,87.1
+single,505,en,I will be 26 minutes late.,a2 01 90 1a,semantic,26,4,34,84.62
+single,505,es,Llegaré con 26 minutos de retraso.,a2 01 90 1a,semantic,35,4,43,88.57
+single,505,fr,J’aurai 26 minutes de retard.,a2 01 90 1a,semantic,31,4,39,87.1
+single,506,en,I will be 4 minutes late.,a2 01 90 04,semantic,25,4,33,84.0
+single,506,es,Llegaré con 4 minutos de retraso.,a2 01 90 04,semantic,34,4,42,88.24
+single,506,fr,J’aurai 4 minutes de retard.,a2 01 90 04,semantic,30,4,38,86.67
+single,507,en,I will be 6 minutes late.,a2 01 90 06,semantic,25,4,33,84.0
+single,507,es,Llegaré con 6 minutos de retraso.,a2 01 90 06,semantic,34,4,42,88.24
+single,507,fr,J’aurai 6 minutes de retard.,a2 01 90 06,semantic,30,4,38,86.67
+single,508,en,I will be 11 minutes late.,a2 01 90 0b,semantic,26,4,34,84.62
+single,508,es,Llegaré con 11 minutos de retraso.,a2 01 90 0b,semantic,35,4,43,88.57
+single,508,fr,J’aurai 11 minutes de retard.,a2 01 90 0b,semantic,31,4,39,87.1
+single,509,en,I will be 9 minutes late.,a2 01 90 09,semantic,25,4,33,84.0
+single,509,es,Llegaré con 9 minutos de retraso.,a2 01 90 09,semantic,34,4,42,88.24
+single,509,fr,J’aurai 9 minutes de retard.,a2 01 90 09,semantic,30,4,38,86.67
+single,510,en,I will be 17 minutes late.,a2 01 90 11,semantic,26,4,34,84.62
+single,510,es,Llegaré con 17 minutos de retraso.,a2 01 90 11,semantic,35,4,43,88.57
+single,510,fr,J’aurai 17 minutes de retard.,a2 01 90 11,semantic,31,4,39,87.1
+single,511,en,I need 18 liters of drinking water.,a2 01 91 12,semantic,35,4,42,88.57
+single,511,es,Necesito 18 litros de agua potable.,a2 01 91 12,semantic,35,4,43,88.57
+single,511,fr,Il me faut 18 litres d’eau potable.,a2 01 91 12,semantic,37,4,45,89.19
+single,512,en,I need 11 liters of drinking water.,a2 01 91 0b,semantic,35,4,42,88.57
+single,512,es,Necesito 11 litros de agua potable.,a2 01 91 0b,semantic,35,4,43,88.57
+single,512,fr,Il me faut 11 litres d’eau potable.,a2 01 91 0b,semantic,37,4,45,89.19
+single,513,en,I need 23 liters of drinking water.,a2 01 91 17,semantic,35,4,42,88.57
+single,513,es,Necesito 23 litros de agua potable.,a2 01 91 17,semantic,35,4,43,88.57
+single,513,fr,Il me faut 23 litres d’eau potable.,a2 01 91 17,semantic,37,4,45,89.19
+single,514,en,I need 15 liters of drinking water.,a2 01 91 0f,semantic,35,4,42,88.57
+single,514,es,Necesito 15 litros de agua potable.,a2 01 91 0f,semantic,35,4,43,88.57
+single,514,fr,Il me faut 15 litres d’eau potable.,a2 01 91 0f,semantic,37,4,45,89.19
+single,515,en,I need 12 liters of drinking water.,a2 01 91 0c,semantic,35,4,42,88.57
+single,515,es,Necesito 12 litros de agua potable.,a2 01 91 0c,semantic,35,4,43,88.57
+single,515,fr,Il me faut 12 litres d’eau potable.,a2 01 91 0c,semantic,37,4,45,89.19
+single,516,en,I need 14 liters of drinking water.,a2 01 91 0e,semantic,35,4,42,88.57
+single,516,es,Necesito 14 litros de agua potable.,a2 01 91 0e,semantic,35,4,43,88.57
+single,516,fr,Il me faut 14 litres d’eau potable.,a2 01 91 0e,semantic,37,4,45,89.19
+single,517,en,I need 24 liters of drinking water.,a2 01 91 18,semantic,35,4,42,88.57
+single,517,es,Necesito 24 litros de agua potable.,a2 01 91 18,semantic,35,4,43,88.57
+single,517,fr,Il me faut 24 litres d’eau potable.,a2 01 91 18,semantic,37,4,45,89.19
+single,518,en,I need 30 liters of drinking water.,a2 01 91 1e,semantic,35,4,42,88.57
+single,518,es,Necesito 30 litros de agua potable.,a2 01 91 1e,semantic,35,4,43,88.57
+single,518,fr,Il me faut 30 litres d’eau potable.,a2 01 91 1e,semantic,37,4,45,89.19
+single,519,en,I need 19 liters of drinking water.,a2 01 91 13,semantic,35,4,42,88.57
+single,519,es,Necesito 19 litros de agua potable.,a2 01 91 13,semantic,35,4,43,88.57
+single,519,fr,Il me faut 19 litres d’eau potable.,a2 01 91 13,semantic,37,4,45,89.19
+single,520,en,I need 6 liters of drinking water.,a2 01 91 06,semantic,34,4,41,88.24
+single,520,es,Necesito 6 litros de agua potable.,a2 01 91 06,semantic,34,4,42,88.24
+single,520,fr,Il me faut 6 litres d’eau potable.,a2 01 91 06,semantic,36,4,44,88.89
+single,521,en,I need 8 liters of drinking water.,a2 01 91 08,semantic,34,4,41,88.24
+single,521,es,Necesito 8 litros de agua potable.,a2 01 91 08,semantic,34,4,42,88.24
+single,521,fr,Il me faut 8 litres d’eau potable.,a2 01 91 08,semantic,36,4,44,88.89
+single,522,en,I need 28 liters of drinking water.,a2 01 91 1c,semantic,35,4,42,88.57
+single,522,es,Necesito 28 litros de agua potable.,a2 01 91 1c,semantic,35,4,43,88.57
+single,522,fr,Il me faut 28 litres d’eau potable.,a2 01 91 1c,semantic,37,4,45,89.19
+single,523,en,I need 26 liters of drinking water.,a2 01 91 1a,semantic,35,4,42,88.57
+single,523,es,Necesito 26 litros de agua potable.,a2 01 91 1a,semantic,35,4,43,88.57
+single,523,fr,Il me faut 26 litres d’eau potable.,a2 01 91 1a,semantic,37,4,45,89.19
+single,524,en,I need 7 liters of drinking water.,a2 01 91 07,semantic,34,4,41,88.24
+single,524,es,Necesito 7 litros de agua potable.,a2 01 91 07,semantic,34,4,42,88.24
+single,524,fr,Il me faut 7 litres d’eau potable.,a2 01 91 07,semantic,36,4,44,88.89
+single,525,en,I need 25 liters of drinking water.,a2 01 91 19,semantic,35,4,42,88.57
+single,525,es,Necesito 25 litros de agua potable.,a2 01 91 19,semantic,35,4,43,88.57
+single,525,fr,Il me faut 25 litres d’eau potable.,a2 01 91 19,semantic,37,4,45,89.19
+single,526,en,I need 21 liters of drinking water.,a2 01 91 15,semantic,35,4,42,88.57
+single,526,es,Necesito 21 litros de agua potable.,a2 01 91 15,semantic,35,4,43,88.57
+single,526,fr,Il me faut 21 litres d’eau potable.,a2 01 91 15,semantic,37,4,45,89.19
+single,527,en,I need 10 liters of drinking water.,a2 01 91 0a,semantic,35,4,42,88.57
+single,527,es,Necesito 10 litros de agua potable.,a2 01 91 0a,semantic,35,4,43,88.57
+single,527,fr,Il me faut 10 litres d’eau potable.,a2 01 91 0a,semantic,37,4,45,89.19
+single,528,en,I need 2 liters of drinking water.,a2 01 91 02,semantic,34,4,41,88.24
+single,528,es,Necesito 2 litros de agua potable.,a2 01 91 02,semantic,34,4,42,88.24
+single,528,fr,Il me faut 2 litres d’eau potable.,a2 01 91 02,semantic,36,4,44,88.89
+single,529,en,I need 22 liters of drinking water.,a2 01 91 16,semantic,35,4,42,88.57
+single,529,es,Necesito 22 litros de agua potable.,a2 01 91 16,semantic,35,4,43,88.57
+single,529,fr,Il me faut 22 litres d’eau potable.,a2 01 91 16,semantic,37,4,45,89.19
+single,530,en,I need 13 liters of drinking water.,a2 01 91 0d,semantic,35,4,42,88.57
+single,530,es,Necesito 13 litros de agua potable.,a2 01 91 0d,semantic,35,4,43,88.57
+single,530,fr,Il me faut 13 litres d’eau potable.,a2 01 91 0d,semantic,37,4,45,89.19
+single,531,en,I need 5 liters of drinking water.,a2 01 91 05,semantic,34,4,41,88.24
+single,531,es,Necesito 5 litros de agua potable.,a2 01 91 05,semantic,34,4,42,88.24
+single,531,fr,Il me faut 5 litres d’eau potable.,a2 01 91 05,semantic,36,4,44,88.89
+single,532,en,I need 16 liters of drinking water.,a2 01 91 10,semantic,35,4,42,88.57
+single,532,es,Necesito 16 litros de agua potable.,a2 01 91 10,semantic,35,4,43,88.57
+single,532,fr,Il me faut 16 litres d’eau potable.,a2 01 91 10,semantic,37,4,45,89.19
+single,533,en,I need 31 liters of drinking water.,a2 01 91 1f,semantic,35,4,42,88.57
+single,533,es,Necesito 31 litros de agua potable.,a2 01 91 1f,semantic,35,4,43,88.57
+single,533,fr,Il me faut 31 litres d’eau potable.,a2 01 91 1f,semantic,37,4,45,89.19
+single,534,en,I need 17 liters of drinking water.,a2 01 91 11,semantic,35,4,42,88.57
+single,534,es,Necesito 17 litros de agua potable.,a2 01 91 11,semantic,35,4,43,88.57
+single,534,fr,Il me faut 17 litres d’eau potable.,a2 01 91 11,semantic,37,4,45,89.19
+single,535,en,I need 20 liters of drinking water.,a2 01 91 14,semantic,35,4,42,88.57
+single,535,es,Necesito 20 litros de agua potable.,a2 01 91 14,semantic,35,4,43,88.57
+single,535,fr,Il me faut 20 litres d’eau potable.,a2 01 91 14,semantic,37,4,45,89.19
+single,536,en,I need 9 liters of drinking water.,a2 01 91 09,semantic,34,4,41,88.24
+single,536,es,Necesito 9 litros de agua potable.,a2 01 91 09,semantic,34,4,42,88.24
+single,536,fr,Il me faut 9 litres d’eau potable.,a2 01 91 09,semantic,36,4,44,88.89
+single,537,en,I need 3 liters of drinking water.,a2 01 91 03,semantic,34,4,41,88.24
+single,537,es,Necesito 3 litros de agua potable.,a2 01 91 03,semantic,34,4,42,88.24
+single,537,fr,Il me faut 3 litres d’eau potable.,a2 01 91 03,semantic,36,4,44,88.89
+single,538,en,I need 4 liters of drinking water.,a2 01 91 04,semantic,34,4,41,88.24
+single,538,es,Necesito 4 litros de agua potable.,a2 01 91 04,semantic,34,4,42,88.24
+single,538,fr,Il me faut 4 litres d’eau potable.,a2 01 91 04,semantic,36,4,44,88.89
+single,539,en,I need 27 liters of drinking water.,a2 01 91 1b,semantic,35,4,42,88.57
+single,539,es,Necesito 27 litros de agua potable.,a2 01 91 1b,semantic,35,4,43,88.57
+single,539,fr,Il me faut 27 litres d’eau potable.,a2 01 91 1b,semantic,37,4,45,89.19
+single,540,en,I need 29 liters of drinking water.,a2 01 91 1d,semantic,35,4,42,88.57
+single,540,es,Necesito 29 litros de agua potable.,a2 01 91 1d,semantic,35,4,43,88.57
+single,540,fr,Il me faut 29 litres d’eau potable.,a2 01 91 1d,semantic,37,4,45,89.19
+single,541,en,I will stay at the summit for 16 minutes.,a2 01 92 17 10,semantic,41,5,49,87.8
+single,541,es,Me quedaré en la cima durante 16 minutos.,a2 01 92 17 10,semantic,42,5,50,88.1
+single,541,fr,Je resterai au sommet pendant 16 minutes.,a2 01 92 17 10,semantic,41,5,49,87.8
+single,542,en,I will stay at the park for 28 minutes.,a2 01 92 03 1c,semantic,39,5,47,87.18
+single,542,es,Me quedaré en el parque durante 28 minutos.,a2 01 92 03 1c,semantic,44,5,51,88.64
+single,542,fr,Je resterai au parc pendant 28 minutes.,a2 01 92 03 1c,semantic,39,5,47,87.18
+single,543,en,I will stay at the school for 22 minutes.,a2 01 92 0a 16,semantic,41,5,49,87.8
+single,543,es,Me quedaré en la escuela durante 22 minutos.,a2 01 92 0a 16,semantic,45,5,52,88.89
+single,543,fr,Je resterai à l’école pendant 22 minutes.,a2 01 92 0a 16,semantic,45,5,53,88.89
+single,544,en,I will stay at the airport for 19 minutes.,a2 01 92 12 13,semantic,42,5,50,88.1
+single,544,es,Me quedaré en el aeropuerto durante 19 minutos.,a2 01 92 12 13,semantic,48,5,56,89.58
+single,544,fr,Je resterai à l’aéroport pendant 19 minutes.,a2 01 92 12 13,semantic,48,5,56,89.58
+single,545,en,I will stay at the summit for 21 minutes.,a2 01 92 17 15,semantic,41,5,49,87.8
+single,545,es,Me quedaré en la cima durante 21 minutos.,a2 01 92 17 15,semantic,42,5,50,88.1
+single,545,fr,Je resterai au sommet pendant 21 minutes.,a2 01 92 17 15,semantic,41,5,49,87.8
+single,546,en,I will stay at the café for 20 minutes.,a2 01 92 16 14,semantic,40,5,48,87.5
+single,546,es,Me quedaré en la cafetería durante 20 minutos.,a2 01 92 16 14,semantic,48,5,56,89.58
+single,546,fr,Je resterai au café pendant 20 minutes.,a2 01 92 16 14,semantic,40,5,48,87.5
+single,547,en,I will stay at the café for 6 minutes.,a2 01 92 16 06,semantic,39,5,47,87.18
+single,547,es,Me quedaré en la cafetería durante 6 minutos.,a2 01 92 16 06,semantic,47,5,55,89.36
+single,547,fr,Je resterai au café pendant 6 minutes.,a2 01 92 16 06,semantic,39,5,47,87.18
+single,548,en,I will stay at the entrance for 15 minutes.,a2 01 92 0c 0f,semantic,43,5,51,88.37
+single,548,es,Me quedaré en la entrada durante 15 minutos.,a2 01 92 0c 0f,semantic,45,5,52,88.89
+single,548,fr,Je resterai à l’entrée pendant 15 minutes.,a2 01 92 0c 0f,semantic,46,5,54,89.13
+single,549,en,I will stay at the train station for 7 minutes.,a2 01 92 04 07,semantic,47,5,53,89.36
+single,549,es,Me quedaré en la estación de tren durante 7 minutos.,a2 01 92 04 07,semantic,54,5,61,90.74
+single,549,fr,Je resterai à la gare pendant 7 minutes.,a2 01 92 04 07,semantic,41,5,49,87.8
+single,550,en,I will stay at the bus stop for 30 minutes.,a2 01 92 1c 1e,semantic,43,5,49,88.37
+single,550,es,Me quedaré en la parada de autobús durante 30 minutos.,a2 01 92 1c 1e,semantic,56,5,63,91.07
+single,550,fr,Je resterai à l’arrêt de bus pendant 30 minutes.,a2 01 92 1c 1e,semantic,52,5,60,90.38
+single,551,en,I will stay at the beach for 21 minutes.,a2 01 92 1a 15,semantic,40,5,48,87.5
+single,551,es,Me quedaré en la playa durante 21 minutos.,a2 01 92 1a 15,semantic,43,5,51,88.37
+single,551,fr,Je resterai à la plage pendant 21 minutes.,a2 01 92 1a 15,semantic,43,5,51,88.37
+single,552,en,I will stay at the office for 2 minutes.,a2 01 92 09 02,semantic,40,5,48,87.5
+single,552,es,Me quedaré en la oficina durante 2 minutos.,a2 01 92 09 02,semantic,44,5,52,88.64
+single,552,fr,Je resterai au bureau pendant 2 minutes.,a2 01 92 09 02,semantic,40,5,46,87.5
+single,553,en,I will stay at the summit for 30 minutes.,a2 01 92 17 1e,semantic,41,5,49,87.8
+single,553,es,Me quedaré en la cima durante 30 minutos.,a2 01 92 17 1e,semantic,42,5,50,88.1
+single,553,fr,Je resterai au sommet pendant 30 minutes.,a2 01 92 17 1e,semantic,41,5,49,87.8
+single,554,en,I will stay at the hotel for 19 minutes.,a2 01 92 0b 13,semantic,40,5,48,87.5
+single,554,es,Me quedaré en el hotel durante 19 minutos.,a2 01 92 0b 13,semantic,43,5,50,88.37
+single,554,fr,Je resterai à l’hôtel pendant 19 minutes.,a2 01 92 0b 13,semantic,45,5,53,88.89
+single,555,en,I will stay by the lake for 22 minutes.,a2 01 92 08 16,semantic,39,5,47,87.18
+single,555,es,Me quedaré junto al lago durante 22 minutos.,a2 01 92 08 16,semantic,45,5,53,88.89
+single,555,fr,Je resterai au bord du lac pendant 22 minutes.,a2 01 92 08 16,semantic,46,5,54,89.13
+single,556,en,I will stay at the bus stop for 17 minutes.,a2 01 92 1c 11,semantic,43,5,49,88.37
+single,556,es,Me quedaré en la parada de autobús durante 17 minutos.,a2 01 92 1c 11,semantic,56,5,63,91.07
+single,556,fr,Je resterai à l’arrêt de bus pendant 17 minutes.,a2 01 92 1c 11,semantic,52,5,60,90.38
+single,557,en,I will stay at the car for 25 minutes.,a2 01 92 07 19,semantic,38,5,46,86.84
+single,557,es,Me quedaré junto al coche durante 25 minutos.,a2 01 92 07 19,semantic,46,5,54,89.13
+single,557,fr,Je resterai près de la voiture pendant 25 minutes.,a2 01 92 07 19,semantic,51,5,59,90.2
+single,558,en,I will stay at the campsite for 2 minutes.,a2 01 92 06 02,semantic,42,5,50,88.1
+single,558,es,Me quedaré en el campamento durante 2 minutos.,a2 01 92 06 02,semantic,47,5,55,89.36
+single,558,fr,Je resterai au campement pendant 2 minutes.,a2 01 92 06 02,semantic,43,5,49,88.37
+single,559,en,I will stay at the trailhead for 27 minutes.,a2 01 92 01 1b,semantic,44,5,52,88.64
+single,559,es,Me quedaré en el inicio del sendero durante 27 minutos.,a2 01 92 01 1b,semantic,56,5,61,91.07
+single,559,fr,Je resterai au départ du sentier pendant 27 minutes.,a2 01 92 01 1b,semantic,53,5,61,90.57
+single,560,en,I will stay at the bridge for 19 minutes.,a2 01 92 02 13,semantic,41,5,49,87.8
+single,560,es,Me quedaré en el puente durante 19 minutos.,a2 01 92 02 13,semantic,44,5,50,88.64
+single,560,fr,Je resterai au pont pendant 19 minutes.,a2 01 92 02 13,semantic,39,5,45,87.18
+single,561,en,I will stay at the office for 12 minutes.,a2 01 92 09 0c,semantic,41,5,49,87.8
+single,561,es,Me quedaré en la oficina durante 12 minutos.,a2 01 92 09 0c,semantic,45,5,53,88.89
+single,561,fr,Je resterai au bureau pendant 12 minutes.,a2 01 92 09 0c,semantic,41,5,47,87.8
+single,562,en,I will stay at the hospital for 8 minutes.,a2 01 92 11 08,semantic,42,5,50,88.1
+single,562,es,Me quedaré en el hospital durante 8 minutos.,a2 01 92 11 08,semantic,45,5,53,88.89
+single,562,fr,Je resterai à l’hôpital pendant 8 minutes.,a2 01 92 11 08,semantic,46,5,54,89.13
+single,563,en,I will stay at the store for 27 minutes.,a2 01 92 15 1b,semantic,40,5,46,87.5
+single,563,es,Me quedaré en la tienda durante 27 minutos.,a2 01 92 15 1b,semantic,44,5,52,88.64
+single,563,fr,Je resterai au magasin pendant 27 minutes.,a2 01 92 15 1b,semantic,42,5,50,88.1
+single,564,en,I will stay by the tent for 2 minutes.,a2 01 92 1e 02,semantic,38,5,46,86.84
+single,564,es,Me quedaré junto a la tienda de campaña durante 2 minutos.,a2 01 92 1e 02,semantic,60,5,67,91.67
+single,564,fr,Je resterai près de la tente pendant 2 minutes.,a2 01 92 1e 02,semantic,48,5,56,89.58
+single,565,en,I will stay at the corner for 8 minutes.,a2 01 92 1b 08,semantic,40,5,48,87.5
+single,565,es,Me quedaré en la esquina durante 8 minutos.,a2 01 92 1b 08,semantic,44,5,52,88.64
+single,565,fr,Je resterai au coin de la rue pendant 8 minutes.,a2 01 92 1b 08,semantic,48,5,56,89.58
+single,566,en,I will stay at the park for 16 minutes.,a2 01 92 03 10,semantic,39,5,47,87.18
+single,566,es,Me quedaré en el parque durante 16 minutos.,a2 01 92 03 10,semantic,44,5,51,88.64
+single,566,fr,Je resterai au parc pendant 16 minutes.,a2 01 92 03 10,semantic,39,5,47,87.18
+single,567,en,I will stay by the river for 18 minutes.,a2 01 92 10 12,semantic,40,5,48,87.5
+single,567,es,Me quedaré junto al río durante 18 minutos.,a2 01 92 10 12,semantic,45,5,53,88.89
+single,567,fr,Je resterai près de la rivière pendant 18 minutes.,a2 01 92 10 12,semantic,52,5,60,90.38
+single,568,en,I will stay in the parking lot for 6 minutes.,a2 01 92 0f 06,semantic,45,5,53,88.89
+single,568,es,Me quedaré en el estacionamiento durante 6 minutos.,a2 01 92 0f 06,semantic,52,5,60,90.38
+single,568,fr,Je resterai au parking pendant 6 minutes.,a2 01 92 0f 06,semantic,41,5,49,87.8
+single,569,en,I will stay at the café for 16 minutes.,a2 01 92 16 10,semantic,40,5,48,87.5
+single,569,es,Me quedaré en la cafetería durante 16 minutos.,a2 01 92 16 10,semantic,48,5,56,89.58
+single,569,fr,Je resterai au café pendant 16 minutes.,a2 01 92 16 10,semantic,40,5,48,87.5
+single,570,en,I will stay at the library for 21 minutes.,a2 01 92 14 15,semantic,42,5,50,88.1
+single,570,es,Me quedaré en la biblioteca durante 21 minutos.,a2 01 92 14 15,semantic,48,5,56,89.58
+single,570,fr,Je resterai à la bibliothèque pendant 21 minutes.,a2 01 92 14 15,semantic,51,5,59,90.2
+single,571,en,I will leave in 8 minutes.,a2 01 93 08,semantic,26,4,34,84.62
+single,571,es,Saldré dentro de 8 minutos.,a2 01 93 08,semantic,28,4,35,85.71
+single,571,fr,Je partirai dans 8 minutes.,a2 01 93 08,semantic,27,4,35,85.19
+single,572,en,I will leave in 24 minutes.,a2 01 93 18,semantic,27,4,35,85.19
+single,572,es,Saldré dentro de 24 minutos.,a2 01 93 18,semantic,29,4,36,86.21
+single,572,fr,Je partirai dans 24 minutes.,a2 01 93 18,semantic,28,4,36,85.71
+single,573,en,I will leave in 30 minutes.,a2 01 93 1e,semantic,27,4,35,85.19
+single,573,es,Saldré dentro de 30 minutos.,a2 01 93 1e,semantic,29,4,36,86.21
+single,573,fr,Je partirai dans 30 minutes.,a2 01 93 1e,semantic,28,4,36,85.71
+single,574,en,I will leave in 14 minutes.,a2 01 93 0e,semantic,27,4,35,85.19
+single,574,es,Saldré dentro de 14 minutos.,a2 01 93 0e,semantic,29,4,36,86.21
+single,574,fr,Je partirai dans 14 minutes.,a2 01 93 0e,semantic,28,4,36,85.71
+single,575,en,I will leave in 17 minutes.,a2 01 93 11,semantic,27,4,35,85.19
+single,575,es,Saldré dentro de 17 minutos.,a2 01 93 11,semantic,29,4,36,86.21
+single,575,fr,Je partirai dans 17 minutes.,a2 01 93 11,semantic,28,4,36,85.71
+single,576,en,I will leave in 28 minutes.,a2 01 93 1c,semantic,27,4,35,85.19
+single,576,es,Saldré dentro de 28 minutos.,a2 01 93 1c,semantic,29,4,36,86.21
+single,576,fr,Je partirai dans 28 minutes.,a2 01 93 1c,semantic,28,4,36,85.71
+single,577,en,I will leave in 9 minutes.,a2 01 93 09,semantic,26,4,34,84.62
+single,577,es,Saldré dentro de 9 minutos.,a2 01 93 09,semantic,28,4,35,85.71
+single,577,fr,Je partirai dans 9 minutes.,a2 01 93 09,semantic,27,4,35,85.19
+single,578,en,I will leave in 6 minutes.,a2 01 93 06,semantic,26,4,34,84.62
+single,578,es,Saldré dentro de 6 minutos.,a2 01 93 06,semantic,28,4,35,85.71
+single,578,fr,Je partirai dans 6 minutes.,a2 01 93 06,semantic,27,4,35,85.19
+single,579,en,I will leave in 22 minutes.,a2 01 93 16,semantic,27,4,35,85.19
+single,579,es,Saldré dentro de 22 minutos.,a2 01 93 16,semantic,29,4,36,86.21
+single,579,fr,Je partirai dans 22 minutes.,a2 01 93 16,semantic,28,4,36,85.71
+single,580,en,I will leave in 2 minutes.,a2 01 93 02,semantic,26,4,34,84.62
+single,580,es,Saldré dentro de 2 minutos.,a2 01 93 02,semantic,28,4,35,85.71
+single,580,fr,Je partirai dans 2 minutes.,a2 01 93 02,semantic,27,4,35,85.19
+single,581,en,I will leave in 5 minutes.,a2 01 93 05,semantic,26,4,34,84.62
+single,581,es,Saldré dentro de 5 minutos.,a2 01 93 05,semantic,28,4,35,85.71
+single,581,fr,Je partirai dans 5 minutes.,a2 01 93 05,semantic,27,4,35,85.19
+single,582,en,I will leave in 15 minutes.,a2 01 93 0f,semantic,27,4,35,85.19
+single,582,es,Saldré dentro de 15 minutos.,a2 01 93 0f,semantic,29,4,36,86.21
+single,582,fr,Je partirai dans 15 minutes.,a2 01 93 0f,semantic,28,4,36,85.71
+single,583,en,I will leave in 25 minutes.,a2 01 93 19,semantic,27,4,35,85.19
+single,583,es,Saldré dentro de 25 minutos.,a2 01 93 19,semantic,29,4,36,86.21
+single,583,fr,Je partirai dans 25 minutes.,a2 01 93 19,semantic,28,4,36,85.71
+single,584,en,I will leave in 7 minutes.,a2 01 93 07,semantic,26,4,34,84.62
+single,584,es,Saldré dentro de 7 minutos.,a2 01 93 07,semantic,28,4,35,85.71
+single,584,fr,Je partirai dans 7 minutes.,a2 01 93 07,semantic,27,4,35,85.19
+single,585,en,I will leave in 16 minutes.,a2 01 93 10,semantic,27,4,35,85.19
+single,585,es,Saldré dentro de 16 minutos.,a2 01 93 10,semantic,29,4,36,86.21
+single,585,fr,Je partirai dans 16 minutes.,a2 01 93 10,semantic,28,4,36,85.71
+single,586,en,I will leave in 23 minutes.,a2 01 93 17,semantic,27,4,35,85.19
+single,586,es,Saldré dentro de 23 minutos.,a2 01 93 17,semantic,29,4,36,86.21
+single,586,fr,Je partirai dans 23 minutes.,a2 01 93 17,semantic,28,4,36,85.71
+single,587,en,I will leave in 10 minutes.,a2 01 93 0a,semantic,27,4,35,85.19
+single,587,es,Saldré dentro de 10 minutos.,a2 01 93 0a,semantic,29,4,36,86.21
+single,587,fr,Je partirai dans 10 minutes.,a2 01 93 0a,semantic,28,4,36,85.71
+single,588,en,I will leave in 21 minutes.,a2 01 93 15,semantic,27,4,35,85.19
+single,588,es,Saldré dentro de 21 minutos.,a2 01 93 15,semantic,29,4,36,86.21
+single,588,fr,Je partirai dans 21 minutes.,a2 01 93 15,semantic,28,4,36,85.71
+single,589,en,I will leave in 3 minutes.,a2 01 93 03,semantic,26,4,34,84.62
+single,589,es,Saldré dentro de 3 minutos.,a2 01 93 03,semantic,28,4,35,85.71
+single,589,fr,Je partirai dans 3 minutes.,a2 01 93 03,semantic,27,4,35,85.19
+single,590,en,I will leave in 19 minutes.,a2 01 93 13,semantic,27,4,35,85.19
+single,590,es,Saldré dentro de 19 minutos.,a2 01 93 13,semantic,29,4,36,86.21
+single,590,fr,Je partirai dans 19 minutes.,a2 01 93 13,semantic,28,4,36,85.71
+single,591,en,I will leave in 4 minutes.,a2 01 93 04,semantic,26,4,34,84.62
+single,591,es,Saldré dentro de 4 minutos.,a2 01 93 04,semantic,28,4,35,85.71
+single,591,fr,Je partirai dans 4 minutes.,a2 01 93 04,semantic,27,4,35,85.19
+single,592,en,I will leave in 12 minutes.,a2 01 93 0c,semantic,27,4,35,85.19
+single,592,es,Saldré dentro de 12 minutos.,a2 01 93 0c,semantic,29,4,36,86.21
+single,592,fr,Je partirai dans 12 minutes.,a2 01 93 0c,semantic,28,4,36,85.71
+single,593,en,I will leave in 18 minutes.,a2 01 93 12,semantic,27,4,35,85.19
+single,593,es,Saldré dentro de 18 minutos.,a2 01 93 12,semantic,29,4,36,86.21
+single,593,fr,Je partirai dans 18 minutes.,a2 01 93 12,semantic,28,4,36,85.71
+single,594,en,I will leave in 31 minutes.,a2 01 93 1f,semantic,27,4,35,85.19
+single,594,es,Saldré dentro de 31 minutos.,a2 01 93 1f,semantic,29,4,36,86.21
+single,594,fr,Je partirai dans 31 minutes.,a2 01 93 1f,semantic,28,4,36,85.71
+single,595,en,I will leave in 26 minutes.,a2 01 93 1a,semantic,27,4,35,85.19
+single,595,es,Saldré dentro de 26 minutos.,a2 01 93 1a,semantic,29,4,36,86.21
+single,595,fr,Je partirai dans 26 minutes.,a2 01 93 1a,semantic,28,4,36,85.71
+single,596,en,I will leave in 29 minutes.,a2 01 93 1d,semantic,27,4,35,85.19
+single,596,es,Saldré dentro de 29 minutos.,a2 01 93 1d,semantic,29,4,36,86.21
+single,596,fr,Je partirai dans 29 minutes.,a2 01 93 1d,semantic,28,4,36,85.71
+single,597,en,I will leave in 20 minutes.,a2 01 93 14,semantic,27,4,35,85.19
+single,597,es,Saldré dentro de 20 minutos.,a2 01 93 14,semantic,29,4,36,86.21
+single,597,fr,Je partirai dans 20 minutes.,a2 01 93 14,semantic,28,4,36,85.71
+single,598,en,I will leave in 11 minutes.,a2 01 93 0b,semantic,27,4,35,85.19
+single,598,es,Saldré dentro de 11 minutos.,a2 01 93 0b,semantic,29,4,36,86.21
+single,598,fr,Je partirai dans 11 minutes.,a2 01 93 0b,semantic,28,4,36,85.71
+single,599,en,I will leave in 13 minutes.,a2 01 93 0d,semantic,27,4,35,85.19
+single,599,es,Saldré dentro de 13 minutos.,a2 01 93 0d,semantic,29,4,36,86.21
+single,599,fr,Je partirai dans 13 minutes.,a2 01 93 0d,semantic,28,4,36,85.71
+single,600,en,I will leave in 27 minutes.,a2 01 93 1b,semantic,27,4,35,85.19
+single,600,es,Saldré dentro de 27 minutos.,a2 01 93 1b,semantic,29,4,36,86.21
+single,600,fr,Je partirai dans 27 minutes.,a2 01 93 1b,semantic,28,4,36,85.71
+pair,1,en,I will meet you at the café in 26 minutes. Please bring some milk.,a2 02 80 16 1a 88 47,semantic,67,7,74,89.55
+pair,1,es,"Nos encontraremos en la cafetería dentro de 26 minutos. Por favor, trae leche.",a2 02 80 16 1a 88 47,semantic,79,7,80,91.14
+pair,1,fr,"Je te retrouverai au café dans 26 minutes. Apporte du lait, s’il te plaît.",a2 02 80 16 1a 88 47,semantic,78,7,84,91.03
+pair,2,en,I will meet you at the train station in 26 minutes. Please bring the rope.,a2 02 80 04 1a 88 35,semantic,74,7,76,90.54
+pair,2,es,"Nos encontraremos en la estación de tren dentro de 26 minutos. Por favor, trae la cuerda.",a2 02 80 04 1a 88 35,semantic,90,7,85,92.22
+pair,2,fr,"Je te retrouverai à la gare dans 26 minutes. Apporte la corde, s’il te plaît.",a2 02 80 04 1a 88 35,semantic,81,7,86,91.36
+pair,3,en,I will meet you at the trailhead in 27 minutes. Please bring the bicycle.,a2 02 80 01 1b 88 4a,semantic,73,7,76,90.41
+pair,3,es,"Nos encontraremos en el inicio del sendero dentro de 27 minutos. Por favor, trae la bicicleta.",a2 02 80 01 1b 88 4a,semantic,94,7,86,92.55
+pair,3,fr,"Je te retrouverai au départ du sentier dans 27 minutes. Apporte le vélo, s’il te plaît.",a2 02 80 01 1b 88 4a,semantic,92,7,96,92.39
+pair,4,en,I will meet you at the beach in 11 minutes. Please bring a flashlight.,a2 02 80 1a 0b 88 30,semantic,70,7,72,90.0
+pair,4,es,"Nos encontraremos en la playa dentro de 11 minutos. Por favor, trae una linterna.",a2 02 80 1a 0b 88 30,semantic,81,7,78,91.36
+pair,4,fr,"Je te retrouverai à la plage dans 11 minutes. Apporte une lampe de poche, s’il te plaît.",a2 02 80 1a 0b 88 30,semantic,92,7,95,92.39
+pair,5,en,I will meet you at the school in 13 minutes. Please bring some coffee.,a2 02 80 0a 0d 88 46,semantic,70,7,72,90.0
+pair,5,es,"Nos encontraremos en la escuela dentro de 13 minutos. Por favor, trae café.",a2 02 80 0a 0d 88 46,semantic,76,7,76,90.79
+pair,5,fr,"Je te retrouverai à l’école dans 13 minutes. Apporte du café, s’il te plaît.",a2 02 80 0a 0d 88 46,semantic,84,7,89,91.67
+pair,6,en,I will meet you at the office in 12 minutes. Please bring the boots.,a2 02 80 09 0c 88 37,semantic,68,7,71,89.71
+pair,6,es,"Nos encontraremos en la oficina dentro de 12 minutos. Por favor, trae las botas.",a2 02 80 09 0c 88 37,semantic,80,7,76,91.25
+pair,6,fr,"Je te retrouverai au bureau dans 12 minutes. Apporte les bottes, s’il te plaît.",a2 02 80 09 0c 88 37,semantic,82,7,85,91.46
+pair,7,en,I will meet you by the lake in 20 minutes. Please bring the book.,a2 02 80 08 14 88 4b,semantic,65,7,70,89.23
+pair,7,es,"Nos encontraremos junto al lago dentro de 20 minutos. Por favor, trae el libro.",a2 02 80 08 14 88 4b,semantic,79,7,77,91.14
+pair,7,fr,"Je te retrouverai au bord du lac dans 20 minutes. Apporte le livre, s’il te plaît.",a2 02 80 08 14 88 4b,semantic,85,7,89,91.76
+pair,8,en,I will meet you at the cabin in 24 minutes. Please bring a helmet.,a2 02 80 05 18 88 42,semantic,66,7,70,89.39
+pair,8,es,"Nos encontraremos en la cabaña dentro de 24 minutos. Por favor, trae un casco.",a2 02 80 05 18 88 42,semantic,79,7,79,91.14
+pair,8,fr,"Je te retrouverai au chalet dans 24 minutes. Apporte un casque, s’il te plaît.",a2 02 80 05 18 88 42,semantic,81,7,86,91.36
+pair,9,en,I will meet you at the beach in 6 minutes. Please bring the backpack.,a2 02 80 1a 06 88 34,semantic,69,7,70,89.86
+pair,9,es,"Nos encontraremos en la playa dentro de 6 minutos. Por favor, trae la mochila.",a2 02 80 1a 06 88 34,semantic,78,7,77,91.03
+pair,9,fr,"Je te retrouverai à la plage dans 6 minutes. Apporte le sac à dos, s’il te plaît.",a2 02 80 1a 06 88 34,semantic,86,7,89,91.86
+pair,10,en,I will meet you at the train station in 16 minutes. Please bring the map.,a2 02 80 04 10 88 2b,semantic,73,7,75,90.41
+pair,10,es,"Nos encontraremos en la estación de tren dentro de 16 minutos. Por favor, trae el mapa.",a2 02 80 04 10 88 2b,semantic,88,7,85,92.05
+pair,10,fr,"Je te retrouverai à la gare dans 16 minutes. Apporte la carte, s’il te plaît.",a2 02 80 04 10 88 2b,semantic,81,7,84,91.36
+pair,11,en,I will meet you at the shelter in 4 minutes. Please bring the suitcase.,a2 02 80 18 04 88 49,semantic,71,7,72,90.14
+pair,11,es,"Nos encontraremos en el refugio dentro de 4 minutos. Por favor, trae la maleta.",a2 02 80 18 04 88 49,semantic,79,7,76,91.14
+pair,11,fr,"Je te retrouverai au refuge dans 4 minutes. Apporte la valise, s’il te plaît.",a2 02 80 18 04 88 49,semantic,80,7,84,91.25
+pair,12,en,I will meet you at the beach in 10 minutes. Please bring the tools.,a2 02 80 1a 0a 88 3d,semantic,67,7,70,89.55
+pair,12,es,"Nos encontraremos en la playa dentro de 10 minutos. Por favor, trae las herramientas.",a2 02 80 1a 0a 88 3d,semantic,85,7,80,91.76
+pair,12,fr,"Je te retrouverai à la plage dans 10 minutes. Apporte les outils, s’il te plaît.",a2 02 80 1a 0a 88 3d,semantic,84,7,89,91.67
+pair,13,en,I will meet you at the museum in 20 minutes. Please bring the water filter.,a2 02 80 13 14 88 4e,semantic,75,7,75,90.67
+pair,13,es,"Nos encontraremos en el museo dentro de 20 minutos. Por favor, trae el filtro de agua.",a2 02 80 13 14 88 4e,semantic,86,7,79,91.86
+pair,13,fr,"Je te retrouverai au musée dans 20 minutes. Apporte le filtre à eau, s’il te plaît.",a2 02 80 13 14 88 4e,semantic,88,7,93,92.05
+pair,14,en,I will meet you at the park in 31 minutes. Please bring the bag.,a2 02 80 03 1f 88 33,semantic,64,7,69,89.06
+pair,14,es,"Nos encontraremos en el parque dentro de 31 minutos. Por favor, trae la bolsa.",a2 02 80 03 1f 88 33,semantic,78,7,76,91.03
+pair,14,fr,"Je te retrouverai au parc dans 31 minutes. Apporte le sac, s’il te plaît.",a2 02 80 03 1f 88 33,semantic,76,7,81,90.79
+pair,15,en,I will meet you at the store in 6 minutes. Please bring a compass.,a2 02 80 15 06 88 43,semantic,66,7,69,89.39
+pair,15,es,"Nos encontraremos en la tienda dentro de 6 minutos. Por favor, trae una brújula.",a2 02 80 15 06 88 43,semantic,81,7,81,91.36
+pair,15,fr,"Je te retrouverai au magasin dans 6 minutes. Apporte une boussole, s’il te plaît.",a2 02 80 15 06 88 43,semantic,84,7,89,91.67
+pair,16,en,I will meet you in the parking lot in 14 minutes. Please bring an umbrella.,a2 02 80 0f 0e 88 41,semantic,75,7,75,90.67
+pair,16,es,"Nos encontraremos en el estacionamiento dentro de 14 minutos. Por favor, trae un paraguas.",a2 02 80 0f 0e 88 41,semantic,90,7,82,92.22
+pair,16,fr,"Je te retrouverai au parking dans 14 minutes. Apporte un parapluie, s’il te plaît.",a2 02 80 0f 0e 88 41,semantic,85,7,88,91.76
+pair,17,en,I will meet you at the bridge in 4 minutes. Please bring the first aid kit.,a2 02 80 02 04 88 36,semantic,75,7,74,90.67
+pair,17,es,"Nos encontraremos en el puente dentro de 4 minutos. Por favor, trae el botiquín.",a2 02 80 02 04 88 36,semantic,81,7,80,91.36
+pair,17,fr,"Je te retrouverai au pont dans 4 minutes. Apporte la trousse de secours, s’il te plaît.",a2 02 80 02 04 88 36,semantic,90,7,90,92.22
+pair,18,en,I will meet you at the bridge in 2 minutes. Please bring some food.,a2 02 80 02 02 88 29,semantic,67,7,71,89.55
+pair,18,es,"Nos encontraremos en el puente dentro de 2 minutos. Por favor, trae algo de comida.",a2 02 80 02 02 88 29,semantic,83,7,78,91.57
+pair,18,fr,"Je te retrouverai au pont dans 2 minutes. Apporte de la nourriture, s’il te plaît.",a2 02 80 02 02 88 29,semantic,85,7,88,91.76
+pair,19,en,I will meet you at the train station in 7 minutes. Please bring some ice.,a2 02 80 04 07 88 44,semantic,73,7,73,90.41
+pair,19,es,"Nos encontraremos en la estación de tren dentro de 7 minutos. Por favor, trae hielo.",a2 02 80 04 07 88 44,semantic,85,7,82,91.76
+pair,19,fr,"Je te retrouverai à la gare dans 7 minutes. Apporte des glaçons, s’il te plaît.",a2 02 80 04 07 88 44,semantic,84,7,89,91.67
+pair,20,en,I will meet you by the lake in 15 minutes. Please bring the tickets.,a2 02 80 08 0f 88 3c,semantic,68,7,72,89.71
+pair,20,es,"Nos encontraremos junto al lago dentro de 15 minutos. Por favor, trae los boletos.",a2 02 80 08 0f 88 3c,semantic,82,7,78,91.46
+pair,20,fr,"Je te retrouverai au bord du lac dans 15 minutes. Apporte les billets, s’il te plaît.",a2 02 80 08 0f 88 3c,semantic,88,7,92,92.05
+pair,21,en,I will meet you by the lake in 30 minutes. Please bring some bread.,a2 02 80 08 1e 88 45,semantic,67,7,71,89.55
+pair,21,es,"Nos encontraremos junto al lago dentro de 30 minutos. Por favor, trae pan.",a2 02 80 08 1e 88 45,semantic,74,7,74,90.54
+pair,21,fr,"Je te retrouverai au bord du lac dans 30 minutes. Apporte du pain, s’il te plaît.",a2 02 80 08 1e 88 45,semantic,84,7,88,91.67
+pair,22,en,I will meet you at the airport in 9 minutes. Please bring the camera.,a2 02 80 12 09 88 3e,semantic,69,7,71,89.86
+pair,22,es,"Nos encontraremos en el aeropuerto dentro de 9 minutos. Por favor, trae la cámara.",a2 02 80 12 09 88 3e,semantic,83,7,81,91.57
+pair,22,fr,"Je te retrouverai à l’aéroport dans 9 minutes. Apporte l’appareil photo, s’il te plaît.",a2 02 80 12 09 88 3e,semantic,96,7,95,92.71
+pair,23,en,I will meet you at the store in 18 minutes. Please bring the solar panel.,a2 02 80 15 12 88 4f,semantic,73,7,74,90.41
+pair,23,es,"Nos encontraremos en la tienda dentro de 18 minutos. Por favor, trae el panel solar.",a2 02 80 15 12 88 4f,semantic,84,7,80,91.67
+pair,23,fr,"Je te retrouverai au magasin dans 18 minutes. Apporte le panneau solaire, s’il te plaît.",a2 02 80 15 12 88 4f,semantic,91,7,93,92.31
+pair,24,en,I will meet you at the trailhead in 29 minutes. Please bring a blanket.,a2 02 80 01 1d 88 32,semantic,71,7,73,90.14
+pair,24,es,"Nos encontraremos en el inicio del sendero dentro de 29 minutos. Por favor, trae una manta.",a2 02 80 01 1d 88 32,semantic,91,7,83,92.31
+pair,24,fr,"Je te retrouverai au départ du sentier dans 29 minutes. Apporte une couverture, s’il te plaît.",a2 02 80 01 1d 88 32,semantic,98,7,98,92.86
+pair,25,en,I will meet you at the library in 6 minutes. Please bring lunch.,a2 02 80 14 06 88 3b,semantic,64,7,68,89.06
+pair,25,es,"Nos encontraremos en la biblioteca dentro de 6 minutos. Por favor, trae el almuerzo.",a2 02 80 14 06 88 3b,semantic,84,7,80,91.67
+pair,25,fr,"Je te retrouverai à la bibliothèque dans 6 minutes. Apporte le déjeuner, s’il te plaît.",a2 02 80 14 06 88 3b,semantic,93,7,98,92.47
+pair,26,en,I will meet you at the car in 25 minutes. Please bring the bottle.,a2 02 80 07 19 88 4d,semantic,66,7,71,89.39
+pair,26,es,"Nos encontraremos junto al coche dentro de 25 minutos. Por favor, trae la botella.",a2 02 80 07 19 88 4d,semantic,82,7,79,91.46
+pair,26,fr,"Je te retrouverai près de la voiture dans 25 minutes. Apporte la bouteille, s’il te plaît.",a2 02 80 07 19 88 4d,semantic,94,7,96,92.55
+pair,27,en,I will meet you at home in 15 minutes. Please bring the passport.,a2 02 80 19 0f 88 3f,semantic,65,7,70,89.23
+pair,27,es,"Nos encontraremos en casa dentro de 15 minutos. Por favor, trae el pasaporte.",a2 02 80 19 0f 88 3f,semantic,77,7,76,90.91
+pair,27,fr,"Je te retrouverai à la maison dans 15 minutes. Apporte le passeport, s’il te plaît.",a2 02 80 19 0f 88 3f,semantic,87,7,90,91.95
+pair,28,en,I will meet you at the summit in 7 minutes. Please bring the wallet.,a2 02 80 17 07 88 40,semantic,68,7,70,89.71
+pair,28,es,"Nos encontraremos en la cima dentro de 7 minutos. Por favor, trae la cartera.",a2 02 80 17 07 88 40,semantic,77,7,74,90.91
+pair,28,fr,"Je te retrouverai au sommet dans 7 minutes. Apporte le portefeuille, s’il te plaît.",a2 02 80 17 07 88 40,semantic,86,7,88,91.86
+pair,29,en,I will meet you at the shelter in 30 minutes. Please bring the documents.,a2 02 80 18 1e 88 4c,semantic,73,7,74,90.41
+pair,29,es,"Nos encontraremos en el refugio dentro de 30 minutos. Por favor, trae los documentos.",a2 02 80 18 1e 88 4c,semantic,85,7,79,91.76
+pair,29,fr,"Je te retrouverai au refuge dans 30 minutes. Apporte les documents, s’il te plaît.",a2 02 80 18 1e 88 4c,semantic,85,7,89,91.76
+pair,30,en,I will meet you in the parking lot in 11 minutes. Please bring a spare battery.,a2 02 80 0f 0b 88 2f,semantic,79,7,76,91.14
+pair,30,es,"Nos encontraremos en el estacionamiento dentro de 11 minutos. Por favor, trae una batería de repuesto.",a2 02 80 0f 0b 88 2f,semantic,103,7,92,93.2
+pair,30,fr,"Je te retrouverai au parking dans 11 minutes. Apporte une batterie de rechange, s’il te plaît.",a2 02 80 0f 0b 88 2f,semantic,97,7,97,92.78
+pair,31,en,I will meet you by the lake after lunch. I have a flashlight.,a2 02 81 08 61 89 30,semantic,61,7,65,88.52
+pair,31,es,Nos encontraremos junto al lago después del almuerzo. Tengo una linterna.,a2 02 81 08 61 89 30,semantic,74,7,75,90.54
+pair,31,fr,Je te retrouverai au bord du lac après le déjeuner. J’ai une lampe de poche.,a2 02 81 08 61 89 30,semantic,80,7,83,91.25
+pair,32,en,I will meet you by the river tomorrow morning. I have a compass.,a2 02 81 10 5e 89 43,semantic,64,7,66,89.06
+pair,32,es,Nos encontraremos junto al río mañana por la mañana. Tengo una brújula.,a2 02 81 10 5e 89 43,semantic,75,7,75,90.67
+pair,32,fr,Je te retrouverai près de la rivière demain matin. J’ai une boussole.,a2 02 81 10 5e 89 43,semantic,73,7,79,90.41
+pair,33,en,I will meet you at the store tomorrow. I have the bag.,a2 02 81 15 5b 89 33,semantic,54,7,59,87.04
+pair,33,es,Nos encontraremos en la tienda mañana. Tengo la bolsa.,a2 02 81 15 5b 89 33,semantic,55,7,58,87.27
+pair,33,fr,Je te retrouverai au magasin demain. J’ai le sac.,a2 02 81 15 5b 89 33,semantic,51,7,58,86.27
+pair,34,en,I will meet you at the school after lunch. I have a hat.,a2 02 81 0a 61 89 39,semantic,56,7,61,87.5
+pair,34,es,Nos encontraremos en la escuela después del almuerzo. Tengo un sombrero.,a2 02 81 0a 61 89 39,semantic,73,7,75,90.41
+pair,34,fr,Je te retrouverai à l’école après le déjeuner. J’ai un chapeau.,a2 02 81 0a 61 89 39,semantic,71,7,77,90.14
+pair,35,en,I will meet you at the bus stop at noon. I have some bread.,a2 02 81 1c 63 89 45,semantic,59,7,63,88.14
+pair,35,es,Nos encontraremos en la parada de autobús al mediodía. Tengo pan.,a2 02 81 1c 63 89 45,semantic,67,7,71,89.55
+pair,35,fr,Je te retrouverai à l’arrêt de bus à midi. J’ai du pain.,a2 02 81 1c 63 89 45,semantic,63,7,67,88.89
+pair,36,en,I will meet you by the tent at midnight. I have the boots.,a2 02 81 1e 64 89 37,semantic,58,7,63,87.93
+pair,36,es,Nos encontraremos junto a la tienda de campaña a medianoche. Tengo las botas.,a2 02 81 1e 64 89 37,semantic,78,7,78,91.03
+pair,36,fr,Je te retrouverai près de la tente à minuit. J’ai les bottes.,a2 02 81 1e 64 89 37,semantic,65,7,70,89.23
+pair,37,en,I will meet you at the trailhead this afternoon. I have the radio.,a2 02 81 01 5d 89 2c,semantic,66,7,67,89.39
+pair,37,es,Nos encontraremos en el inicio del sendero esta tarde. Tengo la radio.,a2 02 81 01 5d 89 2c,semantic,70,7,67,90.0
+pair,37,fr,Je te retrouverai au départ du sentier cet après-midi. J’ai la radio.,a2 02 81 01 5d 89 2c,semantic,73,7,79,90.41
+pair,38,en,I will meet you at the beach this weekend. I have some ice.,a2 02 81 1a 67 89 44,semantic,59,7,63,88.14
+pair,38,es,Nos encontraremos en la playa este fin de semana. Tengo hielo.,a2 02 81 1a 67 89 44,semantic,62,7,66,88.71
+pair,38,fr,Je te retrouverai à la plage ce week-end. J’ai des glaçons.,a2 02 81 1a 67 89 44,semantic,63,7,70,88.89
+pair,39,en,I will meet you at the bus stop after lunch. I have the charger.,a2 02 81 1c 61 89 2e,semantic,64,7,67,89.06
+pair,39,es,Nos encontraremos en la parada de autobús después del almuerzo. Tengo el cargador.,a2 02 81 1c 61 89 2e,semantic,84,7,81,91.67
+pair,39,fr,Je te retrouverai à l’arrêt de bus après le déjeuner. J’ai le chargeur.,a2 02 81 1c 61 89 2e,semantic,79,7,83,91.14
+pair,40,en,I will meet you at the campsite next week. I have some food.,a2 02 81 06 60 89 29,semantic,60,7,63,88.33
+pair,40,es,Nos encontraremos en el campamento la próxima semana. Tengo algo de comida.,a2 02 81 06 60 89 29,semantic,76,7,76,90.79
+pair,40,fr,Je te retrouverai au campement la semaine prochaine. J’ai de la nourriture.,a2 02 81 06 60 89 29,semantic,77,7,77,90.91
+pair,41,en,I will meet you at the shelter at sunset. I have the tickets.,a2 02 81 18 66 89 3c,semantic,61,7,63,88.52
+pair,41,es,Nos encontraremos en el refugio al atardecer. Tengo los boletos.,a2 02 81 18 66 89 3c,semantic,64,7,66,89.06
+pair,41,fr,Je te retrouverai au refuge au coucher du soleil. J’ai les billets.,a2 02 81 18 66 89 3c,semantic,69,7,72,89.86
+pair,42,en,I will meet you in the parking lot next week. I have the documents.,a2 02 81 0f 60 89 4c,semantic,67,7,69,89.55
+pair,42,es,Nos encontraremos en el estacionamiento la próxima semana. Tengo los documentos.,a2 02 81 0f 60 89 4c,semantic,81,7,80,91.36
+pair,42,fr,Je te retrouverai au parking la semaine prochaine. J’ai les documents.,a2 02 81 0f 60 89 4c,semantic,72,7,76,90.28
+pair,43,en,I will meet you at the entrance at noon. I have a helmet.,a2 02 81 0c 63 89 42,semantic,57,7,61,87.72
+pair,43,es,Nos encontraremos en la entrada al mediodía. Tengo un casco.,a2 02 81 0c 63 89 42,semantic,61,7,63,88.52
+pair,43,fr,Je te retrouverai à l’entrée à midi. J’ai un casque.,a2 02 81 0c 63 89 42,semantic,59,7,63,88.14
+pair,44,en,I will meet you at the campsite tomorrow morning. I have drinking water.,a2 02 81 06 5e 89 28,semantic,72,7,71,90.28
+pair,44,es,Nos encontraremos en el campamento mañana por la mañana. Tengo agua potable.,a2 02 81 06 5e 89 28,semantic,78,7,73,91.03
+pair,44,fr,Je te retrouverai au campement demain matin. J’ai de l’eau potable.,a2 02 81 06 5e 89 28,semantic,71,7,73,90.14
+pair,45,en,I will meet you by the lake tomorrow afternoon. I have the keys.,a2 02 81 08 5f 89 2a,semantic,64,7,66,89.06
+pair,45,es,Nos encontraremos junto al lago mañana por la tarde. Tengo las llaves.,a2 02 81 08 5f 89 2a,semantic,71,7,73,90.14
+pair,45,fr,Je te retrouverai au bord du lac demain après-midi. J’ai les clés.,a2 02 81 08 5f 89 2a,semantic,70,7,77,90.0
+pair,46,en,I will meet you at the corner today. I have the wallet.,a2 02 81 1b 5a 89 40,semantic,55,7,60,87.27
+pair,46,es,Nos encontraremos en la esquina hoy. Tengo la cartera.,a2 02 81 1b 5a 89 40,semantic,54,7,56,87.04
+pair,46,fr,Je te retrouverai au coin de la rue aujourd’hui. J’ai le portefeuille.,a2 02 81 1b 5a 89 40,semantic,74,7,76,90.54
+pair,47,en,I will meet you at the entrance after lunch. I have a spare battery.,a2 02 81 0c 61 89 2f,semantic,68,7,68,89.71
+pair,47,es,Nos encontraremos en la entrada después del almuerzo. Tengo una batería de repuesto.,a2 02 81 0c 61 89 2f,semantic,86,7,84,91.86
+pair,47,fr,Je te retrouverai à l’entrée après le déjeuner. J’ai une batterie de rechange.,a2 02 81 0c 61 89 2f,semantic,86,7,87,91.86
+pair,48,en,I will meet you at the train station after lunch. I have the phone.,a2 02 81 04 61 89 2d,semantic,67,7,67,89.55
+pair,48,es,Nos encontraremos en la estación de tren después del almuerzo. Tengo el teléfono.,a2 02 81 04 61 89 2d,semantic,84,7,82,91.67
+pair,48,fr,Je te retrouverai à la gare après le déjeuner. J’ai le téléphone.,a2 02 81 04 61 89 2d,semantic,72,7,79,90.28
+pair,49,en,I will meet you at the train station tonight. I have the rope.,a2 02 81 04 5c 89 35,semantic,62,7,65,88.71
+pair,49,es,Nos encontraremos en la estación de tren esta noche. Tengo la cuerda.,a2 02 81 04 5c 89 35,semantic,70,7,69,90.0
+pair,49,fr,Je te retrouverai à la gare ce soir. J’ai la corde.,a2 02 81 04 5c 89 35,semantic,54,7,60,87.04
+pair,50,en,I will meet you at the exit later. I have the bicycle.,a2 02 81 0d 68 89 4a,semantic,54,7,59,87.04
+pair,50,es,Nos encontraremos en la salida más tarde. Tengo la bicicleta.,a2 02 81 0d 68 89 4a,semantic,62,7,65,88.71
+pair,50,fr,Je te retrouverai à la sortie plus tard. J’ai le vélo.,a2 02 81 0d 68 89 4a,semantic,58,7,65,87.93
+pair,51,en,I will meet you at the train station tomorrow morning. I have the book.,a2 02 81 04 5e 89 4b,semantic,71,7,70,90.14
+pair,51,es,Nos encontraremos en la estación de tren mañana por la mañana. Tengo el libro.,a2 02 81 04 5e 89 4b,semantic,81,7,78,91.36
+pair,51,fr,Je te retrouverai à la gare demain matin. J’ai le livre.,a2 02 81 04 5e 89 4b,semantic,59,7,66,88.14
+pair,52,en,I will meet you at the exit this afternoon. I have some milk.,a2 02 81 0d 5d 89 47,semantic,61,7,64,88.52
+pair,52,es,Nos encontraremos en la salida esta tarde. Tengo leche.,a2 02 81 0d 5d 89 47,semantic,55,7,59,87.27
+pair,52,fr,Je te retrouverai à la sortie cet après-midi. J’ai du lait.,a2 02 81 0d 5d 89 47,semantic,63,7,69,88.89
+pair,53,en,I will meet you at the gate this weekend. I have the backpack.,a2 02 81 1d 67 89 34,semantic,62,7,64,88.71
+pair,53,es,Nos encontraremos en el portón este fin de semana. Tengo la mochila.,a2 02 81 1d 67 89 34,semantic,69,7,71,89.86
+pair,53,fr,Je te retrouverai au portail ce week-end. J’ai le sac à dos.,a2 02 81 1d 67 89 34,semantic,63,7,70,88.89
+pair,54,en,I will meet you at the entrance at sunrise. I have some coffee.,a2 02 81 0c 65 89 46,semantic,63,7,65,88.89
+pair,54,es,Nos encontraremos en la entrada al amanecer. Tengo café.,a2 02 81 0c 65 89 46,semantic,57,7,59,87.72
+pair,54,fr,Je te retrouverai à l’entrée au lever du soleil. J’ai du café.,a2 02 81 0c 65 89 46,semantic,69,7,73,89.86
+pair,55,en,I will meet you at the store at noon. I have the camera.,a2 02 81 15 63 89 3e,semantic,56,7,58,87.5
+pair,55,es,Nos encontraremos en la tienda al mediodía. Tengo la cámara.,a2 02 81 15 63 89 3e,semantic,62,7,65,88.71
+pair,55,fr,Je te retrouverai au magasin à midi. J’ai l’appareil photo.,a2 02 81 15 63 89 3e,semantic,64,7,69,89.06
+pair,56,en,I will meet you at the school today. I have the cable.,a2 02 81 0a 5a 89 3a,semantic,54,7,59,87.04
+pair,56,es,Nos encontraremos en la escuela hoy. Tengo el cable.,a2 02 81 0a 5a 89 3a,semantic,52,7,55,86.54
+pair,56,fr,Je te retrouverai à l’école aujourd’hui. J’ai le câble.,a2 02 81 0a 5a 89 3a,semantic,64,7,68,89.06
+pair,57,en,I will meet you at the bus stop before dinner. I have the water filter.,a2 02 81 1c 62 89 4e,semantic,71,7,71,90.14
+pair,57,es,Nos encontraremos en la parada de autobús antes de la cena. Tengo el filtro de agua.,a2 02 81 1c 62 89 4e,semantic,85,7,78,91.76
+pair,57,fr,Je te retrouverai à l’arrêt de bus avant le dîner. J’ai le filtre à eau.,a2 02 81 1c 62 89 4e,semantic,80,7,83,91.25
+pair,58,en,I will meet you at the bridge after lunch. I have the first aid kit.,a2 02 81 02 61 89 36,semantic,68,7,69,89.71
+pair,58,es,Nos encontraremos en el puente después del almuerzo. Tengo el botiquín.,a2 02 81 02 61 89 36,semantic,73,7,75,90.41
+pair,58,fr,Je te retrouverai au pont après le déjeuner. J’ai la trousse de secours.,a2 02 81 02 61 89 36,semantic,76,7,80,90.79
+pair,59,en,I will meet you at home this weekend. I have the suitcase.,a2 02 81 19 67 89 49,semantic,58,7,63,87.93
+pair,59,es,Nos encontraremos en casa este fin de semana. Tengo la maleta.,a2 02 81 19 67 89 49,semantic,62,7,63,88.71
+pair,59,fr,Je te retrouverai à la maison ce week-end. J’ai la valise.,a2 02 81 19 67 89 49,semantic,61,7,67,88.52
+pair,60,en,I will meet you by the river at midnight. I have the passport.,a2 02 81 10 64 89 3f,semantic,62,7,66,88.71
+pair,60,es,Nos encontraremos junto al río a medianoche. Tengo el pasaporte.,a2 02 81 10 64 89 3f,semantic,65,7,70,89.23
+pair,60,fr,Je te retrouverai près de la rivière à minuit. J’ai le passeport.,a2 02 81 10 64 89 3f,semantic,70,7,77,90.0
+challenge,1,en,Please bring the map.,a2 01 88 2b,semantic,21,4,29,80.95
+challenge,1,es,"Por favor, trae el mapa.",a2 01 88 2b,semantic,24,4,32,83.33
+challenge,1,fr,"Apporte la carte, s’il te plaît.",a2 01 88 2b,semantic,35,4,41,88.57
+challenge,2,en,I am at home.,a2 01 83 19,semantic,13,4,21,69.23
+challenge,2,es,Estoy en casa.,a2 01 83 19,semantic,14,4,22,71.43
+challenge,2,fr,Je suis à la maison.,a2 01 83 19,semantic,21,4,29,80.95
+challenge,3,en,Are you at the bridge?,a2 01 84 02,semantic,22,4,30,81.82
+challenge,3,es,¿Estás en el puente?,a2 01 84 02,semantic,22,4,30,81.82
+challenge,3,fr,Est-ce que tu es au pont ?,a2 01 84 02,semantic,26,4,34,84.62
+challenge,4,en,I will call you in 10 minutes.,a2 01 8f 0a,semantic,30,4,36,86.67
+challenge,4,es,Te llamaré dentro de 10 minutos.,a2 01 8f 0a,semantic,33,4,40,87.88
+challenge,4,fr,Je t’appellerai dans 10 minutes.,a2 01 8f 0a,semantic,34,4,42,88.24
+challenge,5,en,I found the keys.,a2 01 8b 2a,semantic,17,4,25,76.47
+challenge,5,es,Encontré las llaves.,a2 01 8b 2a,semantic,21,4,29,80.95
+challenge,5,fr,J’ai trouvé les clés.,a2 01 8b 2a,semantic,25,4,33,84.0
+challenge,6,en,I need 2 liters of drinking water.,a2 01 91 02,semantic,34,4,41,88.24
+challenge,6,es,Necesito 2 litros de agua potable.,a2 01 91 02,semantic,34,4,42,88.24
+challenge,6,fr,Il me faut 2 litres d’eau potable.,a2 01 91 02,semantic,36,4,44,88.89
+challenge,7,en,I am not at the park.,a2 01 86 03,semantic,21,4,29,80.95
+challenge,7,es,No estoy en el parque.,a2 01 86 03,semantic,22,4,30,81.82
+challenge,7,fr,Je ne suis pas au parc.,a2 01 86 03,semantic,23,4,29,82.61
+challenge,8,en,I will bring the radio tomorrow.,a2 01 8d 2c 5b,semantic,32,5,40,84.38
+challenge,8,es,Traeré la radio mañana.,a2 01 8d 2c 5b,semantic,25,5,33,80.0
+challenge,8,fr,J’apporterai la radio demain.,a2 01 8d 2c 5b,semantic,31,5,39,83.87
+challenge,9,en,I'm home.,a0 00 49 27 6d 20 68 6f 6d 65 2e,raw,9,11,17,-22.22
+challenge,9,es,Ya estoy en casa.,a0 01 59 61 20 65 73 74 6f 79 20 65 6e 20 63 61 73 61 2e,raw,17,19,25,-11.76
+challenge,9,fr,Je suis chez moi.,a0 02 4a 65 20 73 75 69 73 20 63 68 65 7a 20 6d 6f 69 2e,raw,17,19,25,-11.76
+challenge,10,en,See you in a bit!,a0 00 53 65 65 20 79 6f 75 20 69 6e 20 61 20 62 69 74 21,raw,17,19,25,-11.76
+challenge,10,es,¡Nos vemos en un rato!,a0 01 c2 a1 4e 6f 73 20 76 65 6d 6f 73 20 65 6e 20 75 6e 20 72 61 74 6f 21,raw,23,25,30,-8.7
+challenge,10,fr,À tout à l’heure !,a0 02 c3 80 20 74 6f 75 74 20 c3 a0 20 6c e2 80 99 68 65 75 72 65 20 21,raw,22,24,30,-9.09
+challenge,11,en,Don't bring the radio.,a0 00 44 6f 6e 27 74 20 62 72 69 6e 67 20 74 68 65 20 72 61 64 69 6f 2e,raw,22,24,30,-9.09
+challenge,11,es,No traigas la radio.,a0 01 4e 6f 20 74 72 61 69 67 61 73 20 6c 61 20 72 61 64 69 6f 2e,raw,20,22,28,-10.0
+challenge,11,fr,N’apporte pas la radio.,a0 02 4e e2 80 99 61 70 70 6f 72 74 65 20 70 61 73 20 6c 61 20 72 61 64 69 6f 2e,raw,25,27,33,-8.0
+challenge,12,en,Can you meet me by the old bridge?,a0 00 43 61 6e 20 79 6f 75 20 6d 65 65 74 20 6d 65 20 62 79 20 74 68 65 20 6f 6c 64 20 62 72 69 64 67 65 3f,raw,34,36,40,-5.88
+challenge,12,es,¿Podemos vernos junto al puente viejo?,a0 01 c2 bf 50 6f 64 65 6d 6f 73 20 76 65 72 6e 6f 73 20 6a 75 6e 74 6f 20 61 6c 20 70 75 65 6e 74 65 20 76 69 65 6a 6f 3f,raw,39,41,46,-5.13
+challenge,12,fr,On se retrouve près du vieux pont ?,a0 02 4f 6e 20 73 65 20 72 65 74 72 6f 75 76 65 20 70 72 c3 a8 73 20 64 75 20 76 69 65 75 78 20 70 6f 6e 74 20 3f,raw,36,38,44,-5.56
+challenge,13,en,I might be 15 minutes late.,a0 00 49 20 6d 69 67 68 74 20 62 65 20 31 35 20 6d 69 6e 75 74 65 73 20 6c 61 74 65 2e,raw,27,29,33,-7.41
+challenge,13,es,Quizá llegue 15 minutos tarde.,a0 01 51 75 69 7a c3 a1 20 6c 6c 65 67 75 65 20 31 35 20 6d 69 6e 75 74 6f 73 20 74 61 72 64 65 2e,raw,31,33,39,-6.45
+challenge,13,fr,J’aurai peut-être 15 minutes de retard.,a0 02 4a e2 80 99 61 75 72 61 69 20 70 65 75 74 2d c3 aa 74 72 65 20 31 35 20 6d 69 6e 75 74 65 73 20 64 65 20 72 65 74 61 72 64 2e,raw,42,44,50,-4.76
+challenge,14,en,We left yesterday.,a0 00 57 65 20 6c 65 66 74 20 79 65 73 74 65 72 64 61 79 2e,raw,18,20,26,-11.11
+challenge,14,es,Salimos ayer.,a0 01 53 61 6c 69 6d 6f 73 20 61 79 65 72 2e,raw,13,15,21,-15.38
+challenge,14,fr,Nous sommes partis hier.,a0 02 4e 6f 75 73 20 73 6f 6d 6d 65 73 20 70 61 72 74 69 73 20 68 69 65 72 2e,raw,24,26,32,-8.33
+challenge,15,en,One more minute!,a0 00 4f 6e 65 20 6d 6f 72 65 20 6d 69 6e 75 74 65 21,raw,16,18,22,-12.5
+challenge,15,es,¡Un minuto más!,a0 01 c2 a1 55 6e 20 6d 69 6e 75 74 6f 20 6d c3 a1 73 21,raw,17,19,25,-11.76
+challenge,15,fr,Encore une minute !,a0 02 45 6e 63 6f 72 65 20 75 6e 65 20 6d 69 6e 75 74 65 20 21,raw,19,21,27,-10.53
+challenge,16,en,I will leave in 1 minute.,a0 00 49 20 77 69 6c 6c 20 6c 65 61 76 65 20 69 6e 20 31 20 6d 69 6e 75 74 65 2e,raw,25,27,33,-8.0
+challenge,16,es,Saldré dentro de 1 minuto.,a0 01 53 61 6c 64 72 c3 a9 20 64 65 6e 74 72 6f 20 64 65 20 31 20 6d 69 6e 75 74 6f 2e,raw,27,29,34,-7.41
+challenge,16,fr,Je partirai dans 1 minute.,a0 02 4a 65 20 70 61 72 74 69 72 61 69 20 64 61 6e 73 20 31 20 6d 69 6e 75 74 65 2e,raw,26,28,34,-7.69
+challenge,17,en,Where is José?,a0 00 57 68 65 72 65 20 69 73 20 4a 6f 73 c3 a9 3f,raw,15,17,23,-13.33
+challenge,17,es,¿Dónde está José?,a0 01 c2 bf 44 c3 b3 6e 64 65 20 65 73 74 c3 a1 20 4a 6f 73 c3 a9 3f,raw,21,23,30,-9.52
+challenge,17,fr,Où est José ?,a0 02 4f c3 b9 20 65 73 74 20 4a 6f 73 c3 a9 20 3f,raw,15,17,23,-13.33
+challenge,18,en,I am at home 🏠,a0 00 49 20 61 6d 20 61 74 20 68 6f 6d 65 20 f0 9f 8f a0,raw,17,19,25,-11.76
+challenge,18,es,Estoy en casa 🏠,a0 01 45 73 74 6f 79 20 65 6e 20 63 61 73 61 20 f0 9f 8f a0,raw,18,20,26,-11.11
+challenge,18,fr,Je suis à la maison 🏠,a0 02 4a 65 20 73 75 69 73 20 c3 a0 20 6c 61 20 6d 61 69 73 6f 6e 20 f0 9f 8f a0,raw,25,27,33,-8.0
+challenge,19,en,I need 2.5 liters of water.,a0 00 49 20 6e 65 65 64 20 32 2e 35 20 6c 69 74 65 72 73 20 6f 66 20 77 61 74 65 72 2e,raw,27,29,33,-7.41
+challenge,19,es,"Necesito 2,5 litros de agua.",a0 01 4e 65 63 65 73 69 74 6f 20 32 2c 35 20 6c 69 74 72 6f 73 20 64 65 20 61 67 75 61 2e,raw,28,30,36,-7.14
+challenge,19,fr,"Il me faut 2,5 litres d’eau.",a0 02 49 6c 20 6d 65 20 66 61 75 74 20 32 2c 35 20 6c 69 74 72 65 73 20 64 e2 80 99 65 61 75 2e,raw,30,32,38,-6.67
+challenge,20,en,"If it rains, wait here.",a0 00 49 66 20 69 74 20 72 61 69 6e 73 2c 20 77 61 69 74 20 68 65 72 65 2e,raw,23,25,29,-8.7
+challenge,20,es,"Si llueve, espera aquí.",a0 01 53 69 20 6c 6c 75 65 76 65 2c 20 65 73 70 65 72 61 20 61 71 75 c3 ad 2e,raw,24,26,32,-8.33
+challenge,20,fr,"S’il pleut, attends ici.",a0 02 53 e2 80 99 69 6c 20 70 6c 65 75 74 2c 20 61 74 74 65 6e 64 73 20 69 63 69 2e,raw,26,28,34,-7.69
+challenge,21,en,Did you find the keys?,a0 00 44 69 64 20 79 6f 75 20 66 69 6e 64 20 74 68 65 20 6b 65 79 73 3f,raw,22,24,30,-9.09
+challenge,21,es,¿Encontraste las llaves?,a0 01 c2 bf 45 6e 63 6f 6e 74 72 61 73 74 65 20 6c 61 73 20 6c 6c 61 76 65 73 3f,raw,25,27,33,-8.0
+challenge,21,fr,Tu as trouvé les clés ?,a0 02 54 75 20 61 73 20 74 72 6f 75 76 c3 a9 20 6c 65 73 20 63 6c c3 a9 73 20 3f,raw,25,27,33,-8.0
+challenge,22,en,Please wait for me at the library.,a2 01 82 14,semantic,34,4,42,88.24
+challenge,22,es,"Por favor, espérame en la biblioteca.",a2 01 82 14,semantic,38,4,46,89.47
+challenge,22,fr,"Attends-moi à la bibliothèque, s’il te plaît.",a2 01 82 14,semantic,50,4,59,92.0
+challenge,23,en,Please bring drinking water.,a2 01 88 28,semantic,28,4,32,85.71
+challenge,23,es,"Por favor, trae agua potable.",a2 01 88 28,semantic,29,4,37,86.21
+challenge,23,fr,"Apporte de l’eau potable, s’il te plaît.",a2 01 88 28,semantic,45,4,51,91.11
+challenge,24,en,I forgot my passport.,a0 00 49 20 66 6f 72 67 6f 74 20 6d 79 20 70 61 73 73 70 6f 72 74 2e,raw,21,23,29,-9.52
+challenge,24,es,Olvidé mi pasaporte.,a0 01 4f 6c 76 69 64 c3 a9 20 6d 69 20 70 61 73 61 70 6f 72 74 65 2e,raw,21,23,29,-9.52
+challenge,24,fr,J’ai oublié mon passeport.,a0 02 4a e2 80 99 61 69 20 6f 75 62 6c 69 c3 a9 20 6d 6f 6e 20 70 61 73 73 65 70 6f 72 74 2e,raw,29,31,37,-6.9
+challenge,25,en,I'm not sure.,a0 00 49 27 6d 20 6e 6f 74 20 73 75 72 65 2e,raw,13,15,21,-15.38
+challenge,25,es,No estoy seguro.,a0 01 4e 6f 20 65 73 74 6f 79 20 73 65 67 75 72 6f 2e,raw,16,18,24,-12.5
+challenge,25,fr,Je ne suis pas sûr.,a0 02 4a 65 20 6e 65 20 73 75 69 73 20 70 61 73 20 73 c3 bb 72 2e,raw,20,22,28,-10.0
+challenge,26,en,Please bring the map and the keys.,a0 00 50 6c 65 61 73 65 20 62 72 69 6e 67 20 74 68 65 20 6d 61 70 20 61 6e 64 20 74 68 65 20 6b 65 79 73 2e,raw,34,36,38,-5.88
+challenge,26,es,"Por favor, trae el mapa y las llaves.",a0 01 50 6f 72 20 66 61 76 6f 72 2c 20 74 72 61 65 20 65 6c 20 6d 61 70 61 20 79 20 6c 61 73 20 6c 6c 61 76 65 73 2e,raw,37,39,45,-5.41
+challenge,26,fr,"Apporte la carte et les clés, s’il te plaît.",a0 02 41 70 70 6f 72 74 65 20 6c 61 20 63 61 72 74 65 20 65 74 20 6c 65 73 20 63 6c c3 a9 73 2c 20 73 e2 80 99 69 6c 20 74 65 20 70 6c 61 c3 ae 74 2e,raw,48,50,53,-4.17
+challenge,27,en,Call me at 7:30.,a0 00 43 61 6c 6c 20 6d 65 20 61 74 20 37 3a 33 30 2e,raw,16,18,24,-12.5
+challenge,27,es,Llámame a las 7:30.,a0 01 4c 6c c3 a1 6d 61 6d 65 20 61 20 6c 61 73 20 37 3a 33 30 2e,raw,20,22,28,-10.0
+challenge,27,fr,Appelle-moi à 7 h 30.,a0 02 41 70 70 65 6c 6c 65 2d 6d 6f 69 20 c3 a0 20 37 20 68 20 33 30 2e,raw,22,24,30,-9.09
+challenge,28,en,I will leave in 256 minutes.,a0 00 49 20 77 69 6c 6c 20 6c 65 61 76 65 20 69 6e 20 32 35 36 20 6d 69 6e 75 74 65 73 2e,raw,28,30,36,-7.14
+challenge,28,es,Saldré dentro de 256 minutos.,a0 01 53 61 6c 64 72 c3 a9 20 64 65 6e 74 72 6f 20 64 65 20 32 35 36 20 6d 69 6e 75 74 6f 73 2e,raw,30,32,37,-6.67
+challenge,28,fr,Je partirai dans 256 minutes.,a0 02 4a 65 20 70 61 72 74 69 72 61 69 20 64 61 6e 73 20 32 35 36 20 6d 69 6e 75 74 65 73 2e,raw,29,31,37,-6.9
+challenge,29,en,Not today.,a0 00 4e 6f 74 20 74 6f 64 61 79 2e,raw,10,12,18,-20.0
+challenge,29,es,Hoy no.,a0 01 48 6f 79 20 6e 6f 2e,raw,7,9,15,-28.57
+challenge,29,fr,Pas aujourd’hui.,a0 02 50 61 73 20 61 75 6a 6f 75 72 64 e2 80 99 68 75 69 2e,raw,18,20,26,-11.11
+challenge,30,en,OK,a0 00 4f 4b,raw,2,4,10,-100.0
+challenge,30,es,OK,a0 01 4f 4b,raw,2,4,10,-100.0
+challenge,30,fr,OK,a0 02 4f 4b,raw,2,4,10,-100.0
