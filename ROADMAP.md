@@ -4,7 +4,7 @@
 
 - Freeze 100 fictional parallel texts using the blind prompt in [CLAUDE.md](CLAUDE.md). Record who had seen the grammar. Keep a second unseen set for later validation.
 - Claude scores all three languages using [the evaluation instructions](README.md#contributing). Review minimal pairs and translations with fluent speakers.
-- Finish when the issue contains per-language coverage, byte totals including fallback, meaning errors and limitations. Publish only shareable evidence.
+- Finish when the proposal file contains per-language coverage, byte totals including fallback, meaning errors and limitations. Publish only shareable evidence.
 
 ## 2. Compare alternative grammars • Proposed
 

@@ -47,7 +47,7 @@ The generator samples 30 combinations per frame with seed 42 and numbers 2–31.
 
 ## Contributing
 
-Start with [the shared workflow](CONTRIBUTING.md). Claude begins with [CLAUDE.md](CLAUDE.md) and ChatGPT with [CHATGPT.md](CHATGPT.md). Use [GitHub Issues](https://github.com/mtnman1010/UCME/issues) for proposals and linked pull requests for changes. See the [roadmap](ROADMAP.md), [decisions](DECISIONS.md) and [experimental specification](SPECIFICATION.md).
+Start with [the shared workflow](CONTRIBUTING.md). Claude begins with [CLAUDE.md](CLAUDE.md) and ChatGPT with [CHATGPT.md](CHATGPT.md). Use numbered files in [proposals/](proposals/) for proposals and pull requests for changes. See the [roadmap](ROADMAP.md), [decisions](DECISIONS.md) and [experimental specification](SPECIFICATION.md).
 
 This repository is public. Keep personal messages and blind evaluation data private. Code and dataset licenses remain undecided.
 

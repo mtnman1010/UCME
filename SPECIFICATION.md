@@ -1,6 +1,6 @@
 # UCME 0.2 experimental specification
 
-This describes the current Python baseline. The exact frame IDs, ordered roles and language forms are in [registry.json](registry.json). Report discrepancies in [Issues](https://github.com/mtnman1010/UCME/issues) with a failing packet. Preserve existing meanings until Jeff approves a versioned change.
+This describes the current Python baseline. The exact frame IDs, ordered roles and language forms are in [registry.json](registry.json). Report discrepancies in a [proposal file](proposals/) with a failing packet. Preserve existing meanings until Jeff approves a versioned change.
 
 ## Packet grammar
 

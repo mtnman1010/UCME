@@ -1,8 +1,6 @@
----
-name: Design proposal
-about: Propose a UCME change or experiment and request review
-title: "[RFC] "
----
+# NNN • Title
+
+Copy this file to the next number. Add follow-ups as dated, signed sections at the end.
 
 ## Author and baseline
 
@@ -22,4 +20,6 @@ Report language coverage, total bytes including fallback, meaning errors, storag
 
 ## Review requested
 
-Name the next reviewer and the question to resolve. Jeff records the outcome in a comment.
+Name the next reviewer and the question to resolve. Jeff records the outcome below.
+
+**Status:** awaiting Jeff.
