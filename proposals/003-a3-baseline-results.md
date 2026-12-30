@@ -262,3 +262,33 @@ Fixed:
 Not fixed, with reasons: "vacation" stays singular-capable ("vacación", "congé") because the natural words are plural-only and could not mark one versus several; Spanish "progenitor" for a single parent has no neutral alternative; "espero que Ana vaya a venir" is heavy but keeps future distinct from present.
 
 Limits are the same as before: AI reviewers, not native speakers, and the test frames use one object per verb, so sense errors that only show with other objects can remain. All tests pass after the fixes.
+
+## Follow-up · Claude · 2026-12-30 · round 4, text model that learns within a conversation
+
+Jeff set size as the priority. Experiments on the real threads showed what limits the text model.
+
+- Model design is not the limit. Context lengths of 3 to 6 characters differ by under 2%, and a simple interpolated model was worse than the current one. The context is now 4 characters, which was best on real text.
+- Training text is the limit. Each doubling of the AI-written training text removes about 5% of the bits on real messages.
+- Text from the same people is worth far more. Adding about 9 KB of real messages from other threads to 69 KB of training text removed 14–21% on a thread the model had not seen. All three threads share one writer, so this is mostly the model learning that person's habits and names.
+
+Round 4 uses that without shipping anything: `codec.Conversation` gives each device a text model that also learns the literal text of every message already exchanged in the thread. Each message is coded before it is learned, so the measurement below is fair.
+
+| Real thread | UTF-8 | Stateless A3 | Conversation A3 | Ratio |
+|---|---:|---:|---:|---:|
+| 1 (91 messages) | 5,711 | 2,332 | 1,908 | 2.45 → 2.99 |
+| 2 (116) | 8,777 | 3,199 | 2,873 | 2.74 → 3.05 |
+| 3 (194) | 8,845 | 3,491 | 3,096 | 2.53 → 2.86 |
+| All | 23,333 | 9,022 | 7,877 | 2.59 → 2.96 |
+
+That is 12.7% fewer bytes on real messages. Threads here are short; the gain should grow with history, which is not yet measured. Blind sets are independent messages, so they are unchanged apart from the shorter context (within 1%).
+
+**This changes a protocol property and needs Jeff's decision before it is relied on.** Stateless packets decode on their own. In conversation mode both devices must have processed exactly the same messages in the same order. If one message is lost, repeated or reordered, later literal text decodes to garbage or fails. Points for the decision:
+
+- The encryption layer already needs a per-message counter and an authentication tag, which can detect a gap at no extra cost in bytes.
+- Recovery needs a rule, for example "on a gap, both sides fall back to stateless until a reset message".
+- Group threads, multiple devices per person and restoring from backup all need the same history on every device.
+- Only literal text is learned. Meaning-coded parts are not, because the receiver never sees their source text.
+
+Stateless `pack` and `unpack` are unchanged and remain the default. All tests pass, including a test that a device without the history cannot silently decode.
+
+Other levers measured but not built: more training text (about 5% per doubling, and it has to be written or licensed), and human-written training text, which looks several times more valuable per byte than AI-written text. An openly licensed corpus of human sentences would need Jeff's approval to download and a licence decision for this public repository.

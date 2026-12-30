@@ -3,7 +3,9 @@
 Text that A3 cannot send as meaning is sent as characters. Each character costs about as many bits
 as it is surprising, given the few characters before it, according to counts taken from the shipped
 training text in a3/corpus/. Both devices hold the same training text, so nothing but the coded bits
-travels. The model is static: it never learns from messages, so a lost message cannot desynchronise it.
+travels. By default the model is static: it never learns from messages, so a lost message cannot
+desynchronise it. Model.session() gives a copy that also learns from text both devices have seen,
+for use inside one conversation; see codec.Conversation for the conditions.
 
 Model: prediction by partial matching, orders ORDER..0, escape estimate D, with exclusion. A character
 never seen in training is sent through a final uniform table, or as a raw code point.
@@ -12,7 +14,8 @@ The stream ends with an end-of-text symbol, so no length field is needed.
 import functools
 import pathlib
 
-ORDER = 5
+ORDER = 4
+LEARN = 2            # weight of a character seen in the conversation against one from training text
 START, EOF = '\x02', '\x03'
 BITS = 32
 TOP, HALF, Q1, Q3 = (1 << BITS) - 1, 1 << (BITS - 1), 1 << (BITS - 2), 3 << (BITS - 2)
@@ -91,12 +94,38 @@ class Model:
                     d[s[i]] = d.get(s[i], 0) + 1
         self.ctx = {c: sorted(d.items()) for c, d in counts.items()}
         self.alphabet = sorted(set(alphabet) | {EOF})
+        self.seen = None                 # session only: {context: {char: weight}} learned so far
+
+    def session(self):
+        """A model that shares this one's training counts and can learn(). The base is not changed."""
+        m = Model.__new__(Model)
+        m.ctx, m.alphabet, m.seen = self.ctx, self.alphabet, {}
+        return m
+
+    def learn(self, text):
+        if self.seen is None:
+            raise ValueError('a static model does not learn')
+        s = START * ORDER + text + EOF
+        for i in range(ORDER, len(s)):
+            for k in range(ORDER + 1):
+                d = self.seen.setdefault(s[i - k:i], {})
+                d[s[i]] = d.get(s[i], 0) + LEARN
+
+    def _context(self, key):
+        table = self.ctx.get(key, ())
+        extra = self.seen.get(key) if self.seen else None
+        if not extra:
+            return table
+        merged = dict(table)
+        for ch, n in extra.items():
+            merged[ch] = merged.get(ch, 0) + n
+        return sorted(merged.items())
 
     def _tables(self, hist):
         """Yield (symbols, weights) from the longest matching context down; then the uniform table."""
         seen = set()
         for k in range(ORDER, -1, -1):
-            table = self.ctx.get(hist[len(hist) - k:])
+            table = self._context(hist[len(hist) - k:])
             if not table:
                 continue
             live = [(s, c) for s, c in table if s not in seen]

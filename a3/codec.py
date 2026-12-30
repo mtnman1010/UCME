@@ -102,6 +102,39 @@ def unpack(data, code):
     return render(wire.decode(data, models()), code)
 
 
+class Conversation:
+    """One conversation between devices that both see every message in the same order.
+
+    Each side keeps one Conversation per thread and calls pack() for what it sends and unpack() for
+    what it receives. After every message the text models learn its literal parts, so later messages
+    in the thread cost fewer bits. Meaning-coded parts are not learned: the receiver never sees their
+    source text.
+
+    Conditions: no message may be lost, repeated or reordered between the two sides, or every later
+    literal decodes to garbage. The transport or the encryption layer has to guarantee that, for
+    example with its message counter. Without that guarantee use pack() and unpack().
+    """
+
+    def __init__(self):
+        self.models = {code: m.session() for code, m in models().items()}
+
+    def _learn(self, items):
+        for item in items:
+            if item[0] == 'lit':
+                self.models[item[1]].learn(item[2])
+
+    def pack(self, text, code):
+        items = analyze(text, code)
+        data = wire.encode(items, self.models)
+        self._learn(items)
+        return data
+
+    def unpack(self, data, code):
+        items = wire.decode(data, self.models)
+        self._learn(items)
+        return render(items, code)
+
+
 def coverage(items):
     """(semantic sentences, literal segments) for reporting."""
     sem = sum(1 for i in items if isinstance(i, Clause) or i[0] == 'intj')
