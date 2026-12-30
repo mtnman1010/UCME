@@ -62,6 +62,27 @@ So the failure mode is "not translated", not "mistranslated". The check proves t
 
 Each language has `lex_<lang>.py` (words and forms) and `lang_<lang>.py` (`parse`, `render`, `CONJ`, `zdict`). Rendering is canonical: one fixed sentence per meaning. Parsing accepts that sentence plus common variants. Every module must render every legal item and parse its own rendering back to the identical item; `test_a3.py` checks this on 20,000 random meanings per language and checks that all languages produce the same bytes for the same meaning.
 
+## Design notes for later rounds
+
+Jeff's pipeline is **lexicon → compression → encryption**. Nothing below is built yet.
+
+**Co-designing the language with its coder.** General compressors such as deflate look for repeated byte strings, and a 5–15 byte message has none. The matching coder for a designed language is an arithmetic coder driven by a model of the language itself, shipped on both devices ([D-003](../DECISIONS.md)). Design choices that help it:
+
+- Put fields that predict others first. The predicate comes before its arguments so that "bring" can make "water" cheap.
+- Keep impossible combinations unencodable. Every legality rule in `model.py` is free compression.
+- Keep the common case at zero bits: default subject, default tense, "nothing more follows".
+- Rank concepts by how often they occur in their slot, not globally.
+- Later, condition on the conversation: a reply to "Where are you?" and a name already mentioned should cost a few bits. Both ends must then stay in sync.
+
+The probabilities must come from real messages encoded as meanings. Until coverage is much higher there is too little data to fit them honestly.
+
+**Encryption comes last.** Good ciphertext looks random and cannot be compressed, so encryption wraps the finished packet. Points to plan for:
+
+- Authenticated encryption adds a fixed cost per message, typically a 12–16 byte tag plus a nonce or counter. That can exceed a 5–11 byte A3 payload, so the choice of scheme and tag length is part of the size budget.
+- The authentication tag also supplies the error detection A3 lacks.
+- Packet length leaks information when content is this compact. "OK" and "I am at the hospital" have different sizes. Padding to a few fixed sizes hides that at a cost in bytes.
+- Any shared conversation state used for compression must not weaken the encryption, and a lost message must not desynchronise both layers at once.
+
 ## Known limits of the baseline
 
 - Coverage of natural text is low. The grammar handles one simple clause per sentence and a small vocabulary.
