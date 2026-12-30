@@ -37,7 +37,13 @@ Canonical choices made so that every meaning has its own sentence:
   * LIKE is "gustar": the one who likes is a dative (a Ana le gusta el café, me gustan los perros)
     and the verb agrees with the thing liked. "le" / "les" alone do not say who, so a third
     person is always named: a él le gusta, a ellos les gusta.
-  * A stock phrase said to someone is followed by the name: Gracias Ana. ¿Cómo estás Ana?
+  * LOVE is "encantar" in the same pattern for things (me encanta el café) and "amar" for people.
+  * TEXT is "mandar un mensaje a": te mando un mensaje, mando un mensaje a Ana. "Mando un mensaje"
+    is therefore TEXT, and SEND + a message is "envío un mensaje".
+  * RIDE is "montar en": monto en la bici. A place right after it is said with "por" (monto por el
+    parque), because "en" there is the thing ridden.
+  * After "si" the future is "va a venir" (si Ana va a venir), never "vendrá".
+  * A stock phrase said to someone is followed by the name: Gracias, Ana. ¿Cómo estás, Ana?
   * "esta noche" is always the time "tonight"; the noun phrase "this night" is "la noche de hoy".
 """
 from .concepts import MOTION, NO_REQUEST, RANK
@@ -115,13 +121,17 @@ def _lemma(spec, key=None, cop=None):
     inf = words[0]
     refl = inf.endswith('se')
     c = _conj(inf[:-2] if refl else inf)
-    return dict(c, key=key, cop=cop, refl=refl, oprep='con' if '~con' in words else None, dat='<dat' in words,
+    flags = [w for w in words[1:] if w[0] in '~+-<>']
+    return dict(c, key=key, cop=cop, refl=refl, oprep=next((w[1:] for w in flags if w[0] == '~'), None),
+                dat='<dat' in flags, thing='+t' in flags, iobj='>a' in flags, notobj=None,
+                post=[w for w in words[1:] if w not in flags],
                 ocon='+o' if '+o' in words else '-o' if '-o' in words else None,
                 amb=c['pres'][3] == c['pret'][3], stative=c['inf'] in L.STATIVE)
 
 
 V = {k: [_lemma(s.strip(), k) for s in spec.split('|')] for k, spec in L.VERB.items()}
 ESTAR, TENER, IR, QUERER = V['BE_AT'][0], V['HAVE'][0], V['GO'][0], V['WANT'][0]
+SABER, CONOCER = V['KNOW']
 ESTAR['cop'], TENER['cop'] = 'estar', 'tener'      # tener calor / frío
 V['ARRIVE'][0]['cop'] = 'llegar'                    # llegar tarde / temprano = be late / early
 BARE_OBJ = (IR, V['COME'][0], V['ARRIVE'][0])       # their object never takes the personal "a"
@@ -143,6 +153,8 @@ DAT_CL = ['me', 'te', 'le', 'nos', 'os', 'les']     # a Ana le gusta
 DAT_SURF = {w: i for i, w in enumerate(DAT_CL)}
 OBJ_CL = {'1S': 'me', '2S': 'te', 'IT': 'lo', '1P': 'nos', '2P': 'os', '3P': 'los'}
 CLIT_OBJ = {'me': '1S', 'te': '2S', 'lo': 'IT', 'la': 'IT', 'nos': '1P', 'os': '2P', 'los': '3P', 'las': '3P'}
+IOBJ_CL = {'1S': 'me', '2S': 'te', 'IT': 'le', '1P': 'nos', '2P': 'os', '3P': 'les'}       # te mando un mensaje
+IOBJ_SURF = {w: k for k, w in IOBJ_CL.items()}
 CLITICS = set(CLIT_OBJ) | {'se', 'le', 'les'}
 TENSE_OF = {'pres': 'PRES', 'pret': 'PAST', 'fut': 'FUT', 'impf': 'PAST'}
 
@@ -180,6 +192,11 @@ def _takes_clitic(lem):
     return bool(lem['key']) and lem['key'] != 'BE_AT' and not lem['oprep'] and lem['ocon'] != '-o'
 
 
+def _clmap(lem):
+    """Object pronoun before the verb -> person."""
+    return IOBJ_SURF if lem['iobj'] else CLIT_OBJ
+
+
 FORMS = {}                  # word -> [(lemma, tag, person index or None)]
 SJ_FORMS = {}               # present subjunctive -> [(lemma, person index)]
 IMPER = {}                  # affirmative imperative, with any enclitics -> [(lemma, [clitics])]
@@ -198,14 +215,14 @@ for _lem in LEMMAS:
     if _lem['refl']:
         for _c in set(REFL):
             INF_CL.setdefault(_lem['inf'] + _c, []).append((_lem, _c))
-    for _c in [None] + list(CLIT_OBJ) if _takes_clitic(_lem) else [None]:
+    for _c in [None] + list(_clmap(_lem)) if _takes_clitic(_lem) else [None]:
         if _c and not _lem['refl']:
             INF_CL.setdefault(_lem['inf'] + _c, []).append((_lem, _c))
         if (_lem['key'] in NO_REQUEST and (_c or not _lem['cop'])) or (_c == 'te' and _lem['refl']):
             continue
         _cl = _own + ([_c] if _c else [])
         _w = _attach(_lem['imp'], _cl)
-        if _c and _w in IMPER:                      # ve + nos and ven + os are both "venos"
+        if _c and any(m['imp'] != _lem['imp'] for m, _ in IMPER.get(_w, ())):   # ve + nos and ven + os: "venos"
             _w = _attach(_lem['imp'], _cl, force=True)
             assert _w not in IMPER
         IMPER.setdefault(_w, []).append((_lem, _cl))
@@ -221,7 +238,7 @@ for _lem in LEMMAS:
     if not _lem['key'] or _lem['key'] in NO_REQUEST or _lem['key'] == 'BE_AT':
         continue
     _base = _lem['sj'][3]
-    for _c in [None, 'te', 'lo', 'la', 'os', 'los', 'las'] if _takes_clitic(_lem) else [None]:
+    for _c in [None] + [w for w in _clmap(_lem) if w not in ('me', 'nos')] if _takes_clitic(_lem) else [None]:
         _cl = (['nos'] if _lem['refl'] else []) + ([_c] if _c else [])
         _w = _base
         if _cl:
@@ -479,15 +496,17 @@ def render(item):
         validate(item)
         if item[0] != 'intj':
             return item[-1]
-        body = cap(INTJ_W[item[1]]) + (' ' + item[2] if len(item) > 2 else '')
-        return '¿' + body + '?' if item[1] in L.INTJ_QUESTION else body + '.'
+        body = cap(INTJ_W[item[1]]) + (', ' + item[2] if len(item) > 2 else '')
+        return ('¿' + body + '?' if item[1] in L.INTJ_QUESTION else
+                '¡' + body + '!' if item[1] in L.INTJ_EXCLAIM else body + '.')
     c = validate(item)
     kind, key = c.pred
     if kind == 'a':
         animate = key in L.ADJ_ANIMATE and _animate(c.subj)
         lems = [COPULA[L.ADJ_ANIMATE[key][0] if animate else ADJ_COP[key]]]
     else:
-        lems = [m for m in V[key] if m['ocon'] != ('-o' if c.obj is not None else '+o')]
+        thing = c.obj == ('pro', 'IT') or (isinstance(c.obj, NP) and c.obj.head not in ANIMATE)
+        lems = [m for m in V[key] if m['ocon'] != ('-o' if c.obj is not None else '+o') and (thing or not m['thing'])]
     # "Ya voy." and "¿Qué pasó Ana?" are stock phrases: say the clause another way
     for lem, periph in [(m, p) for m in lems for p in (False, True)]:
         text = _clause(c, lem, periph)
@@ -530,8 +549,8 @@ def _clause(c, lem, periph):
             if lem['oprep']:
                 obj = r_prep(lem['oprep'], c.obj)
             elif not isinstance(c.obj, NP) and c.obj[0] == 'pro':
-                clitics.append(OBJ_CL[c.obj[1]])
-            elif _personal(c.obj) and not any(lem is m for m in BARE_OBJ):
+                clitics.append((IOBJ_CL if lem['iobj'] else OBJ_CL)[c.obj[1]])
+            elif (_personal(c.obj) or lem['iobj']) and not any(lem is m for m in BARE_OBJ):
                 obj = r_prep('a', c.obj)
             else:
                 obj = r_np(c.obj) if isinstance(c.obj, NP) else c.obj[1]
@@ -565,6 +584,8 @@ def _clause(c, lem, periph):
         else:
             plain = not echo(lem['sj'][pi])
             group = no + clitics + ([lem['sj'][pi]] if plain else [ESTAR['sj'][pi], lem['ger']])
+    elif c.tense == 'FUT' and c.conn == 'IF' and not c.frame:
+        group = no + clitics + [IR['pres'][pi], 'a', lem['inf']]     # si va a venir, never "si vendrá"
     elif c.tense == 'FUT':
         group = no + clitics + [lem['fut'][pi]]
     elif imperfect:
@@ -576,6 +597,7 @@ def _clause(c, lem, periph):
         plain = not (shared and _past_time(c.time)) and not echo(lem['pres'][pi])
         group = no + clitics + ([lem['pres'][pi]] if plain else [ESTAR['pres'][pi], lem['ger']])
 
+    group += lem['post']                            # mandar un mensaje
     if kind == 'a':
         if isinstance(c.subj, NP):
             form = (NOUN_G[c.subj.head] == 'f') + 2 * (c.subj.num >= 1)
@@ -590,9 +612,11 @@ def _clause(c, lem, periph):
     for n, (rel, val) in enumerate(c.pps):
         if val in ('HERE', 'THERE'):
             tail.append(DEICTIC_W[val])
+        elif rel == 'LOC' and lem['oprep'] == 'en' and c.obj is None and n == 0:
+            tail.append(r_prep('por', val))         # right after "montar", "en" is what is ridden
         elif rel == 'LOC':
             tail.append(r_prep('hasta' if loc == 'a' and hasta and _personal(val) else loc, val))
-        elif rel == 'WITH' and lem['oprep'] and c.obj is None and n == 0:
+        elif rel == 'WITH' and lem['oprep'] == 'con' and c.obj is None and n == 0:
             tail.append(r_prep('junto con', val))   # right after "quedar", plain "con" is its object
         else:
             tail.append(r_prep(PREP_W[rel], val))
@@ -727,9 +751,9 @@ class _P:
                 return ('at', hp[0], hm[1], hp[1]), j + 3
         return None
 
-    def tail(self, j, loc, a_person=True):
+    def tail(self, j, loc, a_person=True, por=False):
         """Everything after the object: prepositional phrases and one time, in any order.
-        a_person: may "a" + person be a destination here?"""
+        a_person: may "a" + person be a destination here? por: is "por" a place (montar por el parque)?"""
         t, n, pps, time = self.t, self.n, {}, None
         while j < n:
             r = self.time_at(j)
@@ -745,7 +769,7 @@ class _P:
             elif t[j] in WITH_ME:
                 rel, val, j = 'WITH', ('pro', WITH_ME[t[j]]), j + 1
             else:
-                for prep, rel in PREPS:
+                for prep, rel in PREPS + [(('por',), 'LOC')] * por:
                     if tuple(t[j:j + len(prep)]) == prep:
                         break
                 else:
@@ -754,7 +778,7 @@ class _P:
                 if not v:
                     return None
                 val, j = v
-                if rel == 'LOC' and (loc != 'en' if prep[0] == 'en' else loc != 'a'):
+                if rel == 'LOC' and prep[0] != 'por' and (loc != 'en' if prep[0] == 'en' else loc != 'a'):
                     return None
                 if prep[0] == 'a' and _personal(val) and not a_person:
                     return None                     # "llevo a Ana": an object; the destination is "hasta Ana"
@@ -774,24 +798,28 @@ class _P:
             if tl:
                 yield (('pro', clitic),) + tl + (True,)
             return
-        marked = lem['oprep'] and k < n and (t[k] == lem['oprep'] or t[k] in WITH_ME)
+        con = lem['oprep'] == 'con'
+        marked = lem['oprep'] and k < n and (t[k] == lem['oprep'] or (con and t[k] in WITH_ME))
+        marked = marked and not self.time_at(k)     # monto en 1 hora
         if lem['ocon'] != '+o' and not marked:
-            tl = self.tail(k, loc, not _a_is_object(lem))
+            tl = self.tail(k, loc, not _a_is_object(lem), lem['oprep'] == 'en')
             if tl:
                 yield (None,) + tl + (True,)
         if lem['ocon'] == '-o' or k >= n:
             return
         if lem['oprep']:
-            if t[k] in WITH_ME:
+            if con and t[k] in WITH_ME:
                 v = ('pro', WITH_ME[t[k]]), k + 1
             else:
                 v = self.value(k + 1, pro=True) if marked else None
-                if v and v[0] in (('pro', '1S'), ('pro', '2S')):
+                if con and v and v[0] in (('pro', '1S'), ('pro', '2S')):
                     v = None
         elif t[k] == 'a':
             v = self.value(k + 1, pro=False) if _a_is_object(lem) else None
-            if v and not _personal(v[0]):
+            if v and not _personal(v[0]) and not lem['iobj']:
                 v = None
+        elif lem['iobj']:
+            v = None
         else:
             v = self.value(k, pro=False, prep=False)    # the personal "a" may be missing
         if v:
@@ -931,13 +959,19 @@ class _P:
         if exp:
             return
         cl = list(cl)
+        if lem is SABER and cl == ['lo']:           # lo sé
+            lem = CONOCER
+        if lem['post']:
+            if self.t[j:j + len(lem['post'])] != lem['post']:
+                return
+            j += len(lem['post'])
         if lem['refl']:
             if not cl or cl[0] != REFL[pi]:
                 return
             del cl[0]
-        if len(cl) > 1 or (cl and cl[0] not in CLIT_OBJ):
+        if len(cl) > 1 or (cl and cl[0] not in _clmap(lem)):
             return
-        clitic = CLIT_OBJ[cl[0]] if cl else None
+        clitic = _clmap(lem)[cl[0]] if cl else None
 
         wh = act in ('WHERE', 'WHEN', 'WHAT')
 
@@ -952,6 +986,8 @@ class _P:
             if wh or act == 'Q':                    # ¿Dónde está José? ¿Viene Ana?
                 s = self.subject(k, adj_ok)
                 # "¿Tiene la llave?": a thing after the verb is the object of an unnamed he or she
+                if s and s[0] == lem['notobj']:
+                    return                          # ¿Cuándo manda un mensaje Ana?
                 if s and _agr(s[0]) == pi and (wh or not verbal or isinstance(s[0], str) or _personal(s[0])):
                     yield s
 
@@ -959,7 +995,8 @@ class _P:
         if lem['key'] and lem['key'] != 'BE_AT':
             for s, k in subjects(j, verbal=True):
                 for obj, pps, time, _ in self.rest(k, lem, clitic):
-                    found.append((('v', lem['key']), s, obj, pps, time))
+                    if obj is None or obj != lem['notobj']:
+                        found.append((('v', lem['key']), s, obj, pps, time))
         if clitic is None and lem is ESTAR:
             for s, k in subjects(j):
                 tl = self.tail(k, 'en')
@@ -1127,6 +1164,11 @@ def parse(body, term):
         readings = {r for r in readings if r.act == 'R'} or readings
     return readings.pop() if len(readings) == 1 else None
 
+
+# "mando un mensaje" is TEXT, not SEND + a message.
+for _lem in V['SEND']:
+    if _lem['inf'] == V['TEXT'][0]['inf']:
+        _lem['notobj'] = NP('MESSAGE', 'indef')
 
 # Words that are never names; see guards.py.
 from .guards import STOP as _STOP  # noqa: E402

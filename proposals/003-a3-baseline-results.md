@@ -241,3 +241,24 @@ Reading:
 All tests pass in three languages. The new Spanish and French entries are under independent AI review at the time of this commit and have not yet been corrected.
 
 Claude's recommendation: stop extending the hand-built grammar for size. The two routes with real upside are the sender-side model already allowed in D-004, proposing meanings that the deterministic layer checks, and a stronger literal model.
+
+## Follow-up · Claude · 2026-12-30 · review of the round 3 Spanish and French
+
+Two fresh-context Claude reviewers checked only the rows for the round 3 additions in the regenerated [review sheet](004-translation-review-sheet.md), against [a3/senses.md](../a3/senses.md). Both judged the new grammar correct: the "let's" forms, the stance frames including the Spanish subjunctive, "if", and addressed phrases.
+
+| | Spanish | French |
+|---|---:|---:|
+| Different meaning | 1 | 1 |
+| Ungrammatical | 4 | 2 |
+| Misleading | 8 | 6 |
+
+Fixed:
+
+- Both languages used a verb for "ride" that means something else with an object: Spanish "montar" (assemble), French "rouler" (roll up). Now "montar en" and "monter".
+- "Know" with a thing or person is now "conocer" and "connaître". "Saber" and "savoir" remain for "I know that ...".
+- Spanish: "estaban mejor", personal "a" before family and team, "¡Qué bien!", the vocative comma in "Gracias, Ana.", "mandar un mensaje a" for text, "encantar" for loving things, "ocurrir" for happen, "la carta" for menu.
+- French: "un meilleur sac", "incorrect" for wrong before a noun, "sans aucun doute" for definitely, "envoyer un SMS à" for text, "rendre visite à" for visiting a person.
+
+Not fixed, with reasons: "vacation" stays singular-capable ("vacación", "congé") because the natural words are plural-only and could not mark one versus several; Spanish "progenitor" for a single parent has no neutral alternative; "espero que Ana vaya a venir" is heavy but keeps future distinct from present.
+
+Limits are the same as before: AI reviewers, not native speakers, and the test frames use one object per verb, so sense errors that only show with other objects can remain. All tests pass after the fixes.

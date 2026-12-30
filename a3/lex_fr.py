@@ -33,8 +33,8 @@ VERB = {
     # REMEMBER, HAPPEN and REST are reflexive: se rappeler, se passer, se reposer (see REFLEXIVE).
     'DO': 'faire', 'MAKE': 'préparer', 'GET': 'obtenir', 'KNOW': 'savoir', 'LIKE': 'apprécier', 'LOVE': 'aimer',
     'TALK': 'parler', 'PLAN': 'organiser', 'ORDER': 'commander', 'VISIT': 'visiter', 'TRY': 'essayer',
-    'WATCH': 'regarder', 'READ': 'lire', 'PLAY': 'jouer', 'RUN': 'courir', 'RIDE': 'rouler',
-    'REMEMBER': 'rappeler', 'TEXT': 'texter', 'HAPPEN': 'passer', 'REST': 'reposer', 'CLEAN': 'nettoyer',
+    'WATCH': 'regarder', 'READ': 'lire', 'PLAY': 'jouer', 'RUN': 'courir', 'RIDE': 'monter',
+    'REMEMBER': 'rappeler', 'HAPPEN': 'passer', 'REST': 'reposer', 'CLEAN': 'nettoyer',
     'BOOK': 'réserver', 'SELL': 'vendre', 'LEARN': 'apprendre', 'WIN': 'gagner', 'STOP': 'arrêter',
     'WRITE': 'écrire', 'TRAVEL': 'voyager', 'CELEBRATE': 'fêter',
 }
@@ -71,6 +71,9 @@ CONJ = {
     'payer': ('paie paies paie payons payez paient', 'paier', 'payé', 'A', 'paie'),
     'récupérer': ('récupère récupères récupère récupérons récupérez récupèrent', 'récupérer', 'récupéré', 'A',
                   'récupère'),
+    'connaître': ('connais connais connaît connaissons connaissez connaissent', 'connaîtr', 'connu', 'A',
+                  'connais'),
+    'rendre': ('rends rends rend rendons rendez rendent', 'rendr', 'rendu', 'A', 'rends'),
     'faire': ('fais fais fait faisons faites font', 'fer', 'fait', 'A', 'fais'),
     'obtenir': ('obtiens obtiens obtient obtenons obtenez obtiennent', 'obtiendr', 'obtenu', 'A', 'obtiens'),
     'savoir': ('sais sais sait savons savez savent', 'saur', 'su', 'A', 'sache'),
@@ -89,6 +92,16 @@ CONJ = {
 # Verbs said with a reflexive pronoun that follows the subject: je me repose, il s'est passé, repose-toi,
 # reposons-nous. They take être in the passé composé.
 REFLEXIVE = {'rappeler', 'passer', 'reposer'}
+# KNOW with an object is "connaître" (je connais Ana); "savoir" is KNOW with no object.
+OBJ_VERB = {'KNOW': 'connaître'}
+# Verbs whose object is an indirect object after a fixed phrase: "rendre visite à Ana", "je lui rends
+# visite", "envoie-moi un SMS". Each entry: verb, the phrase, the phrase after a negation.
+# VISIT is said this way only for people and animals; places and things keep "visiter".
+DATIVE = {'VISIT': ('rendre', 'visite', 'visite'), 'TEXT': ('envoyer', 'un sms', 'de sms')}
+DATIVE_ANIMATE = {'VISIT'}
+# The same verbs with no object at all, where there is no plain verb: "j'écris un SMS".
+NO_OBJ = {'TEXT': ('écrire', 'un sms', 'de sms')}
+SURFACE = {'sms': 'SMS'}                             # words written in capitals
 NO_AGREE = {'rappeler'}                              # "elle s'est rappelé": the pronoun is not the object
 # Intransitive motion verbs: "de" after them means FROM ("je viens du parc"). To keep that reading
 # unique, a partitive object of these verbs (not real French anyway) is written "un peu de" / "plusieurs".
@@ -103,6 +116,7 @@ QUANT_OBJ = FROM_DE | {'WALK'}
 IMPARFAIT = {
     'être': 'étais étais était étions étiez étaient', 'avoir': 'avais avais avait avions aviez avaient',
     'vouloir': 'voulais voulais voulait voulions vouliez voulaient',
+    'connaître': 'connaissais connaissais connaissait connaissions connaissiez connaissaient',
     'savoir': 'savais savais savait savions saviez savaient',
     'aller': 'allais allais allait allions alliez allaient',          # only in "aller bien", "aller mieux"
 }
@@ -184,12 +198,15 @@ ADJ = {
     'SPARE': '=de rechange', 'EXTRA': 'supplémentaire/=en plus',
     # Round 3. HUNGRY, THIRSTY, RIGHT, WRONG, BETTER have idioms for people (ADJ_IDIOM); these are the
     # forms for things and for use next to a noun.
-    'GREAT': 'génial,géniale,géniaux,géniales', 'NICE': '=sympa/gentil,gentille', 'FUN': 'amusant/marrant',
+    'GREAT': 'génial,géniale,géniaux,géniales', 'NICE': 'sympa,sympa,sympas,sympas/gentil,gentille', 'FUN': 'amusant/marrant',
     'BEAUTIFUL': '<beau,belle,beaux,belles,bel', 'HUNGRY': 'affamé', 'THIRSTY': 'assoiffé',
     'EXCITED': 'impatient', 'WORRIED': 'inquiet,inquiète', 'AVAILABLE': 'disponible/dispo', 'EASY': 'facile',
     'HARD': 'difficile/dur', 'CHEAP': '=bon marché', 'EXPENSIVE': 'cher,chère', 'CLEAN': 'propre',
-    'DIRTY': 'sale', 'RIGHT': 'correct', 'WRONG': 'faux,fausse', 'IMPORTANT': 'important',
+    'DIRTY': 'sale', 'RIGHT': 'correct', 'WRONG': 'faux,fausse/incorrect', 'IMPORTANT': 'important',
     'POSSIBLE': 'possible', 'BETTER': '=mieux/meilleur',
+}
+# Forms used next to a noun when they differ: "un meilleur sac"; "faux" there would read as fake.
+ADJ_ATTR = {'BETTER': '<meilleur', 'WRONG': 'incorrect',
 }
 ADJ_PRED = {'FAR': 'loin'}                           # invariable form used after the copula
 ADJ_ANIMATE = {'FULL': 'rassasié'}                   # form used after the copula for a person or animal
@@ -204,10 +221,10 @@ ADV = {
     'TOGETHER': 'ensemble',
     # "toujours" stays STILL, so ALWAYS is the unambiguous "tout le temps".
     'ALWAYS': 'tout le temps', 'SOMETIMES': 'parfois/des fois', 'PROBABLY': 'probablement',
-    'DEFINITELY': 'certainement', 'ALMOST': 'presque',
+    'DEFINITELY': 'sans aucun doute', 'ALMOST': 'presque',
 }
 # Rendered right after the conjugated verb ("j'ai déjà mangé"); the others go to the end of the clause.
-ADV_MID = {'ALREADY', 'STILL', 'ALSO', 'MAYBE', 'SOON', 'ONLY', 'SOMETIMES', 'PROBABLY', 'DEFINITELY', 'ALMOST'}
+ADV_MID = {'ALREADY', 'STILL', 'ALSO', 'MAYBE', 'SOON', 'ONLY', 'SOMETIMES', 'PROBABLY', 'ALMOST'}
 
 TIME = {
     'TODAY': "aujourd'hui", 'TOMORROW': 'demain', 'TONIGHT': 'ce soir', 'YESTERDAY': 'hier',

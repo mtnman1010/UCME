@@ -8,8 +8,12 @@ they carry tense and person (llego / llegó, esta / está). Other words are also
 #   lemma ending in -se   reflexive (me quedo, quédate)
 #   ~con                  the object is introduced by "con" (reunirse con Ana)
 #   +o / -o               this lemma is used only with / only without an object
+#   ~en                   the object is introduced by "en" (montar en la bici)
 #   <dat                  gustar pattern: the one who likes is a dative (a Ana le gusta el café) and
 #                         the verb agrees with the thing liked
+#   +t                    only when the object is a thing
+#   >a                    the object is an indirect object: always "a", pronouns me / te / le / les
+#   other words           fixed words after the verb (mandar un mensaje)
 VERB = {
     'BE_AT': 'estar', 'HAVE': 'tener', 'GO': 'ir', 'COME': 'venir', 'NEED': 'necesitar', 'WANT': 'querer',
     'BRING': 'traer', 'TAKE': 'llevar', 'MEET': 'reunirse ~con', 'WAIT': 'esperar', 'CALL': 'llamar',
@@ -23,14 +27,16 @@ VERB = {
     'START': 'empezar | comenzar', 'FINISH': 'terminar | acabar', 'CANCEL': 'cancelar', 'CHANGE': 'cambiar',
     'USE': 'usar | utilizar', 'PAY': 'pagar', 'CARRY': 'transportar', 'WASH': 'lavar', 'COOK': 'cocinar',
     'DRIVE': 'conducir | manejar',
-    # hacer is DO, so MAKE is "preparar". ver is SEE, so WATCH is "mirar". querer is WANT, so LOVE is
-    # "amar". escribir is WRITE, so TEXT is "mensajear". KNOW is saber (a fact), not conocer (a person).
-    'DO': 'hacer', 'MAKE': 'preparar', 'GET': 'conseguir', 'KNOW': 'saber', 'LIKE': 'gustar <dat',
-    'LOVE': 'amar', 'TALK': 'hablar', 'PLAN': 'planear | planificar', 'ORDER': 'pedir', 'VISIT': 'visitar',
-    'TRY': 'probar', 'WATCH': 'mirar', 'READ': 'leer', 'PLAY': 'jugar', 'RUN': 'correr', 'RIDE': 'montar',
-    'REMEMBER': 'recordar', 'TEXT': 'mensajear', 'HAPPEN': 'pasar | ocurrir', 'REST': 'descansar',
-    'CLEAN': 'limpiar', 'BOOK': 'reservar', 'SELL': 'vender', 'LEARN': 'aprender', 'WIN': 'ganar',
-    'STOP': 'parar', 'WRITE': 'escribir', 'TRAVEL': 'viajar', 'CELEBRATE': 'celebrar',
+    # hacer is DO, so MAKE is "preparar". ver is SEE, so WATCH is "mirar". KNOW is saber with no object
+    # and conocer with one. Things are loved with encantar; "te quiero" is also "I want you", so people
+    # are loved with amar. "pasar" with an object is "hand over", so HAPPEN is ocurrir.
+    'DO': 'hacer', 'MAKE': 'preparar', 'GET': 'conseguir', 'KNOW': 'saber -o | conocer +o',
+    'LIKE': 'gustar <dat', 'LOVE': 'encantar <dat +t | amar', 'TALK': 'hablar', 'PLAN': 'planear | planificar',
+    'ORDER': 'pedir', 'VISIT': 'visitar', 'TRY': 'probar', 'WATCH': 'mirar', 'READ': 'leer', 'PLAY': 'jugar',
+    'RUN': 'correr', 'RIDE': 'montar ~en', 'REMEMBER': 'recordar', 'TEXT': 'mandar un mensaje >a | mensajear',
+    'HAPPEN': 'ocurrir | pasar -o', 'REST': 'descansar', 'CLEAN': 'limpiar', 'BOOK': 'reservar',
+    'SELL': 'vender', 'LEARN': 'aprender', 'WIN': 'ganar', 'STOP': 'parar', 'WRITE': 'escribir',
+    'TRAVEL': 'viajar', 'CELEBRATE': 'celebrar',
 }
 
 # Irregular conjugation. Persons are always yo, tú, él, nosotros, vosotros, ellos.
@@ -61,7 +67,7 @@ IRREG = {
     'volver': dict(sc='ue', part='vuelto'), 'devolver': dict(sc='ue', part='devuelto'),
     'perder': dict(sc='ie'), 'cerrar': dict(sc='ie'), 'empezar': dict(sc='ie'), 'comenzar': dict(sc='ie'),
     'dormir': dict(sc='ue', pret3='durmió durmieron', ger='durmiendo', sjw='durm'),
-    'recoger': dict(yo='recojo'),
+    'recoger': dict(yo='recojo'), 'conocer': dict(yo='conozco'),
     'enviar': dict(pres='envío envías envía enviamos enviáis envían', sjw='envi'),
     'conducir': dict(yo='conduzco', pret='conduj'),
     'abrir': dict(part='abierto'), 'escribir': dict(part='escrito'),
@@ -77,7 +83,7 @@ IRREG = {
     'leer': dict(pret='leí leíste leyó leímos leísteis leyeron', ger='leyendo', part='leído'),
 }
 # States: their past is the imperfect (estaba, tenía). "Tuve el mapa" would mean "I got the map".
-STATIVE = 'estar ser tener querer necesitar saber'.split()
+STATIVE = 'estar ser tener querer necesitar saber conocer'.split()
 SHOULD = 'debería deberías debería deberíamos deberíais deberían'      # conditional of deber
 SHOULD_SJ = 'deba debas deba debamos debáis deban'                      # after "espero que"
 
@@ -120,7 +126,7 @@ NOUN = {
     'SIGNAL': 'f señal', 'WEATHER': 'm clima/tiempo', 'RAIN': 'f lluvia', 'STORM': 'f tormenta',
     'SNOW': 'f nieve', 'WIND': 'm viento', 'PROBLEM': 'm problema', 'QUESTION': 'f pregunta',
     'ADDRESS': 'f dirección', 'LIST': 'f lista',
-    'NIGHT': 'f noche', 'FAMILY': 'f familia', 'WIFE': 'f* esposa', 'HUSBAND': 'm* marido/esposo',
+    'NIGHT': 'f noche', 'FAMILY': 'f* familia', 'WIFE': 'f* esposa', 'HUSBAND': 'm* marido/esposo',
     # One "padre" is DAD; "padres" are parents. "hijo" is SON, so KID is only "niño".
     'PARENT': 'm* progenitor|padres/progenitora|progenitoras', 'SON': 'm* hijo', 'DAUGHTER': 'f* hija', 'BABY': 'm* bebé',
     'PERSON': 'f* persona', 'RESERVATION': 'f reserva', 'RACE': 'f carrera', 'MOVIE': 'f película/peli',
@@ -128,9 +134,9 @@ NOUN = {
     'RESTAURANT': 'm restaurante', 'BAR': 'm bar', 'DRINK': 'f bebida', 'BEER': 'f cerveza', 'WINE': 'm vino',
     'IDEA': 'f idea', 'THING': 'f cosa', 'JOB': 'm empleo', 'NAME': 'm nombre', 'NUMBER': 'm número',
     'EMAIL': 'm correo/email|emails/mail|mails', 'PACKAGE': 'm paquete', 'BILL': 'f factura',
-    'CLASS': 'f clase', 'TEAM': 'm equipo', 'VACATION': 'f vacación|vacaciones', 'TRAFFIC': 'm tráfico',
+    'CLASS': 'f clase', 'TEAM': 'm* equipo', 'VACATION': 'f vacación|vacaciones', 'TRAFFIC': 'm tráfico',
     'ACCIDENT': 'm accidente', 'CHURCH': 'f iglesia', 'GYM': 'm gimnasio', 'BANK': 'm banco',
-    'PHARMACY': 'f farmacia', 'MENU': 'm menú|menús', 'TABLE': 'f mesa', 'BED': 'f cama', 'SHOE': 'm zapato',
+    'PHARMACY': 'f farmacia', 'MENU': 'f carta/menú|menús', 'TABLE': 'f mesa', 'BED': 'f cama', 'SHOE': 'm zapato',
     'COMPUTER': 'm ordenador', 'TV': 'f tele/televisión/televisor', 'MUSIC': 'f música',
 }
 # Nouns with another word after mi / tu / nuestro. (None now: "hijo" is SON.)
@@ -171,7 +177,7 @@ ADJ = {
     'EXPENSIVE': ('ser', 'caro', 'caro'), 'CLEAN': ('estar', 'limpio', 'limpio'),
     'DIRTY': ('estar', 'sucio', 'sucio'), 'RIGHT': ('ser', 'correcto', 'correcto'),
     'WRONG': ('ser', 'incorrecto', 'incorrecto'), 'IMPORTANT': ('ser', 'importante', 'importante'),
-    'POSSIBLE': ('ser', 'posible', 'posible'), 'BETTER': ('estar', 'mejor', 'mejor'),
+    'POSSIBLE': ('ser', 'posible', 'posible'), 'BETTER': ('estar', 'mejor=', 'mejor'),
 }
 
 # For people and animals (subject of the predicate, or the noun the adjective is attached to).
@@ -246,6 +252,7 @@ INTJ = {
     'I_AGREE': 'estoy de acuerdo', 'NO_WAY': 'no puede ser/qué va', 'LOOKING_FORWARD': 'tengo muchas ganas/tengo ganas',
 }
 INTJ_QUESTION = {'HOW_ARE_YOU', 'REALLY', 'WHAT_HAPPENED'}      # written ¿...?
+INTJ_EXCLAIM = {'NICE', 'CANT_WAIT'}                            # written ¡...!
 
 # The speaker's stance. After "espero que" the clause is in the subjunctive.
 FRAME = {'THINK': 'creo que/pienso que', 'HOPE': 'espero que', 'KNOW': 'sé que',

@@ -41,15 +41,15 @@ AMBIGUOUS = {
     # Round 3: "vamos a ..." is usually "let's". "te quiero" is "I love you", not "I want you". "como" is
     # mostly "like/as", not "I eat". "para" is mostly "for", not "stop". "hijos" is children, not only sons.
     # "aún no / todavía no" is "not yet".
-    'es': re.compile(r"\btiendas?\b(?! de campaña)|\bvamos\b|\b(?:te|os|lo|la|los|las) quier\w+\b|\bcomo\b"
+    'es': re.compile(r"\btiendas?\b(?! de campaña)|\bvamos\b|\b(?:te|os|lo|la|los|las) quier\w+\b(?! mucho)|\bcomo\b"
                      r"|\bpara\b|\bhijos\b|\b(?:aún|todavía) no\b"),
     # "au café" is the place, which this lexicon calls "bistrot". "toujours" is "still" or "always".
     # "à la maison" is the everyday "at home", but "maison" here is HOUSE and HOME is "chez moi".
     # Round 3: "courses" is shopping, not races. "la femme" and "la fille" are a woman and a girl, not WIFE
-    # and DAUGHTER. "aimer" is like or love. "rouler" is usually driving, not RIDE. "il s'est passé" is
+    # and DAUGHTER. "aimer" is like or love. "monter" is usually going up, not RIDE. "il s'est passé" is
     # impersonal, not "he". "ça va bien" is "I am fine", not "it is fine".
     'fr': re.compile(r"\b(?:au|aux|dans le|dans un|dans les) cafés?\b|\btoujours\b|\bà la maison\b"
-                     r"|\bcourses\b|\b(?:la|une|les|des|cette) (?:femmes?|filles?)\b|\baim\w+\b|\broul\w+\b"
+                     r"|\bcourses\b|\b(?:la|une|les|des|cette) (?:femmes?|filles?)\b|\baim\w+\b|\bmont(?:e|es|ons|ez|ent|é|er|era\w*)\b"
                      r"|\bil (?:s'est passé|se passe)\b|\bça va (?:bien|mal|mieux)\b"),
 }
 

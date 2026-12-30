@@ -150,15 +150,15 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 138 | GET | I got the map. | Conseguí el mapa. | J'ai obtenu la carte. |
 | 139 | GET | She will not get the map. | Ella no conseguirá el mapa. | Elle n'obtiendra pas la carte. |
 | 140 | GET | Get the map. | ¡Consigue el mapa! | Obtiens la carte. |
-| 141 | KNOW | I knew the map. | Yo sabía el mapa. | Je savais la carte. |
-| 142 | KNOW | She will not know the map. | Ella no sabrá el mapa. | Elle ne saura pas la carte. |
-| 143 | KNOW | Do you know the map? | ¿Sabes el mapa? | Est-ce que tu sais la carte ? |
+| 141 | KNOW | I knew the map. | Yo conocía el mapa. | Je connaissais la carte. |
+| 142 | KNOW | She will not know the map. | Ella no conocerá el mapa. | Elle ne connaîtra pas la carte. |
+| 143 | KNOW | Do you know the map? | ¿Conoces el mapa? | Est-ce que tu connais la carte ? |
 | 144 | LIKE | I liked the map. | Me gustó el mapa. | J'ai apprécié la carte. |
 | 145 | LIKE | She will not like the map. | A ella no le gustará el mapa. | Elle n'appréciera pas la carte. |
 | 146 | LIKE | Do you like the map? | ¿Te gusta el mapa? | Est-ce que tu apprécies la carte ? |
-| 147 | LOVE | I loved the map. | Amé el mapa. | J'ai aimé la carte. |
-| 148 | LOVE | She will not love the map. | Ella no amará el mapa. | Elle n'aimera pas la carte. |
-| 149 | LOVE | Do you love the map? | ¿Amas el mapa? | Est-ce que tu aimes la carte ? |
+| 147 | LOVE | I loved the map. | Me encantó el mapa. | J'ai aimé la carte. |
+| 148 | LOVE | She will not love the map. | A ella no le encantará el mapa. | Elle n'aimera pas la carte. |
+| 149 | LOVE | Do you love the map? | ¿Te encanta el mapa? | Est-ce que tu aimes la carte ? |
 | 150 | TALK | I talked the map. | Hablé el mapa. | J'ai parlé la carte. |
 | 151 | TALK | She will not talk the map. | Ella no hablará el mapa. | Elle ne parlera pas la carte. |
 | 152 | TALK | Talk the map. | ¡Habla el mapa! | Parle la carte. |
@@ -186,18 +186,18 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 174 | RUN | I ran the map. | Corrí el mapa. | J'ai couru la carte. |
 | 175 | RUN | She will not run the map. | Ella no correrá el mapa. | Elle ne courra pas la carte. |
 | 176 | RUN | Run the map. | ¡Corre el mapa! | Cours la carte. |
-| 177 | RIDE | I rode the map. | Monté el mapa. | J'ai roulé la carte. |
-| 178 | RIDE | She will not ride the map. | Ella no montará el mapa. | Elle ne roulera pas la carte. |
-| 179 | RIDE | Ride the map. | ¡Monta el mapa! | Roule la carte. |
+| 177 | RIDE | I rode the map. | Monté en el mapa. | J'ai monté la carte. |
+| 178 | RIDE | She will not ride the map. | Ella no montará en el mapa. | Elle ne montera pas la carte. |
+| 179 | RIDE | Ride the map. | ¡Monta en el mapa! | Monte la carte. |
 | 180 | REMEMBER | I remembered the map. | Recordé el mapa. | Je me suis rappelé la carte. |
 | 181 | REMEMBER | She will not remember the map. | Ella no recordará el mapa. | Elle ne se rappellera pas la carte. |
 | 182 | REMEMBER | Remember the map. | ¡Recuerda el mapa! | Rappelle-toi la carte. |
-| 183 | TEXT | I texted the map. | Mensajeé el mapa. | J'ai texté la carte. |
-| 184 | TEXT | She will not text the map. | Ella no mensajeará el mapa. | Elle ne textera pas la carte. |
-| 185 | TEXT | Text the map. | ¡Mensajea el mapa! | Texte la carte. |
-| 186 | HAPPEN | I happened the map. | Pasé el mapa. | Je me suis passé la carte. |
-| 187 | HAPPEN | She will not happen the map. | Ella no pasará el mapa. | Elle ne se passera pas la carte. |
-| 188 | HAPPEN | Do you happen the map? | ¿Pasas el mapa? | Est-ce que tu te passes la carte ? |
+| 183 | TEXT | I texted the map. | Mandé un mensaje al mapa. | J'ai envoyé un SMS à la carte. |
+| 184 | TEXT | She will not text the map. | Ella no mandará un mensaje al mapa. | Elle n'enverra pas de SMS à la carte. |
+| 185 | TEXT | Text the map. | ¡Manda un mensaje al mapa! | Envoie un SMS à la carte. |
+| 186 | HAPPEN | I happened the map. | Ocurrí el mapa. | Je me suis passé la carte. |
+| 187 | HAPPEN | She will not happen the map. | Ella no ocurrirá el mapa. | Elle ne se passera pas la carte. |
+| 188 | HAPPEN | Do you happen the map? | ¿Ocurres el mapa? | Est-ce que tu te passes la carte ? |
 | 189 | REST | I rested the map. | Descansé el mapa. | Je me suis reposé la carte. |
 | 190 | REST | She will not rest the map. | Ella no descansará el mapa. | Elle ne se reposera pas la carte. |
 | 191 | REST | Rest the map. | ¡Descansa el mapa! | Repose-toi la carte. |
@@ -614,7 +614,7 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 379 | NIGHT | I see the night. | Veo la noche. | Je vois la nuit. |
 | 380 | NIGHT | We have 2 nights. | Tenemos 2 noches. | Nous avons 2 nuits. |
 | 381 | NIGHT | He is near my night. | Él está cerca de mi noche. | Il est près de ma nuit. |
-| 382 | FAMILY | I see the family. | Veo la familia. | Je vois la famille. |
+| 382 | FAMILY | I see the family. | Veo a la familia. | Je vois la famille. |
 | 383 | FAMILY | We have 2 families. | Tenemos 2 familias. | Nous avons 2 familles. |
 | 384 | FAMILY | He is near my family. | Él está cerca de mi familia. | Il est près de ma famille. |
 | 385 | WIFE | I see the wife. | Veo a la esposa. | Je vois la femme. |
@@ -701,7 +701,7 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 466 | CLASS | I see the class. | Veo la clase. | Je vois la leçon. |
 | 467 | CLASS | We have 2 classes. | Tenemos 2 clases. | Nous avons 2 leçons. |
 | 468 | CLASS | He is near my class. | Él está cerca de mi clase. | Il est près de ma leçon. |
-| 469 | TEAM | I see the team. | Veo el equipo. | Je vois l'équipe. |
+| 469 | TEAM | I see the team. | Veo al equipo. | Je vois l'équipe. |
 | 470 | TEAM | We have 2 teams. | Tenemos 2 equipos. | Nous avons 2 équipes. |
 | 471 | TEAM | He is near my team. | Él está cerca de mi equipo. | Il est près de mon équipe. |
 | 472 | VACATION | I see the vacation. | Veo la vacación. | Je vois le congé. |
@@ -725,9 +725,9 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 490 | PHARMACY | I see the pharmacy. | Veo la farmacia. | Je vois la pharmacie. |
 | 491 | PHARMACY | We have 2 pharmacies. | Tenemos 2 farmacias. | Nous avons 2 pharmacies. |
 | 492 | PHARMACY | He is near my pharmacy. | Él está cerca de mi farmacia. | Il est près de ma pharmacie. |
-| 493 | MENU | I see the menu. | Veo el menú. | Je vois le menu. |
-| 494 | MENU | We have 2 menus. | Tenemos 2 menús. | Nous avons 2 menus. |
-| 495 | MENU | He is near my menu. | Él está cerca de mi menú. | Il est près de mon menu. |
+| 493 | MENU | I see the menu. | Veo la carta. | Je vois le menu. |
+| 494 | MENU | We have 2 menus. | Tenemos 2 cartas. | Nous avons 2 menus. |
+| 495 | MENU | He is near my menu. | Él está cerca de mi carta. | Il est près de mon menu. |
 | 496 | TABLE | I see the table. | Veo la mesa. | Je vois la table. |
 | 497 | TABLE | We have 2 tables. | Tenemos 2 mesas. | Nous avons 2 tables. |
 | 498 | TABLE | He is near my table. | Él está cerca de mi mesa. | Il est près de ma table. |
@@ -863,7 +863,7 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 110 | GREAT | The doors were not great. | Las puertas no eran geniales. | Les portes n'étaient pas géniales. |
 | 111 | GREAT | I need a great bag. | Necesito una bolsa genial. | J'ai besoin d'un sac génial. |
 | 112 | NICE | I am nice. | Soy agradable. | Je suis sympa. |
-| 113 | NICE | The doors were not nice. | Las puertas no eran agradables. | Les portes n'étaient pas sympa. |
+| 113 | NICE | The doors were not nice. | Las puertas no eran agradables. | Les portes n'étaient pas sympas. |
 | 114 | NICE | I need a nice bag. | Necesito una bolsa agradable. | J'ai besoin d'un sac sympa. |
 | 115 | FUN | I am fun. | Soy divertido. | Je suis amusant. |
 | 116 | FUN | The doors were not fun. | Las puertas no eran divertidas. | Les portes n'étaient pas amusantes. |
@@ -909,7 +909,7 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 156 | RIGHT | I need a correct bag. | Necesito una bolsa correcta. | J'ai besoin d'un sac correct. |
 | 157 | WRONG | I am wrong. | Estoy equivocado. | J'ai tort. |
 | 158 | WRONG | The doors were not wrong. | Las puertas no eran incorrectas. | Les portes n'étaient pas fausses. |
-| 159 | WRONG | I need a wrong bag. | Necesito una bolsa incorrecta. | J'ai besoin d'un sac faux. |
+| 159 | WRONG | I need a wrong bag. | Necesito una bolsa incorrecta. | J'ai besoin d'un sac incorrect. |
 | 160 | IMPORTANT | I am important. | Soy importante. | Je suis important. |
 | 161 | IMPORTANT | The doors were not important. | Las puertas no eran importantes. | Les portes n'étaient pas importantes. |
 | 162 | IMPORTANT | I need an important bag. | Necesito una bolsa importante. | J'ai besoin d'un sac important. |
@@ -917,8 +917,8 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 164 | POSSIBLE | The doors were not possible. | Las puertas no eran posibles. | Les portes n'étaient pas possibles. |
 | 165 | POSSIBLE | I need a possible bag. | Necesito una bolsa posible. | J'ai besoin d'un sac possible. |
 | 166 | BETTER | I am better. | Estoy mejor. | Je vais mieux. |
-| 167 | BETTER | The doors were not better. | Las puertas no estaban mejores. | Les portes n'étaient pas mieux. |
-| 168 | BETTER | I need a better bag. | Necesito una bolsa mejor. | J'ai besoin d'un sac mieux. |
+| 167 | BETTER | The doors were not better. | Las puertas no estaban mejor. | Les portes n'étaient pas mieux. |
+| 168 | BETTER | I need a better bag. | Necesito una bolsa mejor. | J'ai besoin d'un meilleur sac. |
 
 ## Adverbs
 
@@ -937,7 +937,7 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 11 | ALWAYS | We wait always. | Siempre esperamos. | Nous attendons tout le temps. |
 | 12 | SOMETIMES | We wait sometimes. | A veces esperamos. | Nous attendons parfois. |
 | 13 | PROBABLY | We wait probably. | Probablemente esperamos. | Nous attendons probablement. |
-| 14 | DEFINITELY | We wait definitely. | Sin duda esperamos. | Nous attendons certainement. |
+| 14 | DEFINITELY | We wait definitely. | Sin duda esperamos. | Nous attendons sans aucun doute. |
 | 15 | ALMOST | We wait almost. | Casi esperamos. | Nous attendons presque. |
 
 ## Times
@@ -1006,7 +1006,7 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 16 | GOOD_LUCK | Good luck. | Buena suerte. | Bonne chance. |
 | 17 | GOOD | Good. | Bien. | Bien. |
 | 18 | COOL | Cool. | Guay. | Cool. |
-| 19 | NICE | Nice. | Qué bien. | Sympa. |
+| 19 | NICE | Nice. | ¡Qué bien! | Sympa. |
 | 20 | AWESOME | Awesome. | Increíble. | Génial. |
 | 21 | LOL | Lol. | Jaja. | Mdr. |
 | 22 | YAY | Yay. | Yupi. | Youpi. |
@@ -1029,7 +1029,7 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 39 | CONGRATS | Congrats. | Enhorabuena. | Félicitations. |
 | 40 | TAKE_CARE | Take care. | Cuídate. | Prends soin de toi. |
 | 41 | FEEL_BETTER | Feel better. | Que te mejores. | Bon rétablissement. |
-| 42 | CANT_WAIT | Can't wait. | Qué ganas. | J'ai trop hâte. |
+| 42 | CANT_WAIT | Can't wait. | ¡Qué ganas! | J'ai trop hâte. |
 | 43 | YOURE_WELCOME | You're welcome. | De nada. | De rien. |
 | 44 | LOVE_YOU | Love you. | Te quiero mucho. | Je t'aime fort. |
 | 45 | MISS_YOU | Miss you. | Te echo de menos. | Tu me manques. |
@@ -1173,11 +1173,11 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 116 | stance SURE future | I am sure Ana will come. | Estoy seguro de que Ana vendrá. | Je suis sûr qu'Ana viendra. |
 | 117 | stance SURE negative | I am sure you do not have the keys. | Estoy seguro de que no tienes las llaves. | Je suis sûr que tu n'as pas les clés. |
 | 118 | stance SURE after but | But I am sure they are late. | Pero estoy seguro de que ellos llegan tarde. | Mais je suis sûr qu'ils sont en retard. |
-| 119 | addressed phrase | Thanks Ana. | Gracias Ana. | Merci Ana. |
-| 120 | addressed phrase | Hello Ana. | Hola Ana. | Salut Ana. |
-| 121 | addressed phrase | How are you Ana? | ¿Cómo estás Ana? | Ça va Ana ? |
-| 122 | addressed phrase | Happy birthday Ana. | Feliz cumpleaños Ana. | Joyeux anniversaire Ana. |
-| 123 | addressed phrase | Sorry Ana. | Lo siento Ana. | Désolé Ana. |
+| 119 | addressed phrase | Thanks Ana. | Gracias, Ana. | Merci Ana. |
+| 120 | addressed phrase | Hello Ana. | Hola, Ana. | Salut Ana. |
+| 121 | addressed phrase | How are you Ana? | ¿Cómo estás, Ana? | Ça va Ana ? |
+| 122 | addressed phrase | Happy birthday Ana. | Feliz cumpleaños, Ana. | Joyeux anniversaire Ana. |
+| 123 | addressed phrase | Sorry Ana. | Lo siento, Ana. | Désolé Ana. |
 | 124 | connector AND | And we are tired. | Y estamos cansados. | Et nous sommes fatigués. |
 | 125 | connector BUT | But we are tired. | Pero estamos cansados. | Mais nous sommes fatigués. |
 | 126 | connector SO | So we are tired. | Así que estamos cansados. | Donc nous sommes fatigués. |

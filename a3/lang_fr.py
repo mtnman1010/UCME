@@ -34,8 +34,8 @@ Canonical choices made to keep rendering and parsing one-to-one:
   clock        N "à 7 h 30"; PM 24-hour "à 19 h 30"; AM "à 7 h 30 du matin"; the hours after noon and
                midnight "à midi 30", "à minuit 15", and on the hour "à midi pile", "à minuit pile".
   adverbs      déjà, toujours (STILL), aussi, peut-être, bientôt, seulement, parfois, probablement,
-               certainement, presque follow the conjugated verb; maintenant, à nouveau, à la place,
-               ensemble, tout le temps (ALWAYS) close the clause.
+               presque follow the conjugated verb; maintenant, à nouveau, à la place,
+               ensemble, sans aucun doute, tout le temps (ALWAYS) close the clause.
   let's        the nous imperative with no subject: "Mangeons.", "Appelons-le.", "N'attendons pas.",
                "Ne l'appelons pas.". A statement or question always has its subject "nous".
   reflexives   se rappeler, se passer, se reposer: "je me repose", "ça s'est passé", "repose-toi",
@@ -82,12 +82,16 @@ def _lemma(inf):
 
 
 VLEM = dict(L.VERB)
-LEM = {inf: _lemma(inf) for inf in set(VLEM.values()) | set(L.MODAL.values())}
+DAT = {k: (v, (tuple(a.split()), tuple(b.split()))) for k, (v, a, b) in L.DATIVE.items()}
+NOOBJ = {k: (v, (tuple(a.split()), tuple(b.split()))) for k, (v, a, b) in L.NO_OBJ.items()}
+LEM = {inf: _lemma(inf) for inf in set(VLEM.values()) | set(L.MODAL.values()) | set(L.OBJ_VERB.values())
+       | {v for v, _ in DAT.values()} | {v for v, _ in NOOBJ.values()}}
 LEMMA_KEY = {inf: k for k, inf in VLEM.items() if k not in ('BE_AT', 'HAVE', 'NEED')}
+OBJ_LEMMA = {inf: k for k, inf in L.OBJ_VERB.items()}
 MODAL_LEMMA = {inf: m for m, inf in L.MODAL.items()}
 SHOULD = L.SHOULD.split()
 
-STATIVE = ('être', 'avoir', 'vouloir', 'savoir')              # PAST is the imparfait
+STATIVE = ('être', 'avoir', 'vouloir', 'savoir', 'connaître')              # PAST is the imparfait
 FIN = {}          # finite form -> {person index: (infinitive, PRES|FUT|COND|IMPF)}
 PART = {}         # past participle in any agreement -> infinitive
 INF = {}          # infinitive -> infinitive
@@ -170,6 +174,12 @@ for _k, _s in L.ADJ.items():
             ADJF[_k] = (_pre, _forms, _mv)
         for _w in _forms + ((_mv,) if _mv else ()):
             assert ADJ_SURF.setdefault(tuple(_w.split()), _k) == _k, _w
+ATTRF = {k: _adj_forms(v) for k, v in L.ADJ_ATTR.items()}
+ATTR_SURF = {toks: k for toks, k in ADJ_SURF.items() if k not in ATTRF}      # adjectives next to a noun
+for _k, (_pre, _forms, _mv) in ATTRF.items():
+    for _w in _forms:
+        assert ATTR_SURF.setdefault(tuple(_w.split()), _k) == _k, _w
+        assert ADJ_SURF.setdefault(tuple(_w.split()), _k) == _k, _w
 ADJ_ANIMATE = {k: _adj_forms(v)[1] for k, v in L.ADJ_ANIMATE.items()}
 IDIOM_SURF = {(verb, word): k for k, (verb, word) in L.ADJ_IDIOM.items()}
 
@@ -294,8 +304,10 @@ PERSON = {'1S': 0, '2S': 1, '3SM': 2, '3SF': 2, 'IT': 2, '1P': 3, '2P': 4, '3P':
 CLIT_W = {'1S': 'me', '2S': 'te', 'IT': 'le', '1P': 'nous', '2P': 'vous', '3P': 'les'}
 CLIT = {'me': '1S', 'te': '2S', "t'": '2S', 'le': 'IT', "l'": 'IT', 'nous': '1P', 'vous': '2P', 'les': '3P'}
 IMP_CLIT_W = {'1S': 'moi', '2S': 'toi', 'IT': 'le', '1P': 'nous', '2P': 'vous', '3P': 'les'}
-IMP_CLIT = {'moi': '1S', 'le': 'IT', 'nous': '1P', 'vous': '2P', 'les': '3P'}
-LETS_CLIT = {'toi': '2S', 'le': 'IT', 'vous': '2P', 'les': '3P'}
+IMP_CLIT = {'moi': '1S', 'le': 'IT', 'nous': '1P', 'vous': '2P', 'les': '3P', 'leur': 'D3P', 'lui': 'DIT'}
+LETS_CLIT = {'toi': '2S', 'le': 'IT', 'vous': '2P', 'les': '3P', 'leur': 'D3P', 'lui': 'DIT'}
+DAT_W = {'3P': 'leur', 'IT': 'lui'}                  # indirect object pronouns that differ
+DAT_CLIT = {'leur': 'D3P', 'lui': 'DIT'}             # read as markers, resolved by the dative verbs
 DISJ_W = {'1S': 'moi', '2S': 'toi', 'IT': 'ça', '1P': 'nous', '2P': 'vous', '3P': 'eux'}
 DISJ = {'moi': '1S', 'toi': '2S', 'ça': 'IT', 'cela': 'IT', 'nous': '1P', 'vous': '2P', 'eux': '3P', 'elles': '3P'}
 # determiner -> (det, plural?, gender it requires or None)
@@ -318,7 +330,8 @@ for _index in (NOUN_SURF, ADJ_SURF, ADV_SURF, TIME_SURF, INTJ_SURF):
 for _s in L.CONN.values():
     KNOWN.update(_s.replace('/', ' ').split())
 KNOWN.update(FIN, PART, INF, IMP, UNIT_SURF, SUBJ_SURF, CLIT, DISJ, DETS, PREPS, L.NUMWORD, L.TYPO, POLITE,
-             L.ELISION.values(), LEM, REFL_W, (w for f in FRAME_SURF for w in f),
+             L.ELISION.values(), LEM, REFL_W, DAT_CLIT, (w for _, cs in list(DAT.values()) + list(NOOBJ.values())
+                                                         for c in cs for w in c), (w for f in FRAME_SURF for w in f),
              (word for _, word in L.ADJ_IDIOM.values()),
              'ne pas à au aux de des du près côté chez ici là là-bas besoin est ce que quoi où quand '
              'plusieurs peu pile midi minuit jusque lui pendant h heure heures matin soir après-midi cela ça y en'.split())
@@ -364,6 +377,12 @@ def _animate(subj):
     return subj.head in L.ANIMATE if isinstance(subj, NP) else True
 
 
+def _animate_value(v):
+    if isinstance(v, NP):
+        return v.head in L.ANIMATE
+    return v[0] == 'name' or v[1] != 'IT'
+
+
 def r_np(np, ctx='n'):
     """Noun phrase as a list of words. ctx 'de' / 'a': governed by "de" / "à", which is included."""
     sg, pl, g = _noun(np)
@@ -371,7 +390,7 @@ def r_np(np, ctx='n'):
     noun = pl if plur else sg
     core = [str(np.num)] if np.num >= 2 else []
     if np.adj:
-        pre, forms, mv = ADJF[np.adj]
+        pre, forms, mv = ATTRF.get(np.adj) or ADJF[np.adj]
         form = forms[fem + 2 * plur]
         if pre and tuple(f'{form} {noun}'.split()) not in NOUN_SURF:      # "petit déjeuner" is breakfast
             if mv and not fem and not plur and _vowel(noun):
@@ -479,7 +498,7 @@ def render(item):
     c = validate(item)
     kind, key = c.pred
     pi, fem, plur = _agr(c.subj)
-    comp = []
+    comp, dative = [], False
     if kind == 'a':
         idiom = L.ADJ_IDIOM.get(key)
         if idiom and _animate(c.subj):
@@ -490,13 +509,25 @@ def render(item):
             comp = [L.ADJ_PRED[key] if key in L.ADJ_PRED else forms[fem + 2 * plur]]
     elif key == 'NEED':
         lemma, comp = 'avoir', ['besoin']
+    elif key in DAT and c.obj is not None and (key not in L.DATIVE_ANIMATE or _animate_value(c.obj)):
+        dative = True                                       # je rends visite à Ana, je lui envoie un SMS
+        lemma, comp = DAT[key][0], [L.SURFACE.get(w, w) for w in DAT[key][1][c.neg]]
+    elif key in NOOBJ and c.obj is None:
+        lemma, comp = NOOBJ[key][0], [L.SURFACE.get(w, w) for w in NOOBJ[key][1][c.neg]]
+    elif key in L.OBJ_VERB and c.obj is not None:
+        lemma = L.OBJ_VERB[key]
     else:
         lemma = VLEM[key]
     m = LEM[lemma]
 
     clit, objw = None, []
     if c.obj is not None:
-        if key == 'NEED':
+        if dative:
+            if not isinstance(c.obj, NP) and c.obj[0] == 'pro':
+                clit = c.obj[1]
+            else:
+                objw = r_value(c.obj, 'a')
+        elif key == 'NEED':
             objw = r_value(c.obj, 'de')
         elif not isinstance(c.obj, NP) and c.obj[0] == 'pro':
             clit = c.obj[1]
@@ -505,7 +536,7 @@ def render(item):
     mid = [ADV_W[a] for a in c.advs if a in MID]
     end = [ADV_W[a] for a in c.advs if a not in MID]
     ne, pas = (['ne'], ['pas']) if c.neg else ([], [])
-    cl = [CLIT_W[clit]] if clit else []
+    cl = [dative and DAT_W.get(clit) or CLIT_W[clit]] if clit else []
     refl = lemma in REFL
     if refl:
         cl = [REFL_W[pi]] + cl                              # je me le rappelle
@@ -516,7 +547,8 @@ def render(item):
         if c.neg:
             head = ['ne'] + cl + [verb, 'pas'] + mid
         else:
-            head = [verb + ('-' + IMP_CLIT_W[clit] if clit else '') + (own if refl else '')] + mid
+            post = dative and DAT_W.get(clit) or IMP_CLIT_W[clit] if clit else None
+            head = [verb + ('-' + post if clit else '') + (own if refl else '')] + mid
     else:
         if c.modal:
             fin = SHOULD[pi] if c.modal == 'SHOULD' else LEM[L.MODAL[c.modal]]['pres'][pi]
@@ -526,7 +558,7 @@ def render(item):
         elif c.tense == 'PAST':
             pp = m['pp']
             if lemma != 'être' and lemma not in L.NO_AGREE:
-                e, s = (fem, plur) if m['aux'] == 'E' else (False, clit in ('1P', '2P', '3P'))
+                e, s = (fem, plur) if m['aux'] == 'E' else (False, clit in ('1P', '2P', '3P') and not dative)
                 pp += 'e' if e else ''
                 pp += 's' if s and not pp.endswith('s') else ''
             group = ne + cl + [LEM['être' if m['aux'] == 'E' else 'avoir']['pres'][pi]] + pas + mid + [pp]
@@ -607,7 +639,7 @@ class _P:
         for pre in (0, 2, 1):                            # noun first: "petit déjeuner" is one noun
             adj, k = None, j
             if pre:
-                adj = ADJ_SURF.get(tuple(t[k:k + pre]))
+                adj = ATTR_SURF.get(tuple(t[k:k + pre]))
                 if not adj:
                     continue
                 k += pre
@@ -619,7 +651,7 @@ class _P:
                 k += length
                 if adj is None and self.post:
                     for post in (2, 1):
-                        adj = ADJ_SURF.get(tuple(t[k:k + post]))
+                        adj = ATTR_SURF.get(tuple(t[k:k + post]))
                         if adj:
                             k += post
                             break
@@ -734,7 +766,9 @@ class _P:
         if pi is not None and self.at(j) in (REFL_W[pi], "t'" if pi == 1 else None):
             starts.append((True, j + 1))
         for refl, j in starts:
-            for clit, k in [(None, j)] + ([(CLIT[self.t[j]], j + 1)] if self.at(j) in CLIT else []):
+            w = self.at(j)
+            for clit, k in [(None, j)] + ([(CLIT[w], j + 1)] if w in CLIT else []) + (
+                    [(DAT_CLIT[w], j + 1)] if w in DAT_CLIT else []):
                 yield clit, k, False, refl
                 if self.at(k) == 'y':
                     yield clit, k + 1, True, refl
@@ -863,6 +897,33 @@ class _P:
         impf = tense == 'IMPF'
         if impf:
             tense = 'PAST'
+        for key, (verb, phrases) in DAT.items():             # rendre visite à Ana, envoyer un SMS à Ana
+            phrase = phrases[base['neg']]
+            if lemma != verb or tuple(t[m:m + len(phrase)]) != phrase:
+                continue
+            k = m + len(phrase)
+            if clit:
+                pro = {'D3P': '3P', 'DIT': 'IT'}.get(clit, clit)
+                if clit in ('3P', 'IT') or key in L.DATIVE_ANIMATE and pro == 'IT':
+                    return                                   # "les", "le" are direct objects
+                tl = self.tail(k, key)
+                if tl:
+                    yield from out(('v', key), ('pro', pro), *tl)
+            else:
+                v = self.value(k, 'a')
+                tl = v and (key not in L.DATIVE_ANIMATE or _animate_value(v[0])) and self.tail(v[1], key)
+                if tl:
+                    yield from out(('v', key), v[0], *tl)
+            return
+        if clit in DAT_CLIT.values():
+            return
+        for key, (verb, phrases) in NOOBJ.items():           # écrire un SMS
+            phrase = phrases[base['neg']]
+            if lemma == verb and tuple(t[m:m + len(phrase)]) == phrase:
+                tl = None if clit else self.tail(m + len(phrase), key)
+                if tl:
+                    yield from out(('v', key), None, *tl)
+                return
         if lemma == 'être':
             if clit:
                 return
@@ -889,8 +950,16 @@ class _P:
             return
         if lemma == 'aller' and impf:
             return                                           # "j'allais au parc" is not a completed trip
-        key = 'HAVE' if lemma == 'avoir' else LEMMA_KEY[lemma]
+        key = 'HAVE' if lemma == 'avoir' else OBJ_LEMMA.get(lemma) or LEMMA_KEY.get(lemma)
+        if key is None:
+            return                                           # "rendre" alone is not in the lexicon
         for r in self.rest(m, clit, 'q' if key in L.QUANT_OBJ else 'neg' if base['neg'] else 'n', key):
+            if key in L.OBJ_VERB and (r[0] is None) != (lemma not in OBJ_LEMMA):
+                continue                                     # je sais / je connais Ana
+            if key in L.DATIVE_ANIMATE and r[0] is not None and _animate_value(r[0]):
+                continue                                     # a person is visited with "rendre visite à"
+            if key in DAT and key not in VLEM:
+                continue
             yield from out(('v', key), *r)
 
     def infinitive(self, base, modal, tense, m, pi, periphrastic=False):
