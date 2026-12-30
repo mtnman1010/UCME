@@ -44,7 +44,7 @@ Bit-packed and not byte-aligned ([wire.py](wire.py)). Fields have fixed widths i
 - Defaults cost one bit: the subject is "I" in statements and "you" in questions unless stated.
 - Numbers are exact: 5 bits up to 15, 9 bits up to 143, 18 bits beyond. Clock times keep hour, minute and whether the sender said am or pm.
 - Names are spelled out as UTF-8 with a 5-bit length.
-- Literal text carries its language and is coded character by character with [textmodel.py](textmodel.py): a per-language model built from the training text in `corpus/`, driving an arithmetic coder. Both devices hold the same training text. By default the model is static and never learns from messages. `codec.Conversation` is an optional mode in which both devices also learn the literal text already exchanged in a thread; it saves about 13% on real threads but requires that no message is lost or reordered. Raw UTF-8 is used when that is shorter.
+- Literal text carries its language and is coded character by character with [textmodel.py](textmodel.py): a per-language model built from the training text in `corpus/`, driving an arithmetic coder. Both devices hold the same training text. The model is static and never learns from messages, so every packet decodes on its own ([D-005](../DECISIONS.md)). Raw UTF-8 is used when that is shorter.
 
 ## Encoding without a human
 
@@ -61,6 +61,31 @@ So the failure mode is "not translated", not "mistranslated". The check proves t
 ## Language modules
 
 Each language has `lex_<lang>.py` (words and forms) and `lang_<lang>.py` (`parse`, `render`, `CONJ`). Rendering is canonical: one fixed sentence per meaning. Parsing accepts that sentence plus common variants. Every module must render every legal item and parse its own rendering back to the identical item; `test_a3.py` checks this on 20,000 random meanings per language and checks that all languages produce the same bytes for the same meaning.
+
+## Target scenario: LoRa mesh
+
+Set by [D-005](../DECISIONS.md). UCME packets travel as the message body inside a mesh such as MeshCore or Meshtastic. What that implies:
+
+- **Stateless.** The mesh is lossy and gives no delivery guarantee. Each packet decodes alone.
+- **Repeaters need nothing.** They forward opaque bytes. Only endpoints hold UCME tables.
+- **Three kinds of endpoint.** A phone or PC has room for megabytes of tables. A standalone ESP32 has a few megabytes of flash and a few hundred kilobytes of RAM. The current text model is built in memory from 200 KB of training text and would need a compact read-only form to run there.
+- **Preset messages are the meaning code's natural use.** A preset is a fixed packet of 1–6 bytes that a small device can store and send without any model, and that every receiver renders in its own language.
+- **Packet budgets.** Published limits, not verified against firmware here: MeshCore caps the payload at 184 bytes, with text encrypted in 16-byte AES blocks plus a 2-byte MAC; Meshtastic allows up to about 230 bytes after a 16-byte header, encrypted with AES-CTR. Both already encrypt, so UCME sits inside their encryption.
+- **Blocks, not bytes, on MeshCore.** Ciphertext length is a multiple of 16 bytes, so savings count only when a message drops into a smaller number of blocks.
+- **Tables must match.** Two devices with different concept tables or training text would misread each other. A packet needs a table version, and a device must refuse a version it does not hold.
+
+Measured on the 401 real English messages (stateless, round 4 model):
+
+| | UTF-8 | A3 |
+|---|---:|---:|
+| Median message | 42 bytes | 16 bytes |
+| 90th percentile | 116 | 42 |
+| Longest | 468 | 211 |
+| Messages over 160 bytes | 21 | 1 |
+| 16-byte blocks in total | 1,661 | 764 |
+| Messages that fit one block | 66 | 201 |
+
+With a 16-byte packet header on every message, total bytes on air fall by 48%. Airtime saved is less than the 2.6:1 payload ratio because headers are not compressed.
 
 ## Design notes for later rounds
 

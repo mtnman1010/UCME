@@ -37,6 +37,13 @@ Alternatives considered: install the GitHub CLI, or post through a signed-in bro
 - A small language model on the sending device is acceptable later, if the hand-built grammar stalls. It may propose a meaning. The deterministic A3 layer stays as the checker, and the receiver still needs only tables.
 - No fluent human reviewer is available. Claude and ChatGPT review the Spanish and French using the generated [review sheet](proposals/004-translation-review-sheet.md). This is weaker than native review and results must say so.
 
+## D-005 • Packets are stateless; the target is a LoRa mesh
+
+**Accepted by Jeff, December 30, 2026** in the Claude session, answering round 4 of [proposal 003](proposals/003-a3-baseline-results.md).
+
+- Every packet must decode on its own. A sender never knows whether a message was received, or read. Nothing may depend on earlier messages. The conversation mode measured in round 4 is rejected and removed.
+- Target scenario: UCME is the message format inside a LoRa mesh such as MeshCore or Meshtastic, translated at the endpoints. Endpoints are a phone connected by Bluetooth to an ESP32 radio, a PC connected by USB to one, or a standalone ESP32 device. A standalone device may send preset messages. Phones may hold a free-text conversation across any number of repeaters. UCME has to fit all of these.
+
 ## Future entries
 
 Record the decision ID, title, date, owner, approval link, alternatives, evidence, rationale, compatibility impact, implementation PR and any superseded decision. Keep unresolved proposals in their proposal file.

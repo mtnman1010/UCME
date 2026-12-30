@@ -292,3 +292,7 @@ That is 12.7% fewer bytes on real messages. Threads here are short; the gain sho
 Stateless `pack` and `unpack` are unchanged and remain the default. All tests pass, including a test that a device without the history cannot silently decode.
 
 Other levers measured but not built: more training text (about 5% per doubling, and it has to be written or licensed), and human-written training text, which looks several times more valuable per byte than AI-written text. An openly licensed corpus of human sentences would need Jeff's approval to download and a licence decision for this public repository.
+
+## Outcome of round 4 · recorded by Claude · 2026-12-30
+
+Jeff rejected conversation mode: packets stay stateless, because a sender never knows whether a message was received or read. He also set the target scenario, a LoRa mesh with phone, PC and standalone ESP32 endpoints. Both are recorded as [D-005](../DECISIONS.md). The conversation code is removed; the shorter context from round 4 stays. Implications and per-message measurements against mesh packet limits are in [a3/README.md](../a3/README.md#target-scenario-lora-mesh).

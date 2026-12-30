@@ -50,23 +50,6 @@ def test_text_model():
         packet = wire.encode(items, models)
         assert wire.decode(packet, models) == items, (lang, text)
         assert len(packet) <= len(wire.encode(items)), 'model made a literal bigger than raw'
-    # A conversation: both sides learn the same text, stay in step, and repeated text gets cheaper.
-    a, b = codec.Conversation(), codec.Conversation()
-    talk = ['Zorblat picnic moved to Quimby field', 'righto then', 'Is the Zorblat picnic still at Quimby field?',
-            'Zorblat picnic moved to Quimby field'] * 3
-    sizes = []
-    for n, text in enumerate(talk):
-        tx, rx = (a, b) if n % 2 else (b, a)
-        packet = tx.pack(text, 'en')
-        assert rx.unpack(packet, 'en') == text
-        sizes.append(len(packet))
-    assert sizes[-1] < sizes[0] / 2, sizes
-    assert len(codec.pack(talk[0], 'en')) == sizes[0], 'a conversation must not change the shared model'
-    c = codec.Conversation()                     # a side that missed the history must not decode silently
-    try:
-        assert c.unpack(packet, 'en') != talk[-1]
-    except ValueError:
-        pass
     for n in range(3000):                       # garbage must fail cleanly or decode, never hang or crash
         junk = bytes([rng.randrange(192, 256)] + [rng.randrange(256) for _ in range(rng.randint(0, 30))])
         try:

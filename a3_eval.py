@@ -2,7 +2,6 @@
 
     python a3_eval.py challenge.tsv [private/blind.tsv ...] [--misses]
     python a3_eval.py private/messages.txt --lang en     # plain text, one message per line
-    python a3_eval.py private/thread.txt --lang en --thread   # the file is one conversation, in order
 
 --misses also prints the segments A3 sent as literal text. Do not use it on a held-out set.
 """
@@ -26,7 +25,7 @@ def deflate_baseline(raw, lang):
     return min(len(c.compress(raw) + c.flush()), len(raw)) + 2
 
 
-def score(path, langs, misses, thread=False):
+def score(path, langs, misses):
     with open(path, encoding='utf-8-sig', newline='') as f:
         if path.lower().endswith('.tsv'):
             rows = list(csv.DictReader(f, delimiter='\t'))
@@ -36,19 +35,14 @@ def score(path, langs, misses, thread=False):
     print('lang  utf8   A2      deflate+dict  A3      A3 ratio  full  part  none  sentences meaning/literal')
     packets = {}
     for lang in langs:
-        sender, receiver = (codec.Conversation(), codec.Conversation()) if thread else (None, None)
         u = a2 = dz = a3 = sem = lit = 0
         full = part = none = 0
         for n, row in enumerate(rows):
             text = row[lang]
             raw = text.encode('utf8')
             items = codec.analyze(text, lang)
-            if thread:
-                packet = sender.pack(text, lang)
-                back = receiver.unpack(packet, lang)
-            else:
-                packet = wire.encode(items, codec.models())
-                back = codec.unpack(packet, lang)
+            packet = wire.encode(items, codec.models())
+            back = codec.unpack(packet, lang)
             if back != codec.render(items, lang):
                 raise AssertionError((path, n, lang))
             s, l = codec.coverage(items)
@@ -79,4 +73,4 @@ if __name__ == '__main__':
     for path in [a for a in argv if not a.startswith('--')]:
         if not path.lower().endswith('.tsv') and not only:
             sys.exit('plain text needs --lang en|es|fr')
-        score(path, only or codec.available(), '--misses' in argv, '--thread' in argv)
+        score(path, only or codec.available(), '--misses' in argv)
