@@ -1,6 +1,7 @@
 """Score A3 against A2 and a shared-dictionary deflate on parallel text. Prints aggregates only.
 
     python a3_eval.py challenge.tsv [private/blind.tsv ...] [--misses]
+    python a3_eval.py private/messages.txt --lang en     # plain text, one message per line
 
 --misses also prints the segments A3 sent as literal text. Do not use it on a held-out set.
 """
@@ -26,7 +27,10 @@ def deflate_baseline(raw, lang):
 
 def score(path, langs, misses):
     with open(path, encoding='utf-8-sig', newline='') as f:
-        rows = list(csv.DictReader(f, delimiter='\t'))
+        if path.lower().endswith('.tsv'):
+            rows = list(csv.DictReader(f, delimiter='\t'))
+        else:
+            rows = [{langs[0]: line.strip()} for line in f.read().splitlines() if line.strip()]
     print(f'\n{path}: {len(rows)} rows')
     print('lang  utf8   A2      deflate+dict  A3      A3 ratio  full  part  none  sentences meaning/literal')
     packets = {}
@@ -63,6 +67,9 @@ def score(path, langs, misses):
 
 
 if __name__ == '__main__':
-    args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    for path in args:
-        score(path, codec.available(), '--misses' in sys.argv)
+    argv = sys.argv[1:]
+    only = [argv.pop(argv.index('--lang') + 1)] if '--lang' in argv else None
+    for path in [a for a in argv if not a.startswith('--')]:
+        if not path.lower().endswith('.tsv') and not only:
+            sys.exit('plain text needs --lang en|es|fr')
+        score(path, only or codec.available(), '--misses' in argv)

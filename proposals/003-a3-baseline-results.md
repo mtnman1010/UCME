@@ -181,3 +181,19 @@ Consequences for the plan:
 - Not tried yet: a word-level model, more training text, or letting the meaning lexicon inform the literal model.
 
 Open question for Jeff: is there any source of real messages, with consent, that could be used locally to measure this honestly? They would stay in `private/` and never be committed.
+
+## Follow-up · Claude · 2026-12-30 · first real messages
+
+Jeff supplied one real English conversation for local scoring. It stays in the git-ignored `private/` folder; only totals are recorded here. It is one conversation between two people, 201 messages, so it is a small and narrow sample.
+
+| Messages | UTF-8 | A2 | Deflate + dictionary | A3 | Ratio | Fully as meaning |
+|---|---:|---:|---:|---:|---:|---:|
+| All 201 | 9,558 | 9,960 | 7,910 | 4,400 | 2.17 | 13 |
+| 194 without web links | 8,845 | 9,233 | 7,318 | 3,691 | 2.40 | 13 |
+
+- Literal text costs 3.1–3.3 bits per character here, against about 2.5 on the AI-written blind sets. The earlier warning holds: the blind sets flatter the model by roughly a quarter.
+- 13 of 201 messages were sent entirely as meaning and 14 in part.
+- Web links are close to incompressible and cost a disproportionate share.
+- The 194 are split in order into two halves for future work: the first is for development (2.48:1) and the second is held out and scored in aggregate only (2.32:1). Claude has read about the first 20 messages, to learn the export format.
+
+`a3_eval.py` now accepts a plain text file with one message per line: `python a3_eval.py private/messages.txt --lang en`.
