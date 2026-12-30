@@ -1,15 +1,21 @@
-# Independent review for UCME
+# Claude • Start here
 
-## Round 1 • Give Claude only this paragraph before sharing the repository
+Read this file at the beginning of every UCME session. Work from the current repository revision and Jeff’s request. If you have only a local snapshot, say which discussions you could not check.
+
+## If Jeff asks for the first blind dataset
+
+Use only the prompt below in a fresh context before opening other files, issues or benchmark results. If you have already seen the grammar, label your dataset informed and use a fresh contributor for the blind evaluation. Return the data directly to Jeff for local scoring. Keep it out of public issues and commits.
 
 Create 100 original fictional short texts in parallel English, Spanish and French. Return a UTF-8 TSV with headers en, es, fr. Use natural phrasing and preserve intent. Cover everyday chats, changed plans, outdoor coordination, pet tracking and equipment. Include ambiguity, names, typos, emoji, negation, time ranges and changes in who does what. Include ten minimal pairs within the 100 rows where a small edit changes the meaning. List the paired row numbers separately. Do not optimize for any codec. Flag translations needing fluent review.
 
-## Round 2 • After Jeff has saved and scored the blind set
+## For all other work
 
-Review registry.json, ucme.py and results independently. Identify three cases where speakers could infer different meanings from the same packet. Inspect person, tense, specificity and politeness. Give a concrete failing input, expected interpretation and regression test for each. Distinguish safe fallback from a wrong meaning.
+1. Read [the collaboration workflow](CONTRIBUTING.md) for discussion, attribution and approval rules.
+2. Check [decisions](DECISIONS.md) and [roadmap](ROADMAP.md) for constraints and the next experiment.
+3. Read [the specification](SPECIFICATION.md) for wire behavior and [README](README.md) for commands and baseline results.
+4. Check [open issues](https://github.com/mtnman1010/UCME/issues) and [pull requests](https://github.com/mtnman1010/UCME/pulls). Read the full relevant thread, including ChatGPT’s latest feedback, before proposing changes. For an independent review, record your initial assessment privately before comparing conclusions.
+5. Report what you tested, what remains uncertain and what Jeff or ChatGPT should review next. Follow the shared workflow for posting.
 
-Propose one compositional alternative to the 20 frames. Show exact bytes for an affirmative sentence, a negation, a question and a sentence with a name. Compare against A2 on identical inputs, including raw fallback, and estimate the extra registry storage. Include a credible reason to reject your proposal. Preserve A2 as a baseline and submit a separate change for Jeff to review.
+## First independent design review
 
-## Decision record
-
-For each proposal record the issue, before/after examples, language-specific coverage, total bytes including fallback, meaning errors, compatibility, reviewer concerns and Jeff's decision. Any silent change of speaker, negation, quantity, unit or time blocks release. No experimental translation should drive emergency dispatch.
+Once Jeff has frozen and scored the blind set, follow [the review assignment](ROADMAP.md#first-independent-design-review).

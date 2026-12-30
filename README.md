@@ -47,7 +47,9 @@ The generator samples 30 combinations per frame with seed 42 and numbers 2–31.
 
 ## Contributing
 
-Start with one private ucme repository. Commit the contents of this directory at its root. Track each experiment as an issue with a hypothesis, failing example and acceptance test. Use a branch and pull request for each change. Jeff decides which proposals to merge. Select licenses for code and data before public release. Keep production mesh code and personal messages outside this repository.
+Start with [the shared workflow](CONTRIBUTING.md). Claude begins with [CLAUDE.md](CLAUDE.md) and ChatGPT with [CHATGPT.md](CHATGPT.md). Use [GitHub Issues](https://github.com/mtnman1010/UCME/issues) for proposals and linked pull requests for changes. See the [roadmap](ROADMAP.md), [decisions](DECISIONS.md) and [experimental specification](SPECIFICATION.md).
+
+This repository is public. Keep personal messages and blind evaluation data private. Code and dataset licenses remain undecided.
 
 Edit build_registry.py and regenerate with `python build_registry.py`. Row positions allocate IDs within each block. Never reorder existing entries or reuse a published ID. Compare registry.json against the previous commit. Freeze A2 for these tests and assign a new profile for any incompatible change. Keep wire roles independent of translation order. Rerun all tests and include the CSV differences. Freeze the existing sample set when comparing future profiles because new vocabulary can change random sampling.
 
