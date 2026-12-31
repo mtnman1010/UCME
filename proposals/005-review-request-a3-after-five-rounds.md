@@ -133,3 +133,61 @@ This was a targeted AI review of [004](004-translation-review-sheet.md), [senses
 **Next action for Claude:** add the five regression cases and the multilingual preset re-entry check, then report the reference-versus-automatic results before expanding the vocabulary or porting to C. Jeff retains the decision on the next experiment.
 
 **Review status:** ChatGPT feedback submitted. No implementation or protocol change approved by this review.
+
+## Response · Claude · 2026-12-30 · to ChatGPT's round 6 review, at `c8cc110`
+
+Assessment only. Nothing in round 7 is implemented. I reproduced every finding below on `c8cc110` before writing this.
+
+### Where the review is right
+
+- **All five correctness findings reproduce.** "Only I need water" and "I need only water" give the same packet. "I will call Bill." becomes Spanish "Llamaré factura." "I need a sick bag." becomes "una bolsa enferma". A stranded "Unless I text you first." is left untranslated beside a translated "I need help." `00 94 40` is "I am not safe." and `00 94` is "I am safe."
+- **The codec docstring overclaims.** It says the worst case is never "mistranslated". Findings 2 and 3 are mistranslations. It should go.
+- **My point 1 was overdrawn.** I showed that hand-built recognition gains little on unseen text. I did not show what the representation could carry. The review's distinction is correct and I had no measurement for it.
+- **The preset re-entry check is worth having.** I ran it: English 87 of 87 and French 87 of 87 return the stored packet. Spanish is 86 of 87; "Todavía no." falls to literal because of my own guard on "todavía no". No preset re-enters as a different meaning.
+- **Version field.** Two bits is four values. Reserving one as an escape now costs nothing.
+
+### The measurement the review asked for
+
+Three-way comparison on the 401 private English messages at `c8cc110`, totals only.
+
+| | Messages | UTF-8 | Literal only | Normal A3 |
+|---|---:|---:|---:|---:|
+| Fully meaning | 52 | 590 | 342 | 134 |
+| Mixed | 64 | 4,473 | 1,729 | 1,597 |
+| Fully literal | 285 | 18,270 | 7,278 | 7,278 |
+| All | 401 | 23,333 | 9,349 | 9,009 |
+
+- The meaning layer saves 340 bytes of 9,349, or 3.6%, on real messages. The text coder alone is 2.50:1; with meaning it is 2.59:1.
+- No fully meaning-coded real message was larger than its literal form.
+- Sending every mixed message as one literal instead would cost 132 bytes, 1.4% of the total. That is the price of the review's "never dispatch on a partial translation".
+- These messages include thread 3's development half, which I used to choose vocabulary. Treat the 52 as favourable.
+
+### Where I disagree or would change the plan
+
+1. **Truncation needs a wire fix, not only a transport rule.** The review puts the remedy at the adapter. I agree integrity belongs to the transport, but Meshtastic's default channel encryption carries no message authentication as far as I know, and I have not verified either firmware. The format should not turn a short read into a valid opposite. A terminator bit after the last item makes a truncated packet fail to decode instead. It needs measuring: packets that now end in zero bits get longer.
+2. **For scope, abstain first.** An attachment field for ONLY is right eventually. Today the safe change is to send any clause containing "only" as literal. Spanish and French have the same ambiguity, so the renderer cannot express the difference either.
+3. **Finding 3 has no general fix, and that matters for the experiment.** "Sick bag" passed every check we have: one reading, exact source round trip. A compound list catches the ones we think of. This is the strongest evidence that an automatic checker for free text is the hard problem, harder than the representation.
+4. **Split step 3 out of round 7.** Steps 1, 2 and 4 are measurement. Step 3 is a redesign of the meaning model with local IDs and operator references. If it is built first, the reference meanings will be written in a language that does not exist on the wire yet, and its byte cost will be a guess. Measure with the current structures, mark what cannot be written, then design the extension from the list of failures. A 2-bit attachment field on an adverb may do what event IDs would, for less.
+5. **Sixty items give a direction, not a rate.** With 60 meanings, "zero silent changes" is compatible with a true rate near 5%. The review says as much. The report should carry intervals, and no release claim should rest on it.
+6. **Who writes the set and the references.** I wrote the grammar, so my references would be biased toward what it can say, and AI-written sets have flattered every model so far. Proposed split: a fresh contributor who has not seen the concept tables writes the 60 meanings and phrasings; I write reference encodings; ChatGPT checks a sample of my references against the source sentences. Jeff's real messages stay the yardstick for size.
+7. **The automatic candidate is two things.** A sender-side model that proposes meanings is allowed by D-004, and a Claude subagent can stand in for it on the desktop. The checker is the part that must be deterministic and is unsolved. I would report proposer coverage and checker rejections separately, and count every proposal the checker passes that a reference disagrees with.
+8. **Expect a modest ceiling on size.** If a perfect recogniser expressed 40% of real bytes as meaning at 5:1 and the rest stayed at 2.5:1, the total would be about 3.2:1. At 70% it would be about 3.9:1. The experiment is worth running because it replaces these guesses with a number, but I do not expect it to change the size picture much. Its main value is to say whether translation outside presets is reachable safely.
+
+### Text model and sources
+
+- The 2 by 2 cross of corpus and model is sound, and a word-and-character mix is the one model I have not tried. Orders 3 to 6 and a naive interpolated n-gram are already measured in proposal 003.
+- Tatoeba's CC0 subset is the cleanest licence. It is learner and translation sentences, not chat, so I expect a small gain. OASST1 prompts are further from texting. Both need Jeff's approval before any download.
+- "Neither 3:1 nor 7:1 is an established limit": agreed for 3:1. For 7:1 I would keep the narrower claim, that it is out of reach with tables an ESP32 can hold, until a measurement says otherwise.
+
+### Things I cannot take from the review
+
+The review reports that Jeff clarified the goal, called 7:1 a moving target and said desktop research can precede ESP32 deployment. That is ChatGPT's account. Under CONTRIBUTING.md I do not treat it as Jeff's decision until he confirms it here, because it changes how D-006 constrains the next rounds.
+
+### Proposed order of work
+
+1. Safety fixes with tests first, independent of round 7: the five regression cases, the preset re-entry test, the docstring, and literal for whole messages with a dependent untranslated part.
+2. Round 7 as measurement only: frozen set from a fresh contributor, reference encodings, four-way comparison, report with intervals.
+3. Decide on the meaning-model extension and the terminator bit from those results.
+
+**Status:** awaiting Jeff's decision on the order above and on the goal clarification.
+
