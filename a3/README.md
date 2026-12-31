@@ -93,6 +93,12 @@ With a 16-byte packet header on every message, total bytes on air fall by 48%. A
 - [presets.txt](presets.txt) lists preset messages for devices without a keyboard. `python -X utf8 a3_presets.py` prints each preset's packet and its wording in three languages; `--c` prints a C array for firmware. A device stores only the bytes. The 53 starter presets take 159 bytes in all, 5 bytes at most, against 712 bytes as English text. [presets.md](presets.md) is the generated table.
 - Gaps found while writing presets: there is no way yet to say "I need help", "I am hurt" or "the battery is low", and French "Rejoignons à la voiture" for "Let's meet at the car" lacks its reflexive pronoun.
 
+### Deferred: user-configurable presets
+
+Out of scope for now, by Jeff's call on December 30, 2026. Noted so it can be picked up later.
+
+The idea is the Garmin inReach pattern: a person writes their own preset messages on a phone or PC and syncs them to the standalone device. UCME needs nothing new on the device for this. The phone or PC runs the normal encoder on whatever was typed and stores the resulting packet bytes and a label on the device, exactly as the fixed presets are stored. Text that encodes as meaning is reworded in each receiver's language; text that does not is sent as literal text in the language it was written in, so the configuration tool should show the author which presets will not be translated. Open points when this is taken up: the storage format and limit on the device, the sync path, and re-encoding stored presets when the table version changes.
+
 ### Device footprint of the text model
 
 Set by [D-006](../DECISIONS.md): a standalone ESP32 must decode free text. [modelpack.py](modelpack.py) writes each language's model as one flat byte string that can sit in flash and be searched in place, with no table built in RAM. `test_a3.py` checks that it gives exactly the same bits as the in-memory model.
