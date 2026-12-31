@@ -22,7 +22,8 @@ def fingerprint():
         for part in parts:
             h.update(repr(part).encode('utf8') + b'\n')
 
-    add(wire.VERSION, textmodel.ORDER, sorted(textmodel.ORDERS.items()))
+    add(wire.VERSION, textmodel.ORDER, sorted(textmodel.ORDERS.items()), sorted(textmodel.WORD_GAIN.items()),
+        textmodel.WORD_MAX)
     add(*(concepts.TABLES[name] for name in sorted(concepts.TABLES)))
     add(sorted(concepts.MOTION), sorted(concepts.NO_REQUEST))
     add(model.LANGS, model.ACTS, model.TENSES, model.MODALS, model.CONNS, model.FRAMES, model.PERSONS,

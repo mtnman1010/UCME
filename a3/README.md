@@ -76,18 +76,18 @@ Set by [D-005](../DECISIONS.md). UCME packets travel as the message body inside 
 - **Blocks, not bytes, on MeshCore.** Ciphertext length is a multiple of 16 bytes, so savings count only when a message drops into a smaller number of blocks.
 - **Tables must match.** Two devices with different concept tables or training text would misread each other. A packet needs a table version, and a device must refuse a version it does not hold.
 
-Measured on the 401 real English messages at the current revision (after the round 6 safety changes and with Tatoeba text in the English model):
+Measured on the 401 real English messages at the current revision (after the round 6 safety changes, with Tatoeba text and word contexts in the English model):
 
 | | UTF-8 | A3 |
 |---|---:|---:|
-| All messages | 23,333 bytes | 8,856 bytes (2.63:1) |
-| Median message | 42 bytes | 17 bytes |
-| 90th percentile | 116 | 41 |
-| Longest | 468 | 175 |
-| 16-byte blocks in total | 1,661 | 745 |
-| Messages that fit one block | 66 | 199 |
+| All messages | 23,333 bytes | 8,183 bytes (2.85:1) |
+| Median message | 42 bytes | 16 bytes |
+| 90th percentile | 116 | 38 |
+| Longest | 468 | 160 |
+| 16-byte blocks in total | 1,661 | 704 |
+| Messages that fit one block | 66 | 216 |
 
-With a 16-byte packet header on every message, total bytes on air fall by 48%. Airtime saved is less than the 2.6:1 payload ratio because headers are not compressed.
+With a 16-byte packet header on every message, total bytes on air fall by 51%. Airtime saved is less than the 2.85:1 payload ratio because headers are not compressed.
 
 ### Versions and presets
 
@@ -114,7 +114,7 @@ Set by [D-006](../DECISIONS.md): a standalone ESP32 must decode free text. [mode
 | Current text, 2-character context | 18 KB | 3.36 |
 | Current text, rare 4-character entries dropped | 116 KB | 3.16 |
 
-The rows above are the AI-written corpus alone. The shipped English model now adds Tatoeba's CC0 sentences and uses a 3-character context: 218 KB packed and about 2.92 bits per character (see [corpus/SOURCES.md](corpus/SOURCES.md) and [proposal 007](../proposals/007-training-text-tatoeba-cc0.md)). Spanish and French pack to 158 KB and 169 KB. Each doubling of training text grows the packed model by about 1.4 times and saves about 5%. A 3-character context costs 1% in compression for a third of the size. The table format is the simplest that works; a shared-prefix layout would be smaller.
+The rows above are the AI-written corpus alone. The shipped English model now adds Tatoeba's CC0 sentences (see [corpus/SOURCES.md](corpus/SOURCES.md) and [proposal 007](../proposals/007-training-text-tatoeba-cc0.md)). It uses a 2-character context plus word contexts, which look back to the start of the current and previous word ([proposal 008](../proposals/008-word-and-character-predictor.md)): 363 KB packed, and 7.6% fewer bytes on the real messages than the 218 KB model before it. Spanish and French pack to 158 KB and 169 KB. Each doubling of training text grows the packed model by about 1.4 times and saves about 5%. A 3-character context costs 1% in compression for a third of the size. The table format is the simplest that works; a shared-prefix layout would be smaller.
 
 Not yet done for devices: a C decoder, and a compact form of one language's renderer for meaning-coded messages.
 

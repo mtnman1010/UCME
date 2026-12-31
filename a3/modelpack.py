@@ -19,12 +19,20 @@ Layout, all integers little-endian:
     sizes: contexts bytes, the number of entries of each context
     entries: for each context in key order, its (symbol id u8, count) pairs, ids ascending.
              count is one byte below 255, else 255 followed by u24.
+  word contexts (textmodel.py; all counts zero for a language without them):
+    longest key u8
+    fold: one symbol id per symbol, the id it is folded to (itself if none)
+    word: one byte per symbol, 1 if the character is part of a word
+    contexts u32, key bytes u32, entry bytes u32
+    index: per 64 contexts, the key offset u32 and the entry offset u32 where that block starts
+    keys: for each context its length u8, then that many symbol ids; keys ascending as byte strings
+    sizes and entries: as above
 """
 import struct
 import sys
-from .textmodel import Model, models
+from .textmodel import Model, WORD_MAX, models
 
-MAGIC, VERSION, BLOCK = b'UCTM', 1, 64
+MAGIC, VERSION, BLOCK = b'UCTM', 2, 64
 
 
 def pack(model):
@@ -51,6 +59,22 @@ def pack(model):
                 entries += bytes([count]) if count < 255 else b'\xff' + count.to_bytes(3, 'little')
         out += [struct.pack('<II', len(keys), len(entries)), b''.join(index), b''.join(keys), bytes(sizes),
                 bytes(entries)]
+    out.append(bytes([WORD_MAX]))
+    out.append(bytes(sid[model.fold.get(ch, ch)] for ch in symbols))
+    out.append(bytes(ch in model.wordchars for ch in symbols))
+    back = {bytes(sid[ch] for ch in key): key for key in model.wctx}
+    index, keys, sizes, entries = [], bytearray(), bytearray(), bytearray()
+    for n, key in enumerate(sorted(back)):
+        if n % BLOCK == 0:
+            index.append(struct.pack('<II', len(keys), len(entries)))
+        keys += bytes([len(key)]) + key
+        table = model.wctx[back[key]]
+        sizes.append(len(table))
+        for ch, count in table:
+            entries.append(sid[ch])
+            entries += bytes([count]) if count < 255 else b'\xff' + count.to_bytes(3, 'little')
+    out += [struct.pack('<III', len(back), len(keys), len(entries)), b''.join(index), bytes(keys), bytes(sizes),
+            bytes(entries)]
     return b''.join(out)
 
 
@@ -75,6 +99,16 @@ class Packed(Model):
             keys = pos; pos += count * k
             sizes = pos; pos += count
             self.orders.append((count, index, keys, sizes, pos)); pos += size
+        if data[pos] != WORD_MAX:
+            raise ValueError('text model word context length')
+        pos += 1
+        n = len(self.symbols)
+        self.fold = {self.symbols[i]: self.symbols[data[pos + i]] for i in range(n) if data[pos + i] != i}
+        self.wordchars = {self.symbols[i] for i in range(n) if data[pos + n + i]}; pos += 2 * n
+        count, ksize, size = struct.unpack_from('<III', data, pos); pos += 12
+        index = pos; pos += 8 * ((count + BLOCK - 1) // BLOCK)
+        keys = pos; pos += ksize
+        self.words = (count, index, keys, pos, pos + count); pos += count + size
         if pos != len(data):
             raise ValueError('text model length')
 
@@ -94,7 +128,41 @@ class Packed(Model):
                 hi = mid
         if lo == count or bytes(data[keys + lo * k:keys + lo * k + k]) != want:
             return ()
-        pos = entries + struct.unpack_from('<I', data, index + 4 * (lo // BLOCK))[0]
+        return self._entries(entries + struct.unpack_from('<I', data, index + 4 * (lo // BLOCK))[0], sizes, lo)
+
+    def wcontext(self, key):
+        try:
+            want = bytes(self.sid[ch] for ch in key)
+        except KeyError:
+            return ()
+        data = self.data
+        count, index, keys, sizes, entries = self.words
+
+        def first(block):                     # the first key of a block of contexts
+            at = keys + struct.unpack_from('<I', data, index + 8 * block)[0]
+            return bytes(data[at + 1:at + 1 + data[at]])
+
+        lo, hi = 0, (count + BLOCK - 1) // BLOCK
+        while lo < hi:                        # binary search for the last block that starts at or before the key
+            mid = (lo + hi) // 2
+            if first(mid) <= want:
+                lo = mid + 1
+            else:
+                hi = mid
+        if not lo:
+            return ()
+        block = lo - 1
+        at, start = struct.unpack_from('<II', data, index + 8 * block)
+        at += keys
+        for n in range(block * BLOCK, min(count, (block + 1) * BLOCK)):
+            if bytes(data[at + 1:at + 1 + data[at]]) == want:
+                return self._entries(entries + start, sizes, n)
+            at += 1 + data[at]
+        return ()
+
+    def _entries(self, pos, sizes, lo):
+        """The entries of context number lo, given where its block of 64 starts."""
+        data = self.data
         skip = sum(data[sizes + lo - lo % BLOCK:sizes + lo])
         out = []
         for n in range(skip + data[sizes + lo]):
