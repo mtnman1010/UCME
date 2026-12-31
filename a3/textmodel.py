@@ -12,7 +12,10 @@ The stream ends with an end-of-text symbol, so no length field is needed.
 import functools
 import pathlib
 
-ORDER = 4
+ORDER = 4                              # characters of context, unless ORDERS names the language
+# English is trained on far more text (see corpus/SOURCES.md). Three characters of context keeps its device
+# table near the size of the others; measured in proposals/007.
+ORDERS = {'en': 3}
 START, EOF = '\x02', '\x03'
 BITS = 32
 TOP, HALF, Q1, Q3 = (1 << BITS) - 1, 1 << (BITS - 1), 1 << (BITS - 2), 3 << (BITS - 2)
@@ -81,12 +84,13 @@ class Decoder:
 
 
 class Model:
-    def __init__(self, lines, alphabet):
+    def __init__(self, lines, alphabet, order=None):
+        self.order = ORDER if order is None else order
         counts = {}
         for line in lines:
-            s = START * ORDER + line + EOF
-            for i in range(ORDER, len(s)):
-                for k in range(ORDER + 1):
+            s = START * self.order + line + EOF
+            for i in range(self.order, len(s)):
+                for k in range(self.order + 1):
                     d = counts.setdefault(s[i - k:i], {})
                     d[s[i]] = d.get(s[i], 0) + 1
         self.ctx = {c: sorted(d.items()) for c, d in counts.items()}
@@ -98,7 +102,7 @@ class Model:
     def _tables(self, hist):
         """Yield (symbols, weights) from the longest matching context down; then the uniform table."""
         seen = set()
-        for k in range(ORDER, -1, -1):
+        for k in range(self.order, -1, -1):
             table = self.context(hist[len(hist) - k:])
             if not table:
                 continue
@@ -112,7 +116,7 @@ class Model:
     def encode(self, text, w):
         if START in text or EOF in text:
             raise ValueError('control character')
-        enc, hist = Encoder(w), START * ORDER
+        enc, hist = Encoder(w), START * self.order
         for ch in text + EOF:
             for syms, weights in self._tables(hist):
                 i = syms.index(ch) if ch in syms else len(syms)
@@ -123,11 +127,11 @@ class Model:
             else:
                 for shift in (14, 7, 0):
                     enc.code((ord(ch) >> shift) & 127, ((ord(ch) >> shift) & 127) + 1, 128)
-            hist = (hist + ch)[-ORDER:]
+            hist = (hist + ch)[-self.order:]
         enc.finish()
 
     def decode(self, r, limit=4096):
-        dec, hist, out = Decoder(r), START * ORDER, []
+        dec, hist, out = Decoder(r), START * self.order, []
         while True:
             for syms, weights in self._tables(hist):
                 t, lo, i = dec.target(sum(weights)), 0, 0
@@ -152,7 +156,7 @@ class Model:
             out.append(ch)
             if len(out) > limit:
                 raise ValueError('literal too long')
-            hist = (hist + ch)[-ORDER:]
+            hist = (hist + ch)[-self.order:]
 
 
 def _lines(lang):
@@ -167,4 +171,4 @@ def models(langs):
     """{lang: Model} for the languages that have training text. The last-resort alphabet is shared."""
     text = {lang: _lines(lang) for lang in langs}
     alphabet = {chr(c) for c in range(32, 127)} | {ch for ls in text.values() for l in ls for ch in l}
-    return {lang: Model(ls, alphabet) for lang, ls in text.items() if ls}
+    return {lang: Model(ls, alphabet, ORDERS.get(lang, ORDER)) for lang, ls in text.items() if ls}

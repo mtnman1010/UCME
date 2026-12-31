@@ -22,7 +22,7 @@ Layout, all integers little-endian:
 """
 import struct
 import sys
-from .textmodel import Model, models, ORDER
+from .textmodel import Model, models
 
 MAGIC, VERSION, BLOCK = b'UCTM', 1, 64
 
@@ -32,6 +32,7 @@ def pack(model):
     if len(symbols) > 255:
         raise ValueError('too many symbols for one-byte ids')
     sid = {ch: i for i, ch in enumerate(symbols)}
+    ORDER = model.order
     out = [MAGIC, bytes([VERSION, ORDER]), struct.pack('<H', len(symbols))]
     out += [struct.pack('<I', ord(ch)) for ch in symbols]
     out.append(struct.pack('<H', len(model.alphabet)))
@@ -58,8 +59,9 @@ class Packed(Model):
 
     def __init__(self, data):
         self.data = data = memoryview(data)
-        if bytes(data[:4]) != MAGIC or data[4] != VERSION or data[5] != ORDER:
+        if bytes(data[:4]) != MAGIC or data[4] != VERSION:
             raise ValueError('not a text model of this version')
+        self.order = ORDER = data[5]
         pos = 6
         n, = struct.unpack_from('<H', data, pos); pos += 2
         self.symbols = [chr(c) for c in struct.unpack_from(f'<{n}I', data, pos)]; pos += 4 * n

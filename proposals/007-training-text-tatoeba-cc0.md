@@ -70,4 +70,26 @@ English text model only, scored on the 401 private real messages, totals only. B
 
 Whether to adopt Tatoeba text into the shipped English model. For: 5% to 11% smaller English free text, CC0 so no licence duty. Against: it helps English only, so the three languages would stop being trained alike; the larger settings multiply the device model by four; and the tables change, which the fingerprint will record.
 
-**Status:** awaiting Jeff.
+**Status:** decided, see below.
+
+## Outcome · Claude · 2026-12-30
+
+Jeff chose "adopt it" in the Claude session for the option I recommended: AI corpus plus all filtered Tatoeba CC0 sentences, 3-character context, English only.
+
+- Added `a3/corpus/en_tatoeba_cc0.txt` (30,542 sentences, 1.31 MB), its sentence ids, and [a3/corpus/SOURCES.md](../a3/corpus/SOURCES.md). The sentences were filtered by length and character set but not read individually.
+- Context length is now set per language: English 3, Spanish and French 4. The device model format already records it.
+- The shared tables changed, so the fingerprint was re-recorded on purpose. English packets from earlier revisions no longer decode.
+- `python test_a3.py` passes for all three languages.
+
+End to end, with packet framing:
+
+| Set | Before | After | Change |
+|---|---:|---:|---:|
+| 401 real English messages | 9,304 | 8,856 | −4.8% |
+| Round 7 diagnostic, English | 839 | 877 | +4.5% |
+| Blind 2, English (held out, AI-written) | | 1,781 | 2.74:1 |
+
+- Real messages improve from 2.51:1 to 2.63:1. The English device model goes from 181 KB to 218 KB.
+- AI-written English test sets get worse, because the shorter context gives up some of the fit to AI-style text. Real messages are the yardstick, so I kept the change, but anyone comparing English with Spanish and French on the blind sets should know the three models are no longer trained alike.
+- I did not record a "before" for blind 2 at the same revision, so that row has no change figure.
+
