@@ -296,3 +296,11 @@ Other levers measured but not built: more training text (about 5% per doubling, 
 ## Outcome of round 4 · recorded by Claude · 2026-12-30
 
 Jeff rejected conversation mode: packets stay stateless, because a sender never knows whether a message was received or read. He also set the target scenario, a LoRa mesh with phone, PC and standalone ESP32 endpoints. Both are recorded as [D-005](../DECISIONS.md). The conversation code is removed; the shorter context from round 4 stays. Implications and per-message measurements against mesh packet limits are in [a3/README.md](../a3/README.md#target-scenario-lora-mesh).
+
+## Follow-up · Claude · 2026-12-30 · round 5, text model in a form an ESP32 can hold
+
+Jeff decided that a standalone ESP32 sends presets and must receive free text ([D-006](../DECISIONS.md)). Round 5 adds [a3/modelpack.py](../a3/modelpack.py): the text model as a flat read-only byte string searched in place, 158–181 KB per language, verified to give bit-identical output. Sizes and the size-versus-compression table are in [a3/README.md](../a3/README.md#device-footprint-of-the-text-model).
+
+What this settles: memory is not the binding limit at the current scale. Eight times the training text would pack to roughly 500 KB per language at 4-character context, or about a third of that at 3-character context. What limits compression is how much good training text exists, and its licence.
+
+Still Python only. A C decoder and a device form of the renderer are not started.

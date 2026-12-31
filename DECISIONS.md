@@ -44,6 +44,13 @@ Alternatives considered: install the GitHub CLI, or post through a signed-in bro
 - Every packet must decode on its own. A sender never knows whether a message was received, or read. Nothing may depend on earlier messages. The conversation mode measured in round 4 is rejected and removed.
 - Target scenario: UCME is the message format inside a LoRa mesh such as MeshCore or Meshtastic, translated at the endpoints. Endpoints are a phone connected by Bluetooth to an ESP32 radio, a PC connected by USB to one, or a standalone ESP32 device. A standalone device may send preset messages. Phones may hold a free-text conversation across any number of repeaters. UCME has to fit all of these.
 
+## D-006 • A standalone ESP32 sends presets and receives free text
+
+**Accepted by Jeff, December 30, 2026** in the Claude session.
+
+- A standalone ESP32 device sends preset messages only. It does not need to encode free text.
+- It must be able to receive and show any UCME message, including free text from phones. So the decoder, the text model and one language's renderer have to fit an ESP32.
+
 ## Future entries
 
 Record the decision ID, title, date, owner, approval link, alternatives, evidence, rationale, compatibility impact, implementation PR and any superseded decision. Keep unresolved proposals in their proposal file.

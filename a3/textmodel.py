@@ -91,11 +91,15 @@ class Model:
                     d[s[i]] = d.get(s[i], 0) + 1
         self.ctx = {c: sorted(d.items()) for c, d in counts.items()}
         self.alphabet = sorted(set(alphabet) | {EOF})
+    def context(self, key):
+        """Sorted (character, count) pairs seen after this context, or nothing."""
+        return self.ctx.get(key, ())
+
     def _tables(self, hist):
         """Yield (symbols, weights) from the longest matching context down; then the uniform table."""
         seen = set()
         for k in range(ORDER, -1, -1):
-            table = self.ctx.get(hist[len(hist) - k:])
+            table = self.context(hist[len(hist) - k:])
             if not table:
                 continue
             live = [(s, c) for s, c in table if s not in seen]

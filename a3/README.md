@@ -87,6 +87,23 @@ Measured on the 401 real English messages (stateless, round 4 model):
 
 With a 16-byte packet header on every message, total bytes on air fall by 48%. Airtime saved is less than the 2.6:1 payload ratio because headers are not compressed.
 
+### Device footprint of the text model
+
+Set by [D-006](../DECISIONS.md): a standalone ESP32 must decode free text. [modelpack.py](modelpack.py) writes each language's model as one flat byte string that can sit in flash and be searched in place, with no table built in RAM. `test_a3.py` checks that it gives exactly the same bits as the in-memory model.
+
+| English model | Packed size | Bits per character on real messages |
+|---|---:|---:|
+| Current: 1,500 training messages, 4-character context | 181 KB | 3.08 |
+| Half the training text | 129 KB | 3.23 |
+| A quarter of the training text | 88 KB | 3.38 |
+| Current text, 3-character context | 65 KB | 3.11 |
+| Current text, 2-character context | 18 KB | 3.36 |
+| Current text, rare 4-character entries dropped | 116 KB | 3.16 |
+
+Spanish and French pack to 158 KB and 169 KB. Each doubling of training text grows the packed model by about 1.4 times and saves about 5%. A 3-character context costs 1% in compression for a third of the size. The table format is the simplest that works; a shared-prefix layout would be smaller.
+
+Not yet done for devices: a C decoder, and a compact form of one language's renderer for meaning-coded messages.
+
 ## Design notes for later rounds
 
 Jeff's pipeline is **lexicon → compression → encryption**. Nothing below is built yet.

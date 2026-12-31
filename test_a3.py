@@ -50,6 +50,14 @@ def test_text_model():
         packet = wire.encode(items, models)
         assert wire.decode(packet, models) == items, (lang, text)
         assert len(packet) <= len(wire.encode(items)), 'model made a literal bigger than raw'
+    from a3 import modelpack                    # the compact device form must give exactly the same bits
+    for lang, model in codec.models().items():
+        packed = {lang: modelpack.Packed(modelpack.pack(model))}
+        for n in range(300):
+            text = rng.choice(textmodel._lines(lang)) if n % 2 else ''.join(rng.choice(chars) for _ in range(40))
+            packet = wire.encode((('lit', lang, text),), {lang: model})
+            assert wire.encode((('lit', lang, text),), packed) == packet, (lang, text)
+            assert wire.decode(packet, packed) == (('lit', lang, text),)
     for n in range(3000):                       # garbage must fail cleanly or decode, never hang or crash
         junk = bytes([rng.randrange(192, 256)] + [rng.randrange(256) for _ in range(rng.randint(0, 30))])
         try:
