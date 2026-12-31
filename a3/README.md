@@ -40,6 +40,8 @@ Bit-packed and not byte-aligned ([wire.py](wire.py)). Fields have fixed widths i
 
 - 2-bit version, then items, each followed by one "another item follows" bit.
 - Trailing zero bytes are not sent. The decoder reads zeros past the end, and zero means "nothing more" in every optional field. The transport must supply the exact length and integrity.
+- Three bits after the version hold the packet length in bytes, modulo 8. A packet cut or padded by 1 to 7 bytes fails to decode instead of decoding as something else. Before this, losing one byte turned "I am not safe" into "I am safe".
+- A message is all meaning or all literal. A translated sentence is never shown beside an untranslated one it may depend on.
 - Concepts use a prefix code by rank: 6 bits for the first 32, 10 bits for the next 256, 15 bits beyond.
 - Defaults cost one bit: the subject is "I" in statements and "you" in questions unless stated.
 - Numbers are exact: 5 bits up to 15, 9 bits up to 143, 18 bits beyond. Clock times keep hour, minute and whether the sender said am or pm.

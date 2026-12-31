@@ -1,0 +1,61 @@
+id	grade	canonical	note
+1	none		no "tell someone to do something"
+2	none		no "tell someone not to do something"
+3	none		no attachment for "only"
+4	none		no attachment for "only"
+5	exact	Dana will pick up Omar at 6.	
+6	exact	Omar will pick up Dana at 6.	
+7	none		no "unless"; no weather verb for "if it does not rain"
+8	exact	We leave at 7.	
+9	none		no joined objects; no harness
+10	none		no joined objects; no harness
+11	none		no "X, not Y" correction; no north
+12	none		no "who" question; no "until Monday"
+13	none		no cooler
+14	none		no "fits"; no kayak
+15	lossy	Let's walk on Sunday instead.	drops "instead of Saturday"; hike as a verb missing
+16	none		no "before 8"; no "since noon"
+17	none		no "for 3 nights, 4 people"
+18	lossy	Did you all bring the first aid kit?	"anyone" and "pack" approximated
+19	lossy	Do not buy gas. I have gas still.	drops "two canisters"
+20	none		no "20 minutes late"; no "without me"
+21	none		no "owe"
+22	none		no "owe"
+23	exact	Tomás will come to dinner.	
+24	exact	Tomás will come to dinner probably.	
+25	exact	Rosa is beautiful today.	"looks" rendered as "is"
+26	none		no rose
+27	none		no amount of lateness
+28	none		no amount of lateness
+29	none		no "how did it go"; no interview
+30	exact	I did not sleep last night. Because the neighbors had a party.	"at all" dropped as emphasis
+31	none		no recipe
+32	none		no "I thought"; no contrast of times
+33	exact	Happy birthday Clara. I will buy dinner tonight.	
+34	exact	I cannot come on Friday maybe. I will know tomorrow.	
+35	exact	If you go to the store. Buy milk.	
+36	none		no "I meant X, not Y"
+37	none		no "nobody told me that"
+38	exact	Does Julien work at night still?	
+39	none		no episodes, plot, understand
+40	lossy	Thanks. I will call you at 6.	"after 6" becomes "at 6"; drops the ride
+41	none		no "cross"
+42	none		no "cross"
+43	exact	We do not have water almost.	awkward display
+44	exact	We do not have water.	
+45	lossy	The bridge is flooded.	"washed out" is destroyed, not flooded
+46	lossy	I think the bridge is flooded.	same; "might" folded into "I think"
+47	none		no "until"
+48	exact	Stay at the cabin. I will call you.	hut as cabin
+49	lossy	If I do not return at 5 pm. Call the rescue team.	"by" becomes "at"; rangers approximated
+50	lossy	If I do not return at 8 pm. Call the rescue team.	same
+51	none		no attachment for "only"; no ankle
+52	none		no attachment for "only"; no ankle
+53	lossy	I lost the trail near the lake. Can you see my location?	drops "second"
+54	exact	The storm comes quickly. Return now.	
+55	lossy	We arrived at the campsite. We are not hurt.	drops "all 4"
+56	none		no "cannot put weight on"; no left
+57	lossy	Are you fine?	drops "no check-in for 3 hours"
+58	lossy	Be careful. The trail has ice.	drops "above 2000 m"
+59	none		no percent; no "going dark"
+60	none		no "X, not Y" correction; no ridge, east
