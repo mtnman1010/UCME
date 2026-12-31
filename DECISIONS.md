@@ -51,6 +51,14 @@ Alternatives considered: install the GitHub CLI, or post through a signed-in bro
 - A standalone ESP32 device sends preset messages only. It does not need to encode free text.
 - It must be able to receive and show any UCME message, including free text from phones. So the decoder, the text model and one language's renderer have to fit an ESP32.
 
+## D-007 • One table set per version; no negotiation between endpoints
+
+**Accepted by Jeff, December 30, 2026** in the Claude session.
+
+- Endpoints do not negotiate message types or capabilities. That would need a round trip and remembered state, which D-005 rules out.
+- Every packet names its version. A version fixes one set of tables: concepts, wire layout and text-model training text. A device decodes a version it holds and refuses any other.
+- The table set of a version has to fit the smallest device that must receive it.
+
 ## Future entries
 
 Record the decision ID, title, date, owner, approval link, alternatives, evidence, rationale, compatibility impact, implementation PR and any superseded decision. Keep unresolved proposals in their proposal file.

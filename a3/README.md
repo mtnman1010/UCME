@@ -87,6 +87,12 @@ Measured on the 401 real English messages (stateless, round 4 model):
 
 With a 16-byte packet header on every message, total bytes on air fall by 48%. Airtime saved is less than the 2.6:1 payload ratio because headers are not compressed.
 
+### Versions and presets
+
+- A version fixes one table set, and endpoints do not negotiate ([D-007](../DECISIONS.md)). [tables.py](tables.py) fingerprints everything a receiver must hold. `test_a3.py` fails if the tables change without the fingerprint being re-recorded on purpose.
+- [presets.txt](presets.txt) lists preset messages for devices without a keyboard. `python -X utf8 a3_presets.py` prints each preset's packet and its wording in three languages; `--c` prints a C array for firmware. A device stores only the bytes. The 53 starter presets take 159 bytes in all, 5 bytes at most, against 712 bytes as English text. [presets.md](presets.md) is the generated table.
+- Gaps found while writing presets: there is no way yet to say "I need help", "I am hurt" or "the battery is low", and French "Rejoignons à la voiture" for "Let's meet at the car" lacks its reflexive pronoun.
+
 ### Device footprint of the text model
 
 Set by [D-006](../DECISIONS.md): a standalone ESP32 must decode free text. [modelpack.py](modelpack.py) writes each language's model as one flat byte string that can sit in flash and be searched in place, with no table built in RAM. `test_a3.py` checks that it gives exactly the same bits as the in-memory model.

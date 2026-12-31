@@ -1,0 +1,55 @@
+# Preset messages for devices that cannot type. One English sentence per line, in canonical A3 wording.
+# Line order is the preset number. Append only; a device's button 7 must keep meaning the same thing.
+OK.
+Yes.
+No.
+Thanks.
+On my way.
+I am fine.
+I am safe.
+I am lost.
+I am late.
+I am sick.
+Help me.
+I need water.
+I need food.
+I need a doctor.
+I need medicine.
+Call me.
+Wait for me.
+Do not wait.
+Come here.
+Stay there.
+Where are you?
+Are you fine?
+I am here.
+I am at home.
+I am at the campsite.
+I am at the trailhead.
+I am at the summit.
+I am at the car.
+I will return.
+I will arrive in 15 minutes.
+I will arrive in 30 minutes.
+I will arrive in 1 hour.
+I will be late.
+We leave now.
+We arrived.
+The battery is empty.
+The weather is bad.
+The storm is nearby.
+The road is closed.
+The trail is closed.
+I found the dog.
+I lost the dog.
+The dog is safe.
+Let's go.
+Good morning.
+Good night.
+See you later.
+How are you?
+Not yet.
+Got it.
+No problem.
+I am ready.
+Are you ready?

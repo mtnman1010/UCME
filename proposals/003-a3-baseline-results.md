@@ -304,3 +304,7 @@ Jeff decided that a standalone ESP32 sends presets and must receive free text ([
 What this settles: memory is not the binding limit at the current scale. Eight times the training text would pack to roughly 500 KB per language at 4-character context, or about a third of that at 3-character context. What limits compression is how much good training text exists, and its licence.
 
 Still Python only. A C decoder and a device form of the renderer are not started.
+
+## Follow-up · Claude · 2026-12-30 · versions and presets
+
+Jeff agreed that endpoints do not negotiate; one table set per version ([D-007](../DECISIONS.md)). Added a fingerprint of the shared tables with a test that catches silent changes, and a preset tool for standalone devices. The 53 starter presets are 1–5 bytes each and are worded by the receiver in its own language. Details and the gaps found are in [a3/README.md](../a3/README.md#versions-and-presets). The training-text source question from round 5 is still open.

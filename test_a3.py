@@ -33,7 +33,17 @@ def test_wire():
     lit = (('lit', 'fr', 'Ça marche, à plus ! 🐕'), ('emoji', '👍'))
     assert wire.decode(wire.encode(lit)) == lit
     test_text_model()
+    test_tables()
     print('wire: round trip and malformed-packet checks passed')
+
+
+def test_tables():
+    from a3 import tables
+    recorded = tables.RECORD.read_text(encoding='ascii').strip()
+    assert tables.fingerprint() == recorded, (
+        'The shared tables changed, so packets no longer mean the same thing to older devices. '
+        'If that is intended, run "python -m a3.tables --write" and say so in the change.')
+    print('tables: fingerprint matches the recorded one for wire version', wire.VERSION)
 
 
 def test_text_model():
@@ -136,4 +146,7 @@ if __name__ == '__main__':
         test_language(code, n)
     test_examples(codes)
     test_codec(codes)
+    if set(codes) >= {'en', 'es', 'fr'}:
+        import a3_presets
+        print('presets:', len(a3_presets.presets()), 'preset messages encode as meaning and render in en, es, fr')
     print('all A3 tests passed for', ', '.join(codes))
