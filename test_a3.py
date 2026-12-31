@@ -34,7 +34,48 @@ def test_wire():
     assert wire.decode(wire.encode(lit)) == lit
     test_text_model()
     test_tables()
+    if set(codes) >= {'en', 'es', 'fr'}:
+        test_safety()
     print('wire: round trip and malformed-packet checks passed')
+
+
+def test_safety():
+    """Regression cases from ChatGPT's round 6 review (proposal 005). Each was a silent change of meaning."""
+    def meaning(text, lang='en'):
+        return codec.coverage(codec.analyze(text, lang))[1] == 0
+    # 1. "only" attaches to different things; no clause containing it may be sent as meaning.
+    for text in ('Only I need water.', 'I need only water.', 'I only need water.'):
+        assert not meaning(text), text
+    # 2. A capitalized name must not be read as a common word.
+    assert not meaning('I will call Bill.')
+    assert not meaning('Bill called me.') and not meaning('Bill is late.')
+    assert meaning('Mom called me.') and meaning('Dinner is ready.')
+    assert meaning('I will pay the bill.') and meaning('I will call Ana.')
+    assert codec.unpack(codec.pack('I will call Ana.', 'en'), 'es') == 'Llamaré a Ana.'
+    # 3. A state of a living thing is refused on an object.
+    assert not meaning('I need a sick bag.')
+    assert meaning('The dog is sick.') and meaning('My leg is hurt.')
+    # 4. A message is all meaning or all literal, so a condition is never stranded.
+    for lang in ('en', 'es', 'fr'):
+        text = 'I need help. Unless I text you first.'
+        assert codec.unpack(codec.pack(text, 'en'), lang) == text
+    # 5. A packet that lost its tail must fail, not decode as something else.
+    ms = codec.models()
+    for text in ('I am not safe.', 'I am safe.', 'Where are you?', 'I will arrive in 30 minutes.', 'zzz qqq'):
+        packet = codec.pack(text, 'en')
+        for cut in range(max(0, len(packet) - 7), len(packet)):
+            try:
+                wire.decode(packet[:cut], ms)
+            except ValueError:
+                continue
+            raise AssertionError(f'cut packet decoded: {text!r} at {cut} of {len(packet)} bytes')
+        for pad in (b'\x80', b'\x01\x01', b'\x00\x01'):
+            try:
+                wire.decode(packet + pad, ms)
+            except ValueError:
+                continue
+            raise AssertionError(f'padded packet decoded: {text!r}')
+    print('safety: scope, name, living-state, stranded-condition and cut-packet cases all refused')
 
 
 def test_tables():
@@ -148,5 +189,9 @@ if __name__ == '__main__':
     test_codec(codes)
     if set(codes) >= {'en', 'es', 'fr'}:
         import a3_presets
-        print('presets:', len(a3_presets.presets()), 'preset messages encode as meaning and render in en, es, fr')
+        rows = a3_presets.presets()
+        for packet, texts in rows:              # typing what a preset displays must send the same packet
+            for lang, text in zip(a3_presets.LANGS, texts):
+                assert codec.pack(text, lang) == packet, (lang, text)
+        print('presets:', len(rows), 'preset messages encode as meaning, render in en, es, fr and re-enter identically')
     print('all A3 tests passed for', ', '.join(codes))

@@ -2,7 +2,11 @@
 
 A sentence is sent as meaning only when the language module finds exactly one reading that accounts
 for every token, and that reading survives render -> parse unchanged. Anything else is sent as
-literal text in the source language, so the worst case is "not translated", never "mistranslated".
+literal text in the source language. A message is all meaning or all literal, never a mix, so a
+translated part can never be read without an untranslated part it depends on.
+
+This does not guarantee that a translated message is right. One reading under this grammar is not the
+same as the intended reading: see guards.py for sentences that parsed cleanly into a wrong meaning.
 """
 import importlib
 import re
@@ -77,6 +81,8 @@ def analyze(text, code):
             parsed = [] if not body else _clauses(mod, body, term)
             if parsed is not None and not all(_stable(mod, i) and not guards.implausible(code, i) for i in parsed):
                 parsed = None
+            if parsed and _lost_capital(mod, body, parsed):
+                parsed = None
         if parsed is None:
             if items and items[-1][0] == 'lit':
                 items[-1] = ('lit', code, items[-1][2] + ' ' + seg)
@@ -86,7 +92,20 @@ def analyze(text, code):
             items += parsed + [('emoji', e) for e in found]
     if not items:
         raise ValueError('empty message')
+    if any(i[0] == 'lit' for i in items) and any(isinstance(i, Clause) or i[0] == 'intj' for i in items):
+        return (('lit', code, ' '.join(text.split())),)     # all or nothing: never a partial translation
     return tuple(items)
+
+
+_WORD = re.compile(r"[^\W\d_]+")
+
+
+def _lost_capital(mod, body, parsed):
+    """True if a capitalized word inside the sentence was read as an ordinary word. "I will call Bill."
+    must not become "I will call bill" (an invoice). The first word of the sentence is not checked."""
+    shown = set(_WORD.findall(' '.join(mod.render(i) for i in parsed)))
+    return any(w[0].isupper() and w[1:].islower() and len(w) > 1 and w not in shown
+               for w in _WORD.findall(body)[1:])
 
 
 def pack(text, code):

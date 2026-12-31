@@ -317,6 +317,7 @@ def encode(items, models=None):
         raise ValueError('empty message')
     w = W()
     w.put(VERSION, 2)
+    w.put(0, 3)                        # packet length in bytes, modulo 8; filled in below
     for n, item in enumerate(items):
         validate(item)
         if n:
@@ -333,6 +334,10 @@ def encode(items, models=None):
             w.put(2, 2); put_rank(w, 'emoji', item[1])
         else:
             put_literal(w, item[1], item[2], models.get(item[1]))
+    # Trailing zero bytes are not sent, so a packet that loses its tail could still decode, as something
+    # else. The length check makes a packet cut or padded by 1 to 7 bytes fail instead.
+    size = len(w.bytes())
+    w.bits[2:5] = [(size >> 2) & 1, (size >> 1) & 1, size & 1]
     return w.bytes()
 
 
@@ -344,6 +349,8 @@ def decode(data, models=None):
     sent = len(r.bits)
     if r.get(2) != VERSION:
         raise ValueError('unknown A3 version')
+    if r.get(3) != len(data) % 8:
+        raise ValueError('length check failed: packet cut or padded')
     items = []
     while True:
         kind = r.get(2)
