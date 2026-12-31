@@ -123,7 +123,7 @@ def _lemma(spec, key=None, cop=None):
     c = _conj(inf[:-2] if refl else inf)
     flags = [w for w in words[1:] if w[0] in '~+-<>']
     return dict(c, key=key, cop=cop, refl=refl, oprep=next((w[1:] for w in flags if w[0] == '~'), None),
-                dat='<dat' in flags, thing='+t' in flags, iobj='>a' in flags, notobj=None,
+                dat='<dat' in flags, thing='+t' in flags, own='+s' in flags, iobj='>a' in flags, notobj=None,
                 post=[w for w in words[1:] if w not in flags],
                 ocon='+o' if '+o' in words else '-o' if '-o' in words else None,
                 amb=c['pres'][3] == c['pret'][3], stative=c['inf'] in L.STATIVE)
@@ -340,6 +340,8 @@ def _surf(table):
 
 
 ADV_W, ADV_SURF = _surf(L.ADV)
+ADV_SURF.pop(('solo',), None)                       # the adjective ALONE
+OWN_DET = {'1S': 'my', '2S': 'your', '1P': 'our'}   # me rompí la pierna = I broke my leg
 TIME_W, TIME_SURF = _surf(L.TIME)
 INTJ_W, INTJ_SURF = _surf(L.INTJ)
 CONN_W, CONN_SURF = _surf(L.CONN)
@@ -416,8 +418,15 @@ def _agr(subj):
 def _personal(v):
     """Would this value take the personal "a" as an object?"""
     if isinstance(v, NP):
-        return v.head in ANIMATE and v.det != 'bare'
+        return v.head in ANIMATE and v.det != 'bare' and not (v.det == 'indef' and v.head in L.ANIMAL)
     return v[0] == 'name'
+
+
+def _marked(lem, v):
+    """Does this verb mark this object with "a"? Necesito un médico, but veo a un médico."""
+    if lem['iobj']:
+        return True
+    return _personal(v) and not (lem['key'] in L.NO_A and isinstance(v, NP) and v.det == 'indef')
 
 
 def _past_time(time):
@@ -546,11 +555,15 @@ def _clause(c, lem, periph):
             subj = 'a ' + SUBJ_W[c.subj]            # "le gusta" alone does not say who
     else:
         if c.obj is not None:
-            if lem['oprep']:
+            if (lem['own'] and c.act != 'LETS' and isinstance(c.obj, NP) and c.obj.head in L.BODY
+                    and isinstance(c.subj, str) and OWN_DET.get(c.subj) == c.obj.det):
+                clitics.append(REFL[pi])            # me rompí la pierna
+                obj = r_np(NP(c.obj.head, 'def', c.obj.num, c.obj.adj))
+            elif lem['oprep']:
                 obj = r_prep(lem['oprep'], c.obj)
             elif not isinstance(c.obj, NP) and c.obj[0] == 'pro':
                 clitics.append((IOBJ_CL if lem['iobj'] else OBJ_CL)[c.obj[1]])
-            elif (_personal(c.obj) or lem['iobj']) and not any(lem is m for m in BARE_OBJ):
+            elif _marked(lem, c.obj) and not any(lem is m for m in BARE_OBJ):
                 obj = r_prep('a', c.obj)
             else:
                 obj = r_np(c.obj) if isinstance(c.obj, NP) else c.obj[1]
@@ -816,7 +829,7 @@ class _P:
                     v = None
         elif t[k] == 'a':
             v = self.value(k + 1, pro=False) if _a_is_object(lem) else None
-            if v and not _personal(v[0]) and not lem['iobj']:
+            if v and not _marked(lem, v[0]):
                 v = None
         elif lem['iobj']:
             v = None
@@ -992,6 +1005,11 @@ class _P:
                     yield s
 
         found = []
+        if lem['own'] and cl and cl[0] == REFL[pi] and NULL.get(pi) in OWN_DET:
+            for s, k in subjects(j, verbal=True):   # me rompí la pierna
+                for obj, pps, time, _ in self.rest(k, lem, None) if s == NULL[pi] else ():
+                    if isinstance(obj, NP) and obj.head in L.BODY and obj.det == 'def':
+                        found.append((('v', lem['key']), s, NP(obj.head, OWN_DET[s], obj.num, obj.adj), pps, time))
         if lem['key'] and lem['key'] != 'BE_AT':
             for s, k in subjects(j, verbal=True):
                 for obj, pps, time, _ in self.rest(k, lem, clitic):

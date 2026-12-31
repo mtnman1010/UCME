@@ -14,6 +14,7 @@ they carry tense and person (llego / llegó, esta / está). Other words are also
 #   +t                    only when the object is a thing
 #   >a                    the object is an indirect object: always "a", pronouns me / te / le / les
 #   other words           fixed words after the verb (mandar un mensaje)
+#   +s                    one's own body part is said with a reflexive: me rompí la pierna
 VERB = {
     'BE_AT': 'estar', 'HAVE': 'tener', 'GO': 'ir', 'COME': 'venir', 'NEED': 'necesitar', 'WANT': 'querer',
     'BRING': 'traer', 'TAKE': 'llevar', 'MEET': 'reunirse ~con', 'WAIT': 'esperar', 'CALL': 'llamar',
@@ -37,7 +38,12 @@ VERB = {
     'HAPPEN': 'ocurrir | pasar -o', 'REST': 'descansar', 'CLEAN': 'limpiar', 'BOOK': 'reservar',
     'SELL': 'vender', 'LEARN': 'aprender', 'WIN': 'ganar', 'STOP': 'parar', 'WRITE': 'escribir',
     'TRAVEL': 'viajar', 'CELEBRATE': 'celebrar',
+    # Emergency vocabulary. "subir la roca" is to carry the rock up, so CLIMB is "escalar".
+    'FALL': 'caerse', 'BREAK': 'romper +s', 'RESCUE': 'rescatar', 'EVACUATE': 'evacuar', 'SHARE': 'compartir',
+    'FOLLOW': 'seguir', 'AVOID': 'evitar', 'HURRY': 'darse prisa | apresurarse', 'CLIMB': 'escalar',
+    'BLEED': 'sangrar',
 }
+BODY = {'LEG', 'ARM', 'HEAD', 'FOOT', 'HAND'}      # me rompí la pierna = I broke my leg
 
 # Irregular conjugation. Persons are always yo, tú, él, nosotros, vosotros, ellos.
 #   sc    stem change in the present (ie / ue)        yo    irregular first person present
@@ -67,7 +73,11 @@ IRREG = {
     'volver': dict(sc='ue', part='vuelto'), 'devolver': dict(sc='ue', part='devuelto'),
     'perder': dict(sc='ie'), 'cerrar': dict(sc='ie'), 'empezar': dict(sc='ie'), 'comenzar': dict(sc='ie'),
     'dormir': dict(sc='ue', pret3='durmió durmieron', ger='durmiendo', sjw='durm'),
-    'recoger': dict(yo='recojo'), 'conocer': dict(yo='conozco'),
+    'recoger': dict(yo='recojo'), 'romper': dict(part='roto'),
+    'caer': dict(yo='caigo', pret='caí caíste cayó caímos caísteis cayeron', ger='cayendo', part='caído'),
+    'seguir': dict(pres='sigo sigues sigue seguimos seguís siguen', pret3='siguió siguieron', ger='siguiendo'),
+    'dar': dict(pres='doy das da damos dais dan', pret='di diste dio dimos disteis dieron',
+                sj='dé des dé demos deis den'), 'conocer': dict(yo='conozco'),
     'enviar': dict(pres='envío envías envía enviamos enviáis envían', sjw='envi'),
     'conducir': dict(yo='conduzco', pret='conduj'),
     'abrir': dict(part='abierto'), 'escribir': dict(part='escrito'),
@@ -138,6 +148,13 @@ NOUN = {
     'ACCIDENT': 'm accidente', 'CHURCH': 'f iglesia', 'GYM': 'm gimnasio', 'BANK': 'm banco',
     'PHARMACY': 'f farmacia', 'MENU': 'f carta/menú|menús', 'TABLE': 'f mesa', 'BED': 'f cama', 'SHOE': 'm zapato',
     'COMPUTER': 'm ordenador', 'TV': 'f tele/televisión/televisor', 'MUSIC': 'f música',
+    # "herida" is also the adjective HURT, so INJURY is "lesión". "luz" is also light.
+    'HELP': 'f ayuda', 'EMERGENCY': 'f emergencia', 'FIRE': 'm incendio/fuego', 'SMOKE': 'm humo',
+    'FLOOD': 'f inundación', 'INJURY': 'f lesión', 'AMBULANCE': 'f ambulancia', 'POLICE': 'f* policía',
+    'RESCUE_TEAM': 'm* equipo de rescate', 'LOCATION': 'f ubicación/localización',
+    'POWER': 'f electricidad/luz', 'DANGER': 'm peligro', 'ANIMAL': 'm* animal', 'BEAR': 'm* oso',
+    'SNAKE': 'f* serpiente/culebra', 'TREE': 'm árbol', 'ROCK': 'f roca', 'LEG': 'f pierna', 'ARM': 'm brazo',
+    'HEAD': 'f cabeza', 'FOOT': 'm pie', 'HAND': 'f mano',
 }
 # Nouns with another word after mi / tu / nuestro. (None now: "hijo" is SON.)
 POSSESSED = {}
@@ -178,6 +195,12 @@ ADJ = {
     'DIRTY': ('estar', 'sucio', 'sucio'), 'RIGHT': ('ser', 'correcto', 'correcto'),
     'WRONG': ('ser', 'incorrecto', 'incorrecto'), 'IMPORTANT': ('ser', 'importante', 'importante'),
     'POSSIBLE': ('ser', 'posible', 'posible'), 'BETTER': ('estar', 'mejor=', 'mejor'),
+    # LOW is "estar bajo" (la batería está baja); SHORT for a person is "ser bajo".
+    'HURT': ('estar', 'herido', 'herido'), 'LOW': ('estar', 'bajo', 'bajo'),
+    'STUCK': ('estar', 'atascado', 'atascado'), 'URGENT': ('ser', 'urgente', 'urgente'),
+    'DANGEROUS': ('ser', 'peligroso', 'peligroso'), 'ALONE': ('estar', 'solo', 'solo'),
+    'BLOCKED': ('estar', 'bloqueado/cortado', 'bloqueado/cortado'), 'FLOODED': ('estar', 'inundado', 'inundado'),
+    'MISSING': ('estar', 'desaparecido', 'desaparecido'),
 }
 
 # For people and animals (subject of the predicate, or the noun the adjective is attached to).
@@ -187,15 +210,22 @@ ADJ_ANIMATE = {
     'SHORT': ('ser', 'bajo', 'bajo'),
     'HUNGRY': ('tener', 'hambre=', 'con hambre='), 'THIRSTY': ('tener', 'sed=', 'con sed='),
     'RIGHT': ('tener', 'razón=', 'con razón='), 'WRONG': ('estar', 'equivocado', 'equivocado'),
+    # after a person or animal "bajo" is SHORT, so a low one is "escaso"
+    'LOW': ('estar', 'escaso', 'escaso'), 'STUCK': ('estar', 'atrapado', 'atrapado'),
 }
+# No personal "a" before an indefinite animal (veo un oso), nor before an indefinite person after
+# these verbs (necesito un médico).
+ANIMAL = {'DOG', 'CAT', 'ANIMAL', 'BEAR', 'SNAKE'}
+NO_A = {'NEED', 'WANT', 'HAVE'}
 
 ADV = {
     'NOW': 'ahora/ahora mismo', 'ALREADY': 'ya', 'STILL': 'todavía/aún', 'AGAIN': 'otra vez/de nuevo',
     'ALSO': 'también', 'MAYBE': 'quizás/quizá/tal vez', 'SOON': 'pronto',
-    'INSTEAD': 'en cambio/en su lugar/en vez de eso', 'ONLY': 'solo/sólo/solamente', 'TOGETHER': 'juntos/juntas',
+    'INSTEAD': 'en cambio/en su lugar/en vez de eso', 'ONLY': 'solamente/sólo', 'TOGETHER': 'juntos/juntas',
     'ALWAYS': 'siempre', 'SOMETIMES': 'a veces', 'PROBABLY': 'probablemente', 'DEFINITELY': 'sin duda',
-    'ALMOST': 'casi',
+    'ALMOST': 'casi', 'QUICKLY': 'rápidamente/deprisa',
 }
+# "solo" without the accent is always the adjective ALONE (estoy solo), never ONLY.
 # Said before the verb in statements and yes/no questions (ya llegué); the rest go at the end.
 ADV_FRONT = {'ALREADY', 'STILL', 'ALSO', 'MAYBE', 'ONLY', 'ALWAYS', 'SOMETIMES', 'PROBABLY', 'DEFINITELY',
              'ALMOST'}
@@ -250,9 +280,12 @@ INTJ = {
     'THANKS_A_LOT': 'muchísimas gracias/muchas gracias/mil gracias', 'WHAT_HAPPENED': 'qué ha pasado/qué pasó',
     'WELCOME': 'bienvenido/bienvenida/bienvenidos/bienvenidas', 'ENJOY': 'que lo disfrutes/a disfrutar',
     'I_AGREE': 'estoy de acuerdo', 'NO_WAY': 'no puede ser/qué va', 'LOOKING_FORWARD': 'tengo muchas ganas/tengo ganas',
+    'SOS': 'SOS', 'EMERGENCY': 'emergencia', 'DANGER': 'peligro', 'ALL_GOOD': 'todo bien/todo en orden',
+    'STAND_BY': 'mantente a la espera/a la espera/en espera', 'CHECKING_IN': 'sin novedad/sin novedades',
+    'BE_CAREFUL': 'ten cuidado/cuidado/con cuidado', 'FALSE_ALARM': 'falsa alarma',
 }
 INTJ_QUESTION = {'HOW_ARE_YOU', 'REALLY', 'WHAT_HAPPENED'}      # written ¿...?
-INTJ_EXCLAIM = {'NICE', 'CANT_WAIT'}                            # written ¡...!
+INTJ_EXCLAIM = {'NICE', 'CANT_WAIT', 'EMERGENCY', 'DANGER'}                            # written ¡...!
 
 # The speaker's stance. After "espero que" the clause is in the subjunctive.
 FRAME = {'THINK': 'creo que/pienso que', 'HOPE': 'espero que', 'KNOW': 'sé que',

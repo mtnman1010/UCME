@@ -42,7 +42,11 @@ AMBIGUOUS = {
     # mostly "like/as", not "I eat". "para" is mostly "for", not "stop". "hijos" is children, not only sons.
     # "aún no / todavía no" is "not yet".
     'es': re.compile(r"\btiendas?\b(?! de campaña)|\bvamos\b|\b(?:te|os|lo|la|los|las) quier\w+\b(?! mucho)|\bcomo\b"
-                     r"|\bpara\b|\bhijos\b|\b(?:aún|todavía) no\b"),
+                     r"|\bpara\b|\bhijos\b|\b(?:aún|todavía) no\b"
+                     # Round 6: "sigo aquí" is "I am still here", not FOLLOW. "a un oso" after a verb is an object
+                     # with a stray personal "a", not a destination. "solo" before a verb is usually "only", not ALONE.
+                     r"|\b(?:sigo|sigues|sigue|seguimos|siguen) (?:aquí|allí|ahí|en|sin)\b|\ba una? (?:oso|serpiente|animal)\b"
+                     r"|\bsol[oa]s? (?!en\b|con\b)\w"),
     # "au café" is the place, which this lexicon calls "bistrot". "toujours" is "still" or "always".
     # "à la maison" is the everyday "at home", but "maison" here is HOUSE and HOME is "chez moi".
     # Round 3: "courses" is shopping, not races. "la femme" and "la fille" are a woman and a girl, not WIFE
@@ -69,6 +73,11 @@ def implausible(code, item):
     dropped it parses as "when does the bread buy". Refuse a where/when question whose subject is a
     thing, has no object, and whose verb normally takes one: the thing is probably the object."""
     from .model import Clause, NP
+    # French "je suis" is both "I am" and "I follow". "Je suis Ana." must never be sent as "I follow Ana",
+    # so a first-person present FOLLOW with an object is refused in French.
+    if (code == 'fr' and isinstance(item, Clause) and item.pred == ('v', 'FOLLOW') and item.subj == '1S'
+            and item.tense == 'PRES' and item.modal is None and item.act in ('S', 'Q') and item.obj is not None):
+        return True
     return (code == 'es' and isinstance(item, Clause) and item.act in ('WHERE', 'WHEN')
             and item.pred[0] == 'v' and item.pred[1] not in NO_OBJECT_VERBS and item.obj is None
             and isinstance(item.subj, NP) and item.subj.head not in ANIMATE)

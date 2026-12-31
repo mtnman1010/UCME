@@ -31,6 +31,9 @@ VERB = {
     'CARRY': 'porter', 'WASH': 'laver', 'COOK': 'cuisiner', 'DRIVE': 'conduire',
     # Round 3. "faire" is DO, so MAKE is "préparer". "aimer" is LOVE, so LIKE is "apprécier".
     # REMEMBER, HAPPEN and REST are reflexive: se rappeler, se passer, se reposer (see REFLEXIVE).
+    # Round 6. CLIMB is "grimper" because "monter" is RIDE. HURRY is reflexive: se dépêcher.
+    'FALL': 'tomber', 'BREAK': 'casser', 'RESCUE': 'sauver', 'EVACUATE': 'évacuer', 'SHARE': 'partager',
+    'FOLLOW': 'suivre', 'AVOID': 'éviter', 'HURRY': 'dépêcher', 'CLIMB': 'grimper', 'BLEED': 'saigner',
     'DO': 'faire', 'MAKE': 'préparer', 'GET': 'obtenir', 'KNOW': 'savoir', 'LIKE': 'apprécier', 'LOVE': 'aimer',
     'TALK': 'parler', 'PLAN': 'organiser', 'ORDER': 'commander', 'VISIT': 'visiter', 'TRY': 'essayer',
     'WATCH': 'regarder', 'READ': 'lire', 'PLAY': 'jouer', 'RUN': 'courir', 'RIDE': 'monter',
@@ -86,26 +89,38 @@ CONJ = {
     'vendre': ('vends vends vend vendons vendez vendent', 'vendr', 'vendu', 'A', 'vends'),
     'apprendre': ('apprends apprends apprend apprenons apprenez apprennent', 'apprendr', 'appris', 'A',
                   'apprends'),
+    'partager': ('partage partages partage partageons partagez partagent', 'partager', 'partagé', 'A', 'partage'),
+    'suivre': ('suis suis suit suivons suivez suivent', 'suivr', 'suivi', 'A', 'suis'),
     'écrire': ('écris écris écrit écrivons écrivez écrivent', 'écrir', 'écrit', 'A', 'écris'),
     'voyager': ('voyage voyages voyage voyageons voyagez voyagent', 'voyager', 'voyagé', 'A', 'voyage'),
 }
 # Verbs said with a reflexive pronoun that follows the subject: je me repose, il s'est passé, repose-toi,
 # reposons-nous. They take être in the passé composé.
-REFLEXIVE = {'rappeler', 'passer', 'reposer'}
+REFLEXIVE = {'rappeler', 'passer', 'reposer', 'dépêcher'}
+# With a plural subject and no object the verb is reciprocal: MEET is then "se retrouver"
+# ("retrouvons-nous", "nous nous sommes retrouvés"). "retrouver" is not read in any other use.
+RECIPROCAL = {'MEET': 'retrouver'}
+# Reflexive when the object is the subject's own body part, which then takes the article:
+# "je me suis cassé la jambe" is BREAK + my leg. "j'ai cassé ma jambe" is also read.
+BODY_REFL = {'casser'}
+BODY = {'LEG', 'ARM', 'HEAD', 'FOOT', 'HAND'}
+# "je suis" is both être and suivre. "je suis le sentier" can only be suivre (être takes no bare noun
+# phrase), and FOLLOW with no object is written "suivre derrière" (NO_OBJ), so "je suis ici" stays être.
+HOMOGRAPH = {'suis'}
 # KNOW with an object is "connaître" (je connais Ana); "savoir" is KNOW with no object.
-OBJ_VERB = {'KNOW': 'connaître'}
+OBJ_VERB = {'KNOW': 'connaître', 'CLIMB': 'escalader'}     # CLIMB: "grimper", but "escalader le rocher"
 # Verbs whose object is an indirect object after a fixed phrase: "rendre visite à Ana", "je lui rends
 # visite", "envoie-moi un SMS". Each entry: verb, the phrase, the phrase after a negation.
 # VISIT is said this way only for people and animals; places and things keep "visiter".
 DATIVE = {'VISIT': ('rendre', 'visite', 'visite'), 'TEXT': ('envoyer', 'un sms', 'de sms')}
 DATIVE_ANIMATE = {'VISIT'}
 # The same verbs with no object at all, where there is no plain verb: "j'écris un SMS".
-NO_OBJ = {'TEXT': ('écrire', 'un sms', 'de sms')}
+NO_OBJ = {'TEXT': ('écrire', 'un sms', 'de sms'), 'FOLLOW': ('suivre', 'derrière', 'derrière')}
 SURFACE = {'sms': 'SMS'}                             # words written in capitals
 NO_AGREE = {'rappeler'}                              # "elle s'est rappelé": the pronoun is not the object
 # Intransitive motion verbs: "de" after them means FROM ("je viens du parc"). To keep that reading
 # unique, a partitive object of these verbs (not real French anyway) is written "un peu de" / "plusieurs".
-FROM_DE = {'GO', 'COME', 'RETURN', 'ARRIVE', 'LEAVE'}
+FROM_DE = {'GO', 'COME', 'RETURN', 'ARRIVE', 'LEAVE', 'FALL'}
 # "marcher à la gare" is walking at the station, and "marcher du parc" is not French: these verbs take
 # "jusqu'à" for their destination and "depuis" for their origin.
 JUSQUE = {'WALK', 'DRIVE'}
@@ -120,7 +135,7 @@ IMPARFAIT = {
     'savoir': 'savais savais savait savions saviez savaient',
     'aller': 'allais allais allait allions alliez allaient',          # only in "aller bien", "aller mieux"
 }
-ETRE_ER = {'arriver', 'rester', 'passer', 'reposer'}                      # regular -er verbs conjugated with être
+ETRE_ER = {'arriver', 'rester', 'passer', 'reposer', 'tomber', 'dépêcher', 'retrouver'}                      # regular -er verbs conjugated with être
 MODAL = {'CAN': 'pouvoir', 'MUST': 'devoir', 'WANT': 'vouloir'}
 SHOULD = 'devrais devrais devrait devrions devriez devraient'      # conditional of devoir
 
@@ -173,15 +188,22 @@ NOUN = {
     'GYM': 'f:salle de sport|salles de sport', 'BANK': 'f:banque', 'PHARMACY': 'f:pharmacie', 'MENU': 'm:menu',
     'TABLE': 'f:table', 'BED': 'm:lit', 'SHOE': 'f:chaussure', 'COMPUTER': 'm:ordinateur/m:ordi',
     'TV': 'f:télé/f:télévision', 'MUSIC': 'f:musique',
+    # Round 6. FIRE is "incendie", a fire out of control ("feu" is also a campfire, a light, a traffic light).
+    'HELP': 'f:aide', 'EMERGENCY': 'f:urgence', 'FIRE': 'm:incendie', 'SMOKE': 'f:fumée',
+    'FLOOD': 'f:inondation', 'INJURY': 'f:blessure', 'AMBULANCE': 'f:ambulance', 'POLICE': 'f:police',
+    'RESCUE_TEAM': 'f:équipe de secours|équipes de secours/m:secours', 'LOCATION': 'f:position/f:localisation',
+    'POWER': 'f:électricité/m:courant', 'DANGER': 'm:danger', 'ANIMAL': 'm:animal|animaux', 'BEAR': 'm:ours',
+    'SNAKE': 'm:serpent', 'TREE': 'm:arbre', 'ROCK': 'm:rocher', 'LEG': 'f:jambe', 'ARM': 'm:bras',
+    'HEAD': 'f:tête', 'FOOT': 'm:pied', 'HAND': 'f:main',
 }
 # Form used instead of the first one unless the noun is a plain singular with le/la, the partitive or ce/cette.
 NOUN_COUNTED = {'ICE': 'glaçon'}
 # Nouns normally used without a count. After a negation "pas de pain" is the partitive for these and
 # "pas de veste" is "not a jacket" for all other nouns; the unusual combination keeps its article.
-MASS = {'WATER', 'FOOD', 'ICE', 'BREAD', 'COFFEE', 'MILK', 'MONEY', 'GAS', 'SIGNAL', 'WEATHER', 'RAIN', 'SNOW', 'BEER', 'WINE', 'MUSIC', 'TRAFFIC',
+MASS = {'HELP', 'SMOKE', 'POWER', 'WATER', 'FOOD', 'ICE', 'BREAD', 'COFFEE', 'MILK', 'MONEY', 'GAS', 'SIGNAL', 'WEATHER', 'RAIN', 'SNOW', 'BEER', 'WINE', 'MUSIC', 'TRAFFIC',
         'WIND'}
 # Subjects that say "avoir froid", "avoir chaud", "aller bien" rather than "être froid", "être bien".
-ANIMATE = {'FAMILY', 'WIFE', 'HUSBAND', 'PARENT', 'SON', 'DAUGHTER', 'BABY', 'PERSON', 'TEAM', 'DOG', 'CAT', 'FRIEND', 'MOM', 'DAD', 'KID', 'BROTHER', 'SISTER', 'NEIGHBOR', 'BOSS', 'DOCTOR',
+ANIMATE = {'POLICE', 'RESCUE_TEAM', 'ANIMAL', 'BEAR', 'SNAKE', 'FAMILY', 'WIFE', 'HUSBAND', 'PARENT', 'SON', 'DAUGHTER', 'BABY', 'PERSON', 'TEAM', 'DOG', 'CAT', 'FRIEND', 'MOM', 'DAD', 'KID', 'BROTHER', 'SISTER', 'NEIGHBOR', 'BOSS', 'DOCTOR',
            'GUIDE', 'VET', 'GROUP'}
 
 # "masculine[,feminine[,masc plural[,fem plural[,masculine before a vowel]]]]"; "/variant" accepted in parsing.
@@ -204,6 +226,10 @@ ADJ = {
     'HARD': 'difficile/dur', 'CHEAP': '=bon marché', 'EXPENSIVE': 'cher,chère', 'CLEAN': 'propre',
     'DIRTY': 'sale', 'RIGHT': 'correct', 'WRONG': 'faux,fausse/incorrect', 'IMPORTANT': 'important',
     'POSSIBLE': 'possible', 'BETTER': '=mieux/meilleur',
+    # Round 6. LOW is "faible" (a battery), never "bas". STUCK "coincé" and BLOCKED "bloqué" stay apart.
+    'HURT': 'blessé', 'LOW': 'faible', 'STUCK': 'coincé', 'URGENT': 'urgent',
+    'DANGEROUS': 'dangereux,dangereuse', 'ALONE': 'seul', 'BLOCKED': 'bloqué', 'FLOODED': 'inondé',
+    'MISSING': 'disparu',
 }
 # Forms used next to a noun when they differ: "un meilleur sac"; "faux" there would read as fake.
 ADJ_ATTR = {'BETTER': '<meilleur', 'WRONG': 'incorrect',
@@ -211,14 +237,16 @@ ADJ_ATTR = {'BETTER': '<meilleur', 'WRONG': 'incorrect',
 ADJ_PRED = {'FAR': 'loin'}                           # invariable form used after the copula
 ADJ_ANIMATE = {'FULL': 'rassasié'}                   # form used after the copula for a person or animal
 # With an animate subject: (verb, invariable word).
-ADJ_IDIOM = {'COLD': ('avoir', 'froid'), 'HOT': ('avoir', 'chaud'), 'FINE': ('aller', 'bien'),
+# MISSING after the copula is "a disparu" for every subject ("est disparu" is not standard French).
+IDIOM_ALL = {'MISSING'}
+ADJ_IDIOM = {'MISSING': ('avoir', 'disparu'), 'COLD': ('avoir', 'froid'), 'HOT': ('avoir', 'chaud'), 'FINE': ('aller', 'bien'),
              'HUNGRY': ('avoir', 'faim'), 'THIRSTY': ('avoir', 'soif'), 'RIGHT': ('avoir', 'raison'),
              'WRONG': ('avoir', 'tort'), 'BETTER': ('aller', 'mieux')}
 
 ADV = {
     'NOW': 'maintenant', 'ALREADY': 'déjà', 'STILL': 'toujours', 'AGAIN': 'à nouveau', 'ALSO': 'aussi',
     'MAYBE': 'peut-être', 'SOON': 'bientôt', 'INSTEAD': 'à la place', 'ONLY': 'seulement',
-    'TOGETHER': 'ensemble',
+    'TOGETHER': 'ensemble', 'QUICKLY': 'vite/rapidement',
     # "toujours" stays STILL, so ALWAYS is the unambiguous "tout le temps".
     'ALWAYS': 'tout le temps', 'SOMETIMES': 'parfois/des fois', 'PROBABLY': 'probablement',
     'DEFINITELY': 'sans aucun doute', 'ALMOST': 'presque',
@@ -269,6 +297,9 @@ INTJ = {
     'THANKS_A_LOT': 'merci beaucoup/merci infiniment', 'WHAT_HAPPENED': "qu'est-ce qui s'est passé ?",
     'WELCOME': 'bienvenue', 'ENJOY': 'profite bien', 'I_AGREE': "je suis d'accord", 'NO_WAY': 'pas possible',
     'LOOKING_FORWARD': "j'ai hâte",
+    'SOS': 'SOS', 'EMERGENCY': 'urgence', 'DANGER': 'danger', 'ALL_GOOD': 'tout va bien',
+    'STAND_BY': "reste à l'écoute/restez à l'écoute", 'CHECKING_IN': 'rien à signaler/RAS',
+    'BE_CAREFUL': 'fais attention/attention/sois prudent', 'FALSE_ALARM': 'fausse alerte',
 }
 
 # Whole sentences that are idioms, not their literal reading ("ça va" is not "it goes"): never parsed.

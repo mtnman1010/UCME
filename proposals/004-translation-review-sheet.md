@@ -228,6 +228,36 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 216 | CELEBRATE | I celebrated the map. | Celebré el mapa. | J'ai fêté la carte. |
 | 217 | CELEBRATE | She will not celebrate the map. | Ella no celebrará el mapa. | Elle ne fêtera pas la carte. |
 | 218 | CELEBRATE | Celebrate the map. | ¡Celebra el mapa! | Fête la carte. |
+| 219 | FALL | I fell the map. | Me caí el mapa. | Je suis tombé la carte. |
+| 220 | FALL | She will not fall the map. | Ella no se caerá el mapa. | Elle ne tombera pas la carte. |
+| 221 | FALL | Do you fall the map? | ¿Te caes el mapa? | Est-ce que tu tombes la carte ? |
+| 222 | BREAK | I broke the map. | Rompí el mapa. | J'ai cassé la carte. |
+| 223 | BREAK | She will not break the map. | Ella no romperá el mapa. | Elle ne cassera pas la carte. |
+| 224 | BREAK | Break the map. | ¡Rompe el mapa! | Casse la carte. |
+| 225 | RESCUE | I rescued the map. | Rescaté el mapa. | J'ai sauvé la carte. |
+| 226 | RESCUE | She will not rescue the map. | Ella no rescatará el mapa. | Elle ne sauvera pas la carte. |
+| 227 | RESCUE | Rescue the map. | ¡Rescata el mapa! | Sauve la carte. |
+| 228 | EVACUATE | I evacuated the map. | Evacué el mapa. | J'ai évacué la carte. |
+| 229 | EVACUATE | She will not evacuate the map. | Ella no evacuará el mapa. | Elle n'évacuera pas la carte. |
+| 230 | EVACUATE | Evacuate the map. | ¡Evacua el mapa! | Évacue la carte. |
+| 231 | SHARE | I shared the map. | Compartí el mapa. | J'ai partagé la carte. |
+| 232 | SHARE | She will not share the map. | Ella no compartirá el mapa. | Elle ne partagera pas la carte. |
+| 233 | SHARE | Share the map. | ¡Comparte el mapa! | Partage la carte. |
+| 234 | FOLLOW | I followed the map. | Seguí el mapa. | J'ai suivi la carte. |
+| 235 | FOLLOW | She will not follow the map. | Ella no seguirá el mapa. | Elle ne suivra pas la carte. |
+| 236 | FOLLOW | Follow the map. | ¡Sigue el mapa! | Suis la carte. |
+| 237 | AVOID | I avoided the map. | Evité el mapa. | J'ai évité la carte. |
+| 238 | AVOID | She will not avoid the map. | Ella no evitará el mapa. | Elle n'évitera pas la carte. |
+| 239 | AVOID | Avoid the map. | ¡Evita el mapa! | Évite la carte. |
+| 240 | HURRY | I hurried the map. | Me di prisa el mapa. | Je me suis dépêché la carte. |
+| 241 | HURRY | She will not hurry the map. | Ella no se dará prisa el mapa. | Elle ne se dépêchera pas la carte. |
+| 242 | HURRY | Hurry the map. | Date prisa el mapa. | Dépêche-toi la carte. |
+| 243 | CLIMB | I climbed the map. | Escalé el mapa. | J'ai escaladé la carte. |
+| 244 | CLIMB | She will not climb the map. | Ella no escalará el mapa. | Elle n'escaladera pas la carte. |
+| 245 | CLIMB | Climb the map. | ¡Escala el mapa! | Escalade la carte. |
+| 246 | BLEED | I bled the map. | Sangré el mapa. | J'ai saigné la carte. |
+| 247 | BLEED | She will not bleed the map. | Ella no sangrará el mapa. | Elle ne saignera pas la carte. |
+| 248 | BLEED | Do you bleed the map? | ¿Sangras el mapa? | Est-ce que tu saignes la carte ? |
 
 ## Nouns
 
@@ -746,6 +776,72 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 511 | MUSIC | I see the music. | Veo la música. | Je vois la musique. |
 | 512 | MUSIC | We have 2 musics. | Tenemos 2 músicas. | Nous avons 2 musiques. |
 | 513 | MUSIC | He is near my music. | Él está cerca de mi música. | Il est près de ma musique. |
+| 514 | HELP | I see the help. | Veo la ayuda. | Je vois l'aide. |
+| 515 | HELP | We have 2 helps. | Tenemos 2 ayudas. | Nous avons 2 aides. |
+| 516 | HELP | He is near my help. | Él está cerca de mi ayuda. | Il est près de mon aide. |
+| 517 | EMERGENCY | I see the emergency. | Veo la emergencia. | Je vois l'urgence. |
+| 518 | EMERGENCY | We have 2 emergencies. | Tenemos 2 emergencias. | Nous avons 2 urgences. |
+| 519 | EMERGENCY | He is near my emergency. | Él está cerca de mi emergencia. | Il est près de mon urgence. |
+| 520 | FIRE | I see the fire. | Veo el incendio. | Je vois l'incendie. |
+| 521 | FIRE | We have 2 fires. | Tenemos 2 incendios. | Nous avons 2 incendies. |
+| 522 | FIRE | He is near my fire. | Él está cerca de mi incendio. | Il est près de mon incendie. |
+| 523 | SMOKE | I see the smoke. | Veo el humo. | Je vois la fumée. |
+| 524 | SMOKE | We have 2 smokes. | Tenemos 2 humos. | Nous avons 2 fumées. |
+| 525 | SMOKE | He is near my smoke. | Él está cerca de mi humo. | Il est près de ma fumée. |
+| 526 | FLOOD | I see the flood. | Veo la inundación. | Je vois l'inondation. |
+| 527 | FLOOD | We have 2 floods. | Tenemos 2 inundaciones. | Nous avons 2 inondations. |
+| 528 | FLOOD | He is near my flood. | Él está cerca de mi inundación. | Il est près de mon inondation. |
+| 529 | INJURY | I see the injury. | Veo la lesión. | Je vois la blessure. |
+| 530 | INJURY | We have 2 injuries. | Tenemos 2 lesiones. | Nous avons 2 blessures. |
+| 531 | INJURY | He is near my injury. | Él está cerca de mi lesión. | Il est près de ma blessure. |
+| 532 | AMBULANCE | I see the ambulance. | Veo la ambulancia. | Je vois l'ambulance. |
+| 533 | AMBULANCE | We have 2 ambulances. | Tenemos 2 ambulancias. | Nous avons 2 ambulances. |
+| 534 | AMBULANCE | He is near my ambulance. | Él está cerca de mi ambulancia. | Il est près de mon ambulance. |
+| 535 | POLICE | I see the police. | Veo a la policía. | Je vois la police. |
+| 536 | POLICE | We have 2 polices. | Tenemos 2 policías. | Nous avons 2 polices. |
+| 537 | POLICE | He is near my police. | Él está cerca de mi policía. | Il est près de ma police. |
+| 538 | RESCUE_TEAM | I see the rescue team. | Veo al equipo de rescate. | Je vois l'équipe de secours. |
+| 539 | RESCUE_TEAM | We have 2 rescue teams. | Tenemos 2 equipos de rescate. | Nous avons 2 équipes de secours. |
+| 540 | RESCUE_TEAM | He is near my rescue team. | Él está cerca de mi equipo de rescate. | Il est près de mon équipe de secours. |
+| 541 | LOCATION | I see the location. | Veo la ubicación. | Je vois la position. |
+| 542 | LOCATION | We have 2 locations. | Tenemos 2 ubicaciones. | Nous avons 2 positions. |
+| 543 | LOCATION | He is near my location. | Él está cerca de mi ubicación. | Il est près de ma position. |
+| 544 | POWER | I see the power. | Veo la electricidad. | Je vois l'électricité. |
+| 545 | POWER | We have 2 powers. | Tenemos 2 electricidades. | Nous avons 2 électricités. |
+| 546 | POWER | He is near my power. | Él está cerca de mi electricidad. | Il est près de mon électricité. |
+| 547 | DANGER | I see the danger. | Veo el peligro. | Je vois le danger. |
+| 548 | DANGER | We have 2 dangers. | Tenemos 2 peligros. | Nous avons 2 dangers. |
+| 549 | DANGER | He is near my danger. | Él está cerca de mi peligro. | Il est près de mon danger. |
+| 550 | ANIMAL | I see the animal. | Veo al animal. | Je vois l'animal. |
+| 551 | ANIMAL | We have 2 animals. | Tenemos 2 animales. | Nous avons 2 animaux. |
+| 552 | ANIMAL | He is near my animal. | Él está cerca de mi animal. | Il est près de mon animal. |
+| 553 | BEAR | I see the bear. | Veo al oso. | Je vois l'ours. |
+| 554 | BEAR | We have 2 bears. | Tenemos 2 osos. | Nous avons 2 ours. |
+| 555 | BEAR | He is near my bear. | Él está cerca de mi oso. | Il est près de mon ours. |
+| 556 | SNAKE | I see the snake. | Veo a la serpiente. | Je vois le serpent. |
+| 557 | SNAKE | We have 2 snakes. | Tenemos 2 serpientes. | Nous avons 2 serpents. |
+| 558 | SNAKE | He is near my snake. | Él está cerca de mi serpiente. | Il est près de mon serpent. |
+| 559 | TREE | I see the tree. | Veo el árbol. | Je vois l'arbre. |
+| 560 | TREE | We have 2 trees. | Tenemos 2 árboles. | Nous avons 2 arbres. |
+| 561 | TREE | He is near my tree. | Él está cerca de mi árbol. | Il est près de mon arbre. |
+| 562 | ROCK | I see the rock. | Veo la roca. | Je vois le rocher. |
+| 563 | ROCK | We have 2 rocks. | Tenemos 2 rocas. | Nous avons 2 rochers. |
+| 564 | ROCK | He is near my rock. | Él está cerca de mi roca. | Il est près de mon rocher. |
+| 565 | LEG | I see the leg. | Veo la pierna. | Je vois la jambe. |
+| 566 | LEG | We have 2 legs. | Tenemos 2 piernas. | Nous avons 2 jambes. |
+| 567 | LEG | He is near my leg. | Él está cerca de mi pierna. | Il est près de ma jambe. |
+| 568 | ARM | I see the arm. | Veo el brazo. | Je vois le bras. |
+| 569 | ARM | We have 2 arms. | Tenemos 2 brazos. | Nous avons 2 bras. |
+| 570 | ARM | He is near my arm. | Él está cerca de mi brazo. | Il est près de mon bras. |
+| 571 | HEAD | I see the head. | Veo la cabeza. | Je vois la tête. |
+| 572 | HEAD | We have 2 heads. | Tenemos 2 cabezas. | Nous avons 2 têtes. |
+| 573 | HEAD | He is near my head. | Él está cerca de mi cabeza. | Il est près de ma tête. |
+| 574 | FOOT | I see the foot. | Veo el pie. | Je vois le pied. |
+| 575 | FOOT | We have 2 feet. | Tenemos 2 pies. | Nous avons 2 pieds. |
+| 576 | FOOT | He is near my foot. | Él está cerca de mi pie. | Il est près de mon pied. |
+| 577 | HAND | I see the hand. | Veo la mano. | Je vois la main. |
+| 578 | HAND | We have 2 hands. | Tenemos 2 manos. | Nous avons 2 mains. |
+| 579 | HAND | He is near my hand. | Él está cerca de mi mano. | Il est près de ma main. |
 
 ## Adjectives
 
@@ -919,6 +1015,33 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 166 | BETTER | I am better. | Estoy mejor. | Je vais mieux. |
 | 167 | BETTER | The doors were not better. | Las puertas no estaban mejor. | Les portes n'étaient pas mieux. |
 | 168 | BETTER | I need a better bag. | Necesito una bolsa mejor. | J'ai besoin d'un meilleur sac. |
+| 169 | HURT | I am hurt. | Estoy herido. | Je suis blessé. |
+| 170 | HURT | The doors were not hurt. | Las puertas no estaban heridas. | Les portes n'étaient pas blessées. |
+| 171 | HURT | I need a hurt bag. | Necesito una bolsa herida. | J'ai besoin d'un sac blessé. |
+| 172 | LOW | I am low. | Estoy escaso. | Je suis faible. |
+| 173 | LOW | The doors were not low. | Las puertas no estaban bajas. | Les portes n'étaient pas faibles. |
+| 174 | LOW | I need a low bag. | Necesito una bolsa baja. | J'ai besoin d'un sac faible. |
+| 175 | STUCK | I am stuck. | Estoy atrapado. | Je suis coincé. |
+| 176 | STUCK | The doors were not stuck. | Las puertas no estaban atascadas. | Les portes n'étaient pas coincées. |
+| 177 | STUCK | I need a stuck bag. | Necesito una bolsa atascada. | J'ai besoin d'un sac coincé. |
+| 178 | URGENT | I am urgent. | Soy urgente. | Je suis urgent. |
+| 179 | URGENT | The doors were not urgent. | Las puertas no eran urgentes. | Les portes n'étaient pas urgentes. |
+| 180 | URGENT | I need an urgent bag. | Necesito una bolsa urgente. | J'ai besoin d'un sac urgent. |
+| 181 | DANGEROUS | I am dangerous. | Soy peligroso. | Je suis dangereux. |
+| 182 | DANGEROUS | The doors were not dangerous. | Las puertas no eran peligrosas. | Les portes n'étaient pas dangereuses. |
+| 183 | DANGEROUS | I need a dangerous bag. | Necesito una bolsa peligrosa. | J'ai besoin d'un sac dangereux. |
+| 184 | ALONE | I am alone. | Estoy solo. | Je suis seul. |
+| 185 | ALONE | The doors were not alone. | Las puertas no estaban solas. | Les portes n'étaient pas seules. |
+| 186 | ALONE | I need an alone bag. | Necesito una bolsa sola. | J'ai besoin d'un sac seul. |
+| 187 | BLOCKED | I am blocked. | Estoy bloqueado. | Je suis bloqué. |
+| 188 | BLOCKED | The doors were not blocked. | Las puertas no estaban bloqueadas. | Les portes n'étaient pas bloquées. |
+| 189 | BLOCKED | I need a blocked bag. | Necesito una bolsa bloqueada. | J'ai besoin d'un sac bloqué. |
+| 190 | FLOODED | I am flooded. | Estoy inundado. | Je suis inondé. |
+| 191 | FLOODED | The doors were not flooded. | Las puertas no estaban inundadas. | Les portes n'étaient pas inondées. |
+| 192 | FLOODED | I need a flooded bag. | Necesito una bolsa inundada. | J'ai besoin d'un sac inondé. |
+| 193 | MISSING | I am missing. | Estoy desaparecido. | J'ai disparu. |
+| 194 | MISSING | The doors were not missing. | Las puertas no estaban desaparecidas. | Les portes n'avaient pas disparu. |
+| 195 | MISSING | I need a missing bag. | Necesito una bolsa desaparecida. | J'ai besoin d'un sac disparu. |
 
 ## Adverbs
 
@@ -932,13 +1055,14 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 6 | MAYBE | We wait maybe. | Quizás esperamos. | Nous attendons peut-être. |
 | 7 | SOON | We wait soon. | Esperamos pronto. | Nous attendons bientôt. |
 | 8 | INSTEAD | We wait instead. | Esperamos en cambio. | Nous attendons à la place. |
-| 9 | ONLY | We wait only. | Solo esperamos. | Nous attendons seulement. |
+| 9 | ONLY | We wait only. | Solamente esperamos. | Nous attendons seulement. |
 | 10 | TOGETHER | We wait together. | Esperamos juntos. | Nous attendons ensemble. |
 | 11 | ALWAYS | We wait always. | Siempre esperamos. | Nous attendons tout le temps. |
 | 12 | SOMETIMES | We wait sometimes. | A veces esperamos. | Nous attendons parfois. |
 | 13 | PROBABLY | We wait probably. | Probablemente esperamos. | Nous attendons probablement. |
 | 14 | DEFINITELY | We wait definitely. | Sin duda esperamos. | Nous attendons sans aucun doute. |
 | 15 | ALMOST | We wait almost. | Casi esperamos. | Nous attendons presque. |
+| 16 | QUICKLY | We wait quickly. | Esperamos rápidamente. | Nous attendons vite. |
 
 ## Times
 
@@ -1050,6 +1174,14 @@ Merely unnatural wording is lower priority. Report by section and row number.
 | 60 | I_AGREE | I agree. | Estoy de acuerdo. | Je suis d'accord. |
 | 61 | NO_WAY | No way. | No puede ser. | Pas possible. |
 | 62 | LOOKING_FORWARD | Looking forward to it. | Tengo muchas ganas. | J'ai hâte. |
+| 63 | SOS | SOS. | SOS. | SOS. |
+| 64 | EMERGENCY | Emergency. | ¡Emergencia! | Urgence. |
+| 65 | DANGER | Danger. | ¡Peligro! | Danger. |
+| 66 | ALL_GOOD | All good. | Todo bien. | Tout va bien. |
+| 67 | STAND_BY | Stand by. | Mantente a la espera. | Reste à l'écoute. |
+| 68 | CHECKING_IN | Checking in. | Sin novedad. | Rien à signaler. |
+| 69 | BE_CAREFUL | Be careful. | Ten cuidado. | Fais attention. |
+| 70 | FALSE_ALARM | False alarm. | Falsa alarma. | Fausse alerte. |
 
 ## Grammar
 

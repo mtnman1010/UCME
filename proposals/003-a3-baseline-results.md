@@ -308,3 +308,26 @@ Still Python only. A C decoder and a device form of the renderer are not started
 ## Follow-up · Claude · 2026-12-30 · versions and presets
 
 Jeff agreed that endpoints do not negotiate; one table set per version ([D-007](../DECISIONS.md)). Added a fingerprint of the shared tables with a test that catches silent changes, and a preset tool for standalone devices. The 53 starter presets are 1–5 bytes each and are worded by the receiver in its own language. Details and the gaps found are in [a3/README.md](../a3/README.md#versions-and-presets). The training-text source question from round 5 is still open.
+
+## Follow-up · Claude · 2026-12-30 · round 6, emergency and status vocabulary
+
+Asked for by Jeff. Configurable presets were ruled out of scope and are noted as deferred in [a3/README.md](../a3/README.md#deferred-user-configurable-presets).
+
+- Added 10 verbs, 22 nouns, 9 adjectives, 1 adverb and 8 stock phrases, listed with their intended senses in [a3/senses.md](../a3/senses.md). English by Claude; Spanish and French by two Claude subagents against the same tests. This changes the shared tables, so the fingerprint was re-recorded on purpose.
+- 34 emergency presets added, 87 in all: 282 bytes against 1,164 as English text, 5 bytes at most. The generated table is [a3/presets.md](../a3/presets.md).
+- Tests: `python test_a3.py` passes for all three languages, 20,000 random meanings each.
+- Effect on real messages: none worth reporting (thread 2 3,199 to 3,190 bytes, thread 3 3,491 to 3,487). This vocabulary is for presets.
+
+Review, by two fresh Claude reviewers who saw only the rendered sentences. Neither is a native speaker.
+
+| | Wrong or misleading | Ungrammatical | Unnatural |
+|---|---:|---:|---:|
+| Spanish | 3 | 3 | 8 |
+| French | 1 | 1 | 8 |
+
+- Fixed: Spanish "Stand by" (read as "I am waiting"), CLIMB with an object in both languages, a wrong personal "a" before animals and after NEED, French MISSING ("a disparu"), French reflexive MEET ("Retrouvons-nous"), Spanish FIRE as "incendio", STUCK for vehicles.
+- Dropped: the preset "The water is low", ambiguous in English and without a safe wording in either language. The sentence still encodes; it should not be relied on.
+- Left as unnatural but clear: body-part states ("Mi pierna está herida", "Ma tête saigne"), Spanish "Eso es urgente", "Ven rápidamente", French "camping" for a backcountry camp, "L'équipe de secours vient".
+- New guards, each from a natural sentence that parsed into a wrong meaning: Spanish "Sigo aquí" (still here, was FOLLOW), "solo" before a verb (only, was ALONE), "a un oso" after a verb; French "Je suis Ana" (I am, was "I follow Ana"). The French case is refused at the meaning level: first-person present FOLLOW with an object is always sent as literal text from French.
+
+Risk: these are distress messages checked by AI reviewers only. A fluent Spanish and French reader should check [a3/presets.md](../a3/presets.md) before anyone depends on it.

@@ -90,8 +90,8 @@ With a 16-byte packet header on every message, total bytes on air fall by 48%. A
 ### Versions and presets
 
 - A version fixes one table set, and endpoints do not negotiate ([D-007](../DECISIONS.md)). [tables.py](tables.py) fingerprints everything a receiver must hold. `test_a3.py` fails if the tables change without the fingerprint being re-recorded on purpose.
-- [presets.txt](presets.txt) lists preset messages for devices without a keyboard. `python -X utf8 a3_presets.py` prints each preset's packet and its wording in three languages; `--c` prints a C array for firmware. A device stores only the bytes. The 53 starter presets take 159 bytes in all, 5 bytes at most, against 712 bytes as English text. [presets.md](presets.md) is the generated table.
-- Gaps found while writing presets: there is no way yet to say "I need help", "I am hurt" or "the battery is low", and French "Rejoignons à la voiture" for "Let's meet at the car" lacks its reflexive pronoun.
+- [presets.txt](presets.txt) lists preset messages for devices without a keyboard. `python -X utf8 a3_presets.py` prints each preset's packet and its wording in three languages; `--c` prints a C array for firmware. A device stores only the bytes. The 87 presets take 282 bytes in all, 5 bytes at most, against 1,164 bytes as English text. [presets.md](presets.md) is the generated table.
+- Round 6 added an emergency and status vocabulary (help, hurt, stuck, low battery, fire, police, body parts, SOS and similar; see [senses.md](senses.md)) and 34 presets that use it. "The water is low" was dropped as a preset: it is ambiguous in English between supply and river level, and had no safe Spanish or French wording.
 
 ### Deferred: user-configurable presets
 

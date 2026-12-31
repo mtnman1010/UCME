@@ -20,6 +20,9 @@ VERB = {
     'HAPPEN': 'happen', 'REST': 'rest', 'CLEAN': 'clean', 'BOOK': 'book', 'SELL': 'sell,sells,sold',
     'LEARN': 'learn', 'WIN': 'win,wins,won,winning', 'STOP': 'stop,stops,stopped,stopping',
     'WRITE': 'write,writes,wrote', 'TRAVEL': 'travel', 'CELEBRATE': 'celebrate',
+    'FALL': 'fall,falls,fell', 'BREAK': 'break,breaks,broke', 'RESCUE': 'rescue', 'EVACUATE': 'evacuate',
+    'SHARE': 'share', 'FOLLOW': 'follow', 'AVOID': 'avoid', 'HURRY': 'hurry', 'CLIMB': 'climb',
+    'BLEED': 'bleed,bleeds,bled',
 }
 
 # singular[|irregular plural]; further "/variant" singulars are accepted when parsing
@@ -59,6 +62,11 @@ NOUN = {
     'TEAM': 'team', 'VACATION': 'vacation', 'TRAFFIC': 'traffic', 'ACCIDENT': 'accident', 'CHURCH': 'church',
     'GYM': 'gym', 'BANK': 'bank', 'PHARMACY': 'pharmacy', 'MENU': 'menu', 'TABLE': 'table', 'BED': 'bed',
     'SHOE': 'shoe', 'COMPUTER': 'computer/laptop', 'TV': 'TV/television', 'MUSIC': 'music',
+    'HELP': 'help', 'EMERGENCY': 'emergency', 'FIRE': 'fire', 'SMOKE': 'smoke', 'FLOOD': 'flood',
+    'INJURY': 'injury', 'AMBULANCE': 'ambulance', 'POLICE': 'police', 'RESCUE_TEAM': 'rescue team',
+    'LOCATION': 'location/position', 'POWER': 'power/electricity', 'DANGER': 'danger', 'ANIMAL': 'animal',
+    'BEAR': 'bear', 'SNAKE': 'snake', 'TREE': 'tree', 'ROCK': 'rock', 'LEG': 'leg', 'ARM': 'arm',
+    'HEAD': 'head', 'FOOT': 'foot|feet', 'HAND': 'hand',
 }
 # Definite singular is said without "the": "at home", "after lunch".
 BARE_DEF = {'HOME', 'WORK', 'LUNCH', 'DINNER', 'BREAKFAST'}
@@ -75,13 +83,15 @@ ADJ = {
     'HARD': 'hard/difficult', 'CHEAP': 'cheap', 'EXPENSIVE': 'expensive', 'CLEAN': 'clean', 'DIRTY': 'dirty',
     'RIGHT': 'correct/right', 'WRONG': 'wrong', 'IMPORTANT': 'important', 'POSSIBLE': 'possible',
     'BETTER': 'better',
+    'HURT': 'hurt/injured', 'LOW': 'low', 'STUCK': 'stuck', 'URGENT': 'urgent', 'DANGEROUS': 'dangerous',
+    'ALONE': 'alone', 'BLOCKED': 'blocked', 'FLOODED': 'flooded', 'MISSING': 'missing',
 }
 
 ADV = {
     'NOW': 'now/right now', 'ALREADY': 'already', 'STILL': 'still', 'AGAIN': 'again', 'ALSO': 'also/too/as well',
     'MAYBE': 'maybe/perhaps', 'SOON': 'soon', 'INSTEAD': 'instead', 'ONLY': 'only', 'TOGETHER': 'together',
     'ALWAYS': 'always', 'SOMETIMES': 'sometimes', 'PROBABLY': 'probably', 'DEFINITELY': 'definitely',
-    'ALMOST': 'almost/nearly',
+    'ALMOST': 'almost/nearly', 'QUICKLY': 'quickly',
 }
 
 TIME = {
@@ -120,6 +130,9 @@ INTJ = {
     'THANKS_A_LOT': 'thanks a lot/thank you so much/thank you very much/thanks so much/many thanks',
     'WHAT_HAPPENED': 'what happened', 'WELCOME': 'welcome', 'ENJOY': 'enjoy', 'I_AGREE': 'I agree/agreed',
     'NO_WAY': 'no way', 'LOOKING_FORWARD': 'looking forward to it/look forward to it',
+    'SOS': 'SOS', 'EMERGENCY': 'emergency', 'DANGER': 'danger', 'ALL_GOOD': 'all good/all is good/all ok',
+    'STAND_BY': 'stand by/standby', 'CHECKING_IN': 'checking in', 'BE_CAREFUL': 'be careful/careful',
+    'FALSE_ALARM': 'false alarm',
 }
 # Stock phrases that are questions. REALLY is one only when written with "?".
 INTJ_Q = {'HOW_ARE_YOU', 'WHAT_HAPPENED', 'REALLY'}

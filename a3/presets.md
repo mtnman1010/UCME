@@ -13,7 +13,7 @@
 | 10 | 3 | 05 36 60 | Help me. | Ayúdame. | Aide-moi. |
 | 11 | 4 | 00 08 08 1A | I need water. | Necesito agua. | J'ai besoin d'eau. |
 | 12 | 4 | 00 08 08 32 | I need food. | Necesito comida. | J'ai besoin de nourriture. |
-| 13 | 5 | 00 08 09 25 10 | I need a doctor. | Necesito a un médico. | J'ai besoin d'un médecin. |
+| 13 | 5 | 00 08 09 25 10 | I need a doctor. | Necesito un médico. | J'ai besoin d'un médecin. |
 | 14 | 5 | 00 08 09 1C 20 | I need medicine. | Necesito medicina. | J'ai besoin de médicament. |
 | 15 | 3 | 05 14 60 | Call me. | Llámame. | Appelle-moi. |
 | 16 | 3 | 05 12 60 | Wait for me. | Espérame. | Attends-moi. |
@@ -53,5 +53,39 @@
 | 50 | 2 | 12 80 | No problem. | No hay problema. | Pas de problème. |
 | 51 | 2 | 00 80 | I am ready. | Estoy listo. | Je suis prêt. |
 | 52 | 2 | 01 80 | Are you ready? | ¿Estás listo? | Est-ce que tu es prêt ? |
+| 53 | 2 | 18 78 | SOS. | SOS. | SOS. |
+| 54 | 2 | 18 7C | Emergency. | ¡Emergencia! | Urgence. |
+| 55 | 2 | 18 80 | Danger. | ¡Peligro! | Danger. |
+| 56 | 2 | 18 84 | All good. | Todo bien. | Tout va bien. |
+| 57 | 2 | 18 88 | Stand by. | Mantente a la espera. | Reste à l'écoute. |
+| 58 | 2 | 18 8C | Checking in. | Sin novedad. | Rien à signaler. |
+| 59 | 2 | 18 90 | Be careful. | Ten cuidado. | Fais attention. |
+| 60 | 2 | 18 94 | False alarm. | Falsa alarma. | Fausse alerte. |
+| 61 | 5 | 00 08 09 45 A0 | I need help. | Necesito ayuda. | J'ai besoin d'aide. |
+| 62 | 5 | 00 08 15 94 5A | We need help. | Necesitamos ayuda. | Nous avons besoin d'aide. |
+| 63 | 2 | 00 C3 | I am hurt. | Estoy herido. | Je suis blessé. |
+| 64 | 3 | 00 C3 40 | I am stuck. | Estoy atrapado. | Je suis coincé. |
+| 65 | 3 | 00 C3 A0 | I am alone. | Estoy solo. | Je suis seul. |
+| 66 | 3 | 00 45 48 | I fell. | Me caí. | Je suis tombé. |
+| 67 | 5 | 00 45 69 29 C6 | I broke my leg. | Me rompí la pierna. | Je me suis cassé la jambe. |
+| 68 | 5 | 00 C3 23 21 30 | The battery is low. | La batería está baja. | La batterie est faible. |
+| 69 | 5 | 00 C3 C3 20 D0 | The road is blocked. | La carretera está bloqueada. | La route est bloquée. |
+| 70 | 4 | 00 C3 E3 0D | The trail is flooded. | El sendero está inundado. | Le sentier est inondé. |
+| 71 | 4 | 00 C4 03 02 | The dog is missing. | El perro está desaparecido. | Le chien a disparu. |
+| 72 | 5 | 00 16 09 46 90 | I see a fire. | Veo un incendio. | Je vois un incendie. |
+| 73 | 5 | 00 16 09 47 20 | I see smoke. | Veo humo. | Je vois de la fumée. |
+| 74 | 5 | 00 16 09 4C 10 | I see a bear. | Veo un oso. | Je vois un ours. |
+| 75 | 4 | 05 14 4A 48 | Call the police. | ¡Llama a la policía! | Appelle la police. |
+| 76 | 5 | 05 14 4A 44 80 | Call an ambulance. | ¡Llama una ambulancia! | Appelle une ambulance. |
+| 77 | 4 | 05 2A 4A 2D | Send help. | ¡Envía ayuda! | Envoie de l'aide. |
+| 78 | 4 | 05 2A 4A 4C | Send the rescue team. | ¡Envía al equipo de rescate! | Envoie l'équipe de secours. |
+| 79 | 5 | 05 45 C4 A5 20 | Share your location. | ¡Comparte tu ubicación! | Partage ta position. |
+| 80 | 3 | 05 45 E6 | Follow me. | Sígueme. | Suis-moi. |
+| 81 | 4 | 05 46 04 44 | Avoid the bridge. | ¡Evita el puente! | Évite le pont. |
+| 82 | 3 | 05 46 20 | Hurry. | Date prisa. | Dépêche-toi. |
+| 83 | 4 | 05 45 A4 38 | Evacuate the campsite. | ¡Evacua el campamento! | Évacue le camping. |
+| 84 | 4 | 00 C3 62 80 | It is urgent. | Eso es urgente. | C'est urgent. |
+| 85 | 4 | 00 C3 82 80 | It is dangerous. | Eso es peligroso. | C'est dangereux. |
+| 86 | 4 | 05 06 02 78 | Come quickly. | Ven rápidamente. | Viens vite. |
 
-53 presets, 159 bytes in all, against 712 bytes as English text. Longest packet: 5 bytes.
+87 presets, 282 bytes in all, against 1164 bytes as English text. Longest packet: 5 bytes.

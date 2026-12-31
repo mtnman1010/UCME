@@ -37,3 +37,28 @@ THIS_MONTH, NEXT_MONTH, LAST_WEEK, LAST_MONTH, THIS_YEAR, NEXT_YEAR, LAST_YEAR, 
 ## Stock phrases
 
 GOOD: "Good." approval. COOL: casual approval. NICE: "Nice!" AWESOME. LOL: laughter. YAY: delight. WOW: surprise. RIGHT: "Right." agreement. TRUE: "True." SURE: "Sure." agreeing to a request. YES_PLEASE. LET_ME_KNOW: "Let me know." ME_TOO. HOW_ARE_YOU: the question. SOUNDS_GOOD: accepting a plan. GOT_IT: understood. NO_THANKS. WILL_DO: "I will do that." SAME_TO_YOU: returning a wish. HAPPY_BIRTHDAY. MERRY_CHRISTMAS. HAPPY_NEW_YEAR. CONGRATS. TAKE_CARE: farewell wish. FEEL_BETTER: get well soon. CANT_WAIT: eager anticipation. YOURE_WELCOME: reply to thanks. LOVE_YOU. MISS_YOU. HAVE_FUN. GOOD_JOB: well done. OH_NO: dismay. REALLY: "Really?" surprised question. EXACTLY. NOT_YET. PLEASE: on its own. NEVER_MIND: forget it. I_DONT_KNOW. SAFE_TRAVELS: have a safe trip. THANKS_A_LOT: sincere strong thanks. WHAT_HAPPENED: the question. WELCOME: greeting on arrival. ENJOY: "Enjoy!" I_AGREE. NO_WAY: disbelief. LOOKING_FORWARD: "Looking forward to it."
+
+# Round 6: emergency and status vocabulary
+
+For messages sent over a radio mesh outdoors, often as presets.
+
+## Verbs
+
+FALL: fall down ("I fell"). BREAK: break something, including a bone ("I broke my leg"). RESCUE: save someone from danger. EVACUATE: leave or clear a place because of danger ("evacuate the campsite"). SHARE: share something with others ("share your location"). FOLLOW: go after or along ("follow the trail", "follow me"). AVOID: keep away from ("avoid the bridge"). HURRY: go faster ("Hurry."). CLIMB: go up something. BLEED: lose blood.
+
+## Nouns
+
+HELP: assistance ("I need help"). EMERGENCY. FIRE: a fire burning. SMOKE. FLOOD. INJURY. AMBULANCE. POLICE. RESCUE_TEAM: the people who come to rescue. LOCATION: where someone or something is. POWER: electricity. DANGER. ANIMAL. BEAR: the animal. SNAKE. TREE. ROCK: a rock or boulder. LEG. ARM. HEAD. FOOT. HAND: body parts.
+
+## Adjectives
+
+HURT: injured ("I am hurt"). LOW: nearly used up ("the battery is low"), not short in height. STUCK: unable to move or get out. URGENT. DANGEROUS. ALONE. BLOCKED: impassable ("the road is blocked"). FLOODED. MISSING: cannot be found ("the dog is missing").
+
+## Adverbs
+
+QUICKLY.
+
+## Stock phrases
+
+SOS: the distress call. EMERGENCY: "Emergency!" DANGER: "Danger!" ALL_GOOD: everything is fine here. STAND_BY: wait, more to follow. CHECKING_IN: a routine "I am here and fine" report. BE_CAREFUL. FALSE_ALARM.
+

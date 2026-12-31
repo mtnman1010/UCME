@@ -85,6 +85,7 @@ VLEM = dict(L.VERB)
 DAT = {k: (v, (tuple(a.split()), tuple(b.split()))) for k, (v, a, b) in L.DATIVE.items()}
 NOOBJ = {k: (v, (tuple(a.split()), tuple(b.split()))) for k, (v, a, b) in L.NO_OBJ.items()}
 LEM = {inf: _lemma(inf) for inf in set(VLEM.values()) | set(L.MODAL.values()) | set(L.OBJ_VERB.values())
+       | set(L.RECIPROCAL.values())
        | {v for v, _ in DAT.values()} | {v for v, _ in NOOBJ.values()}}
 LEMMA_KEY = {inf: k for k, inf in VLEM.items() if k not in ('BE_AT', 'HAVE', 'NEED')}
 OBJ_LEMMA = {inf: k for k, inf in L.OBJ_VERB.items()}
@@ -92,16 +93,17 @@ MODAL_LEMMA = {inf: m for m, inf in L.MODAL.items()}
 SHOULD = L.SHOULD.split()
 
 STATIVE = ('être', 'avoir', 'vouloir', 'savoir', 'connaître')              # PAST is the imparfait
-FIN = {}          # finite form -> {person index: (infinitive, PRES|FUT|COND|IMPF)}
+FIN = {}          # finite form -> {person index: [(infinitive, PRES|FUT|COND|IMPF)]}
 PART = {}         # past participle in any agreement -> infinitive
 INF = {}          # infinitive -> infinitive
 IMP = {}          # tu imperative -> infinitive
 
 
 def _fin(word, person, inf, tense):
-    slot = FIN.setdefault(word, {})
-    assert slot.get(person, (inf, tense)) == (inf, tense), word
-    slot[person] = (inf, tense)
+    hits = FIN.setdefault(word, {}).setdefault(person, [])
+    assert not hits or (inf, tense) in hits or word in L.HOMOGRAPH, word
+    if (inf, tense) not in hits:
+        hits.append((inf, tense))
 
 
 for _inf, _m in LEM.items():
@@ -282,7 +284,10 @@ for _k, _s in L.INTJ.items():
 FRAME_W = {k: s.split('/')[0].split() for k, s in L.FRAME.items()}
 FRAME_SURF = {_words(w): k for k, s in L.FRAME.items() for w in s.split('/')}
 REFL_W = ('me', 'te', 'se', 'nous', 'vous', 'se')    # reflexive pronoun by person index
-REFL = L.REFLEXIVE
+RECIP_KEY = {inf: k for k, inf in L.RECIPROCAL.items()}
+REFL = L.REFLEXIVE | set(RECIP_KEY)
+FLEX = L.BODY_REFL                                   # reflexive in some uses only
+POSS = {'1S': 'my', '2S': 'your', '1P': 'our'}
 BLOCKED = {_words(s) for s in L.BLOCKED}
 TIME_MAXLEN = max(map(len, TIME_SURF))
 ADV_MAXLEN = max(map(len, ADV_SURF))
@@ -375,6 +380,15 @@ def _animate(subj):
     if isinstance(subj, str):
         return subj != 'IT'
     return subj.head in L.ANIMATE if isinstance(subj, NP) else True
+
+
+def _reflexive(lemma, subj, obj):
+    """Is this verb written with a reflexive pronoun for this subject and object?"""
+    if lemma in REFL:
+        return True
+    if lemma in L.BODY_REFL:
+        return isinstance(obj, NP) and obj.head in L.BODY and isinstance(subj, str) and obj.det == POSS.get(subj)
+    return False
 
 
 def _animate_value(v):
@@ -501,7 +515,7 @@ def render(item):
     comp, dative = [], False
     if kind == 'a':
         idiom = L.ADJ_IDIOM.get(key)
-        if idiom and _animate(c.subj):
+        if idiom and (_animate(c.subj) or key in L.IDIOM_ALL):
             lemma, comp = idiom[0], [idiom[1]]              # j'ai froid, je vais bien
         else:
             lemma = 'être'
@@ -516,10 +530,16 @@ def render(item):
         lemma, comp = NOOBJ[key][0], [L.SURFACE.get(w, w) for w in NOOBJ[key][1][c.neg]]
     elif key in L.OBJ_VERB and c.obj is not None:
         lemma = L.OBJ_VERB[key]
+    elif key in L.RECIPROCAL and c.obj is None and plur:
+        lemma = L.RECIPROCAL[key]                           # nous nous retrouvons
     else:
         lemma = VLEM[key]
     m = LEM[lemma]
 
+    refl = _reflexive(lemma, c.subj, c.obj)
+    if refl and lemma in L.BODY_REFL:
+        c = c._replace(obj=c.obj._replace(det='def'))       # je me suis cassé la jambe
+    aux = 'E' if refl else m['aux']
     clit, objw = None, []
     if c.obj is not None:
         if dative:
@@ -537,7 +557,6 @@ def render(item):
     end = [ADV_W[a] for a in c.advs if a not in MID]
     ne, pas = (['ne'], ['pas']) if c.neg else ([], [])
     cl = [dative and DAT_W.get(clit) or CLIT_W[clit]] if clit else []
-    refl = lemma in REFL
     if refl:
         cl = [REFL_W[pi]] + cl                              # je me le rappelle
 
@@ -557,11 +576,11 @@ def render(item):
             group = ne + cl + [m['impf'][pi]] + pas + mid       # a past state: j'étais, j'avais, j'allais bien
         elif c.tense == 'PAST':
             pp = m['pp']
-            if lemma != 'être' and lemma not in L.NO_AGREE:
-                e, s = (fem, plur) if m['aux'] == 'E' else (False, clit in ('1P', '2P', '3P') and not dative)
+            if lemma != 'être' and lemma not in L.NO_AGREE and lemma not in L.BODY_REFL:
+                e, s = (fem, plur) if aux == 'E' else (False, clit in ('1P', '2P', '3P') and not dative)
                 pp += 'e' if e else ''
                 pp += 's' if s and not pp.endswith('s') else ''
-            group = ne + cl + [LEM['être' if m['aux'] == 'E' else 'avoir']['pres'][pi]] + pas + mid + [pp]
+            group = ne + cl + [LEM['être' if aux == 'E' else 'avoir']['pres'][pi]] + pas + mid + [pp]
         else:
             group = ne + cl + [(m['pres'] if c.tense == 'PRES' else m['fut'])[pi]] + pas + mid
         subj = [SUBJ_W[c.subj]] if isinstance(c.subj, str) else r_value(c.subj)
@@ -950,25 +969,37 @@ class _P:
             return
         if lemma == 'aller' and impf:
             return                                           # "j'allais au parc" is not a completed trip
-        key = 'HAVE' if lemma == 'avoir' else OBJ_LEMMA.get(lemma) or LEMMA_KEY.get(lemma)
+        key = 'HAVE' if lemma == 'avoir' else OBJ_LEMMA.get(lemma) or LEMMA_KEY.get(lemma) or RECIP_KEY.get(lemma)
         if key is None:
             return                                           # "rendre" alone is not in the lexicon
         for r in self.rest(m, clit, 'q' if key in L.QUANT_OBJ else 'neg' if base['neg'] else 'n', key):
+            if lemma in RECIP_KEY and not (r[0] is None and _agr(base['subj'])[2]):
+                continue                                     # "se retrouver" only as "meet each other"
             if key in L.OBJ_VERB and (r[0] is None) != (lemma not in OBJ_LEMMA):
                 continue                                     # je sais / je connais Ana
             if key in L.DATIVE_ANIMATE and r[0] is not None and _animate_value(r[0]):
                 continue                                     # a person is visited with "rendre visite à"
-            if key in DAT and key not in VLEM:
+            if key in DAT and key not in VLEM or key in NOOBJ and r[0] is None:
                 continue
             yield from out(('v', key), *r)
+
+    @staticmethod
+    def reflexive(found, lemma, refl):
+        """Keeps the readings whose verb is rightly written with (refl) or without a reflexive pronoun."""
+        for d in found:
+            obj = d['obj']
+            if lemma in L.BODY_REFL and refl:            # "je me suis cassé la jambe": my leg
+                if isinstance(obj, NP) and obj.head in L.BODY and obj.det == 'def' and d['subj'] in POSS:
+                    yield dict(d, obj=obj._replace(det=POSS[d['subj']]))
+            elif refl == _reflexive(lemma, d['subj'], obj) or not refl and lemma in L.BODY_REFL:
+                yield d
 
     def infinitive(self, base, modal, tense, m, pi, periphrastic=False):
         for clit, k, y, refl in self.clitic(m, pi):
             verb = INF.get(self.at(k))
-            if verb and refl != (verb in REFL):
-                continue
             if verb and not (periphrastic and verb == 'chercher'):   # "aller chercher" means to fetch
-                yield from self.there(self.main(base, verb, tense, modal, clit, k + 1), y, verb)
+                yield from self.reflexive(self.there(self.main(base, verb, tense, modal, clit, k + 1), y, verb),
+                                          verb, refl)
 
     def clause(self, i, act):
         """Subject-first clause from i to the end. Yields Clause field dicts."""
@@ -977,33 +1008,31 @@ class _P:
             ne = self.at(j) == 'ne'
             j += ne
             for clit, k, y, refl in self.clitic(j, pi):
-                hit = FIN.get(self.at(k), {}).get(pi)
-                if not hit:
-                    continue
-                lemma, tense = hit
-                m = k + 1
-                neg = self.at(m) == 'pas'
-                m += neg
-                if ne and not neg:
-                    continue
-                base = dict(act=act, subj=subj, neg=neg)
-                if lemma in MODAL_LEMMA or lemma == 'aller' or tense == 'COND':
-                    if clit is None and not y and not refl and tense in ('PRES', 'COND'):
-                        if tense == 'COND':
-                            yield from self.infinitive(base, 'SHOULD', 'PRES', m, pi)
-                        elif lemma == 'aller':           # "je vais venir" = futur
-                            yield from self.infinitive(base, None, 'FUT', m, pi, periphrastic=True)
-                        else:
-                            yield from self.infinitive(base, MODAL_LEMMA[lemma], 'PRES', m, pi)
-                    if lemma in ('pouvoir', 'devoir'):
+                for lemma, tense in FIN.get(self.at(k), {}).get(pi, ()):
+                    m = k + 1
+                    neg = self.at(m) == 'pas'
+                    m += neg
+                    if ne and not neg:
                         continue
-                if tense == 'PRES' and lemma in ('avoir', 'être') and self.at(m) in PART:
-                    verb = PART[t[m]]
-                    if verb not in STATIVE and LEM[verb]['aux'] == ('A' if lemma == 'avoir' else 'E') and (
-                            refl == (verb in REFL)):
-                        yield from self.there(self.main(base, verb, 'PAST', None, clit, m + 1), y, verb)
-                if refl == (lemma in REFL):
-                    yield from self.there(self.main(base, lemma, tense, None, clit, m), y, lemma)
+                    base = dict(act=act, subj=subj, neg=neg)
+                    if lemma in MODAL_LEMMA or lemma == 'aller' or tense == 'COND':
+                        if clit is None and not y and not refl and tense in ('PRES', 'COND'):
+                            if tense == 'COND':
+                                yield from self.infinitive(base, 'SHOULD', 'PRES', m, pi)
+                            elif lemma == 'aller':           # "je vais venir" = futur
+                                yield from self.infinitive(base, None, 'FUT', m, pi, periphrastic=True)
+                            else:
+                                yield from self.infinitive(base, MODAL_LEMMA[lemma], 'PRES', m, pi)
+                        if lemma in ('pouvoir', 'devoir'):
+                            continue
+                    if tense == 'PRES' and lemma in ('avoir', 'être') and self.at(m) in PART:
+                        verb = PART[t[m]]
+                        aux = 'E' if refl and verb in FLEX else LEM[verb]['aux']
+                        if verb not in STATIVE and aux == ('A' if lemma == 'avoir' else 'E'):
+                            yield from self.reflexive(
+                                self.there(self.main(base, verb, 'PAST', None, clit, m + 1), y, verb), verb, refl)
+                    yield from self.reflexive(self.there(self.main(base, lemma, tense, None, clit, m), y, lemma),
+                                              lemma, refl)
 
     def request(self, lets=False):
         """tu imperative (R), or with lets the nous imperative (LETS): "Mangeons.", "Ne l'appelons pas."."""
@@ -1015,7 +1044,7 @@ class _P:
         for clit, k, y, refl in (self.clitic(1, pi) if ne else [(None, 0, False, False)]):
             w = self.at(k)
             if lets:
-                lemma = FIN.get(w, {}).get(3, (None, None))
+                lemma = FIN.get(w, {}).get(3, [(None, None)])[0]
                 lemma = lemma[0] if lemma[1] == 'PRES' else None
             else:
                 lemma = IMP.get(w)
@@ -1031,13 +1060,14 @@ class _P:
             if not ne and not neg and self.at(m) in table:           # attends-moi, prends-le
                 options.append((table[t[m]], m + 1))
             for cl, m2 in options:
-                if not ne and lemma in REFL:                         # repose-toi, reposons-nous
-                    if neg or self.at(m2) != own:
-                        continue
-                    m2 += 1
-                elif (lemma in REFL) != refl:
-                    continue
-                yield from self.main(dict(base, neg=neg), lemma, 'PRES', None, cl, m2)
+                if ne:
+                    variants = [(refl, m2)]
+                else:                                                # repose-toi, reposons-nous
+                    variants = [(False, m2)] if lemma not in REFL else []
+                    if (lemma in REFL or lemma in FLEX) and not neg and self.at(m2) == own:
+                        variants.append((True, m2 + 1))
+                for r, m3 in variants:
+                    yield from self.reflexive(self.main(dict(base, neg=neg), lemma, 'PRES', None, cl, m3), lemma, r)
 
     def without(self, drop):
         keep = [i for i in range(self.n) if i not in drop]

@@ -53,3 +53,37 @@ Got it.
 No problem.
 I am ready.
 Are you ready?
+SOS.
+Emergency.
+Danger.
+All good.
+Stand by.
+Checking in.
+Be careful.
+False alarm.
+I need help.
+We need help.
+I am hurt.
+I am stuck.
+I am alone.
+I fell.
+I broke my leg.
+The battery is low.
+The road is blocked.
+The trail is flooded.
+The dog is missing.
+I see a fire.
+I see smoke.
+I see a bear.
+Call the police.
+Call an ambulance.
+Send help.
+Send the rescue team.
+Share your location.
+Follow me.
+Avoid the bridge.
+Hurry.
+Evacuate the campsite.
+It is urgent.
+It is dangerous.
+Come quickly.
