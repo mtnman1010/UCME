@@ -18,7 +18,7 @@ Measured on 401 real English messages from three threads Jeff supplied (kept pri
 | A3, stateless | 9,022 | 2.59 |
 
 - About 95% of real messages are sent as literal text. The 2.59:1 is almost entirely the text coder.
-- A fully meaning-coded sentence is 4.4–5.4:1, and the 53 preset messages are 1–5 bytes each.
+- A fully meaning-coded sentence is 4.4–5.4:1, and the 87 preset messages are 1–5 bytes each.
 - The AI-written blind sets score about 3.0:1. They flatter the model, because the training text has the same kind of author.
 - Round 3 added about 160 concepts and four grammar constructions in three languages, chosen from real messages. On real text the grammar had not seen, bytes fell by 0.3–2.4%.
 - Jeff's goal was about 7:1. Nothing measured here gets near that on real free text.
@@ -43,7 +43,7 @@ What would disprove this: a stateless technique that fits in roughly 0.2–1 MB 
 - Meaning safety rests on "exactly one reading or send literal" plus hand-written guard lists in [a3/guards.py](../a3/guards.py). Every round found natural sentences that parsed cleanly into a wrong meaning before a guard was added. The lists are certainly incomplete.
 - The wire format has no error detection of its own. It relies on the mesh's integrity check.
 - The prototype is Python. No C decoder exists.
-- In progress and not in this commit: an emergency vocabulary (help, hurt, low battery, fire and similar) and its presets. English is done; Spanish and French are not.
+- Added after this request was first written, in commit `1d54003`: an emergency vocabulary (help, hurt, low battery, fire and similar) and 34 presets, reviewed by AI reviewers only. See round 6 in [proposal 003](003-a3-baseline-results.md).
 
 ## Review requested
 
