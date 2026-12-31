@@ -108,8 +108,16 @@ def _lost_capital(mod, body, parsed):
                for w in _WORD.findall(body)[1:])
 
 
-def pack(text, code):
-    return wire.encode(analyze(text, code), models())
+def pack(text, code, translate=True):
+    """translate=True keeps a recognised meaning so any receiver reads it in its own language.
+    translate=False is for a receiver known to read the sender's language: send whichever is smaller,
+    the meaning or the plain text."""
+    packet = wire.encode(analyze(text, code), models())
+    if not translate:
+        plain = wire.encode((('lit', code, ' '.join(text.split())),), models())
+        if len(plain) < len(packet):
+            return plain
+    return packet
 
 
 def render(items, code):

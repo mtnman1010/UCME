@@ -75,6 +75,10 @@ def test_safety():
             except ValueError:
                 continue
             raise AssertionError(f'padded packet decoded: {text!r}')
+    # Same-language delivery may send the smaller of meaning and text, and never a larger packet.
+    for text in ('Tomás will come to dinner.', 'Where are you?', 'I am at home.', 'zzz qqq'):
+        small, full = codec.pack(text, 'en', translate=False), codec.pack(text, 'en')
+        assert len(small) <= len(full) and codec.unpack(small, 'en') in (text, codec.unpack(full, 'en'))
     print('safety: scope, name, living-state, stranded-condition and cut-packet cases all refused')
 
 
